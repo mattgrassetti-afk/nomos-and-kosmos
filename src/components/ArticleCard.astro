@@ -1,0 +1,97 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import {
+  UI,
+  formatDate,
+  getCategoryAccent,
+  type Lang,
+} from '@/i18n/translations';
+import {
+  estimateReadingTime,
+  getArticleUrl,
+  getSlugFromId,
+} from '@/lib/content-helpers';
+
+interface Props {
+  article: CollectionEntry<'articles'>;
+  lang: Lang;
+  featured?: boolean;
+}
+
+const { article, lang, featured = false } = Astro.props;
+const t = UI[lang];
+const slug = getSlugFromId(article.id);
+const href = getArticleUrl(lang, slug);
+const readMin = estimateReadingTime(article.body);
+const accent = getCategoryAccent(article.data.category);
+---
+
+<article
+  class={`group border hairline transition-colors duration-300 hover:border-[var(--border-strong)] flex flex-col justify-between ${
+    featured ? 'p-6 sm:p-9' : 'p-6'
+  }`}
+  style="background-color: var(--bg-surface);"
+>
+  <div>
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b hairline-subtle font-mono-meta text-[11px] uppercase tracking-[0.14em]">
+      <span class="flex items-center gap-2" style={`color: ${accent};`}>
+        <span class="w-1.5 h-1.5 rounded-full inline-block" style={`background-color: ${accent};`}></span>
+        {t.categories[article.data.category]}
+      </span>
+      <span style="color: var(--ink-muted);">
+        {t.statuses[article.data.status]} · {readMin} {t.article.readingTime}
+      </span>
+    </div>
+
+    {
+      article.data.coverImage && (
+        <a href={href} class="block editorial-plate mb-5 aspect-[16/9]">
+          <img
+            src={article.data.coverImage}
+            alt={article.data.title}
+            loading="lazy"
+            class="w-full h-full object-cover group-hover:scale-[1.02]"
+          />
+        </a>
+      )
+    }
+
+    <h3
+      class={`font-display font-medium leading-[1.18] tracking-[-0.01em] transition-colors group-hover:text-[var(--accent-gold-bright)] ${
+        featured ? 'text-3xl sm:text-4xl' : 'text-2xl sm:text-[1.65rem]'
+      }`}
+    >
+      <a href={href} class="block">
+        {article.data.title}
+      </a>
+    </h3>
+
+    {
+      article.data.subtitle && (
+        <p class="font-display italic text-lg mt-1.5" style="color: var(--ink-secondary);">
+          {article.data.subtitle}
+        </p>
+      )
+    }
+
+    <p
+      class={`font-prose mt-3.5 leading-relaxed ${featured ? 'text-lg' : 'text-[0.98rem]'}`}
+      style="color: var(--ink-secondary);"
+    >
+      {article.data.abstract}
+    </p>
+  </div>
+
+  <div class="pt-5 mt-6 border-t hairline-subtle flex items-center justify-between gap-3 font-mono-meta text-[11px]">
+    <time datetime={article.data.date.toISOString()} style="color: var(--ink-muted);">
+      {formatDate(article.data.date, lang)}
+    </time>
+    <a
+      href={href}
+      class="uppercase tracking-[0.14em] transition-colors group-hover:text-[var(--accent-gold-bright)]"
+      style="color: var(--accent-gold);"
+    >
+      {t.home.readEssay} →
+    </a>
+  </div>
+</article>

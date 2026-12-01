@@ -1,0 +1,112 @@
+---
+import '@/styles/global.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { type Lang } from '@/i18n/translations';
+import { profile } from '@/lib/profile';
+
+interface Props {
+  title: string;
+  description?: string;
+  lang: Lang;
+  alternateUrl: string;
+  showProgress?: boolean;
+  hideChrome?: boolean;
+}
+
+const {
+  title,
+  lang,
+  description = profile[lang].tagline,
+  alternateUrl,
+  showProgress = false,
+  hideChrome = false,
+} = Astro.props;
+
+const fullTitle = title === profile.siteTitle ? title : `${title} — ${profile.siteTitle}`;
+---
+
+<!doctype html>
+<html lang={lang} data-theme="obsidian">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Editorial Google Fonts: Cormorant Garamond, Newsreader, IBM Plex Mono, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Anti-FOUC theme restoration -->
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem('nomos-theme');
+          if (saved === 'parchment' || saved === 'obsidian') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body class="flex flex-col min-h-screen antialiased">
+    {showProgress && <div id="reading-progress" class="reading-progress" aria-hidden="true" />}
+
+    {!hideChrome && <Header lang={lang} alternateUrl={alternateUrl} />}
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    {!hideChrome && <Footer lang={lang} />}
+
+    <script is:inline>
+      (function () {
+        const toggleButtons = document.querySelectorAll('[data-theme-toggle]');
+        const updateLabels = (theme) => {
+          toggleButtons.forEach((btn) => {
+            const toLight = btn.getAttribute('data-label-light');
+            const toDark = btn.getAttribute('data-label-dark');
+            const labelEl = btn.querySelector('[data-theme-label]');
+            if (labelEl) {
+              labelEl.textContent = theme === 'obsidian' ? toLight : toDark;
+            }
+          });
+        };
+
+        const current = document.documentElement.getAttribute('data-theme') || 'obsidian';
+        updateLabels(current);
+
+        toggleButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const active = document.documentElement.getAttribute('data-theme') || 'obsidian';
+            const next = active === 'obsidian' ? 'parchment' : 'obsidian';
+            document.documentElement.setAttribute('data-theme', next);
+            try {
+              localStorage.setItem('nomos-theme', next);
+            } catch (_) {}
+            updateLabels(next);
+          });
+        });
+
+        const progressBar = document.getElementById('reading-progress');
+        if (progressBar) {
+          const onScroll = () => {
+            const doc = document.documentElement;
+            const total = doc.scrollHeight - doc.clientHeight;
+            const pct = total > 0 ? Math.min(100, Math.max(0, (window.scrollY / total) * 100)) : 0;
+            progressBar.style.width = pct + '%';
+          };
+          window.addEventListener('scroll', onScroll, { passive: true });
+          onScroll();
+        }
+      })();
+    </script>
+  </body>
+</html>

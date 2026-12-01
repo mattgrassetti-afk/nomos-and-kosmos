@@ -1,0 +1,71 @@
+---
+import { ROUTES, UI, type Lang } from '@/i18n/translations';
+import { profile } from '@/lib/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const routes = ROUTES[lang];
+const localized = profile[lang];
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t hairline mt-24" style="background-color: var(--bg-surface);">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8 py-14">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b hairline-subtle">
+      <div class="md:col-span-6 space-y-3">
+        <div class="font-display text-2xl tracking-[0.12em] uppercase" style="color: var(--ink-primary);">
+          {profile.siteTitle}
+        </div>
+        <p class="font-prose text-base leading-relaxed max-w-md" style="color: var(--ink-secondary);">
+          {t.footer.colophon}
+        </p>
+        <p class="font-mono-meta text-xs pt-1" style="color: var(--ink-muted);">
+          {profile.authorName} · {localized.role}
+        </p>
+      </div>
+
+      <div class="md:col-span-3 space-y-2.5">
+        <div class="font-mono-meta text-[11px] uppercase tracking-[0.16em]" style="color: var(--accent-gold);">
+          {lang === 'it' ? 'Sezioni' : 'Sections'}
+        </div>
+        <ul class="space-y-2 text-sm">
+          <li>
+            <a href={routes.home} class="hover:underline" style="color: var(--ink-secondary);">{t.nav.home}</a>
+          </li>
+          <li>
+            <a href={routes.articles} class="hover:underline" style="color: var(--ink-secondary);">{t.nav.articles}</a>
+          </li>
+          <li>
+            <a href={routes.library} class="hover:underline" style="color: var(--ink-secondary);">{t.nav.library}</a>
+          </li>
+          <li>
+            <a href={routes.research} class="hover:underline" style="color: var(--ink-secondary);">{t.nav.research}</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3 space-y-2.5">
+        <div class="font-mono-meta text-[11px] uppercase tracking-[0.16em]" style="color: var(--accent-gold);">
+          {t.research.contactSection}
+        </div>
+        <p class="text-sm" style="color: var(--ink-secondary);">
+          <a href={`mailto:${profile.email}`} class="underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent-gold-bright)]">
+            {profile.email}
+          </a>
+        </p>
+        <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">
+          {localized.affiliation}
+        </p>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono-meta text-[11px]" style="color: var(--ink-muted);">
+      <span>© {year} {profile.authorName} — {profile.siteTitle}</span>
+      <span>{t.footer.rights}</span>
+    </div>
+  </div>
+</footer>
