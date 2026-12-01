@@ -2,32 +2,33 @@
 @plugin "@tailwindcss/typography";
 
 /* ==========================================================================
-   OBSIDIANA SPECULATIVA (Default Dark) & CARTA DI STUDIO (Light Toggle)
+   BORDEAUX NOBILIARE (Default Dark) & CARTA DI STUDIO (Light Toggle)
    ========================================================================== */
 :root,
 [data-theme="obsidian"] {
-  --bg-canvas: #0B0D12;
-  --bg-surface: #12151E;
-  --bg-elevated: #181C27;
-  --bg-subtle: rgba(234, 228, 215, 0.035);
+  --bg-canvas: #160B0E;
+  --bg-surface: #221015;
+  --bg-elevated: #2E151C;
+  --bg-subtle: rgba(243, 236, 225, 0.04);
 
-  --ink-primary: #EAE4D7;
-  --ink-secondary: #A69F92;
-  --ink-muted: #767067;
+  --ink-primary: #F3ECE1;
+  --ink-secondary: #C6B7AE;
+  --ink-muted: #95807A;
 
-  --accent-gold: #C9A96E;
-  --accent-gold-bright: #DFC48E;
-  --accent-gold-soft: rgba(201, 169, 110, 0.14);
-  --accent-ivory: #D8D0C0;
-  --accent-cobalt: #7898B8;
-  --accent-crimson: #B86B70;
-  --accent-sage: #85A37E;
+  --accent-gold: #C9A45C;
+  --accent-gold-bright: #E4C788;
+  --accent-gold-soft: rgba(114, 24, 42, 0.42);
+  --accent-bordeaux: #6E1828;
+  --accent-ivory: #E8DDD0;
+  --accent-cobalt: #8BA6C4;
+  --accent-crimson: #D8727B;
+  --accent-sage: #8FAD88;
 
-  --border-hairline: rgba(201, 169, 110, 0.19);
-  --border-subtle: rgba(234, 228, 215, 0.09);
-  --border-strong: rgba(201, 169, 110, 0.42);
+  --border-hairline: rgba(201, 164, 92, 0.24);
+  --border-subtle: rgba(243, 236, 225, 0.11);
+  --border-strong: rgba(201, 164, 92, 0.52);
 
-  --shadow-subtle: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --shadow-subtle: 0 22px 54px rgba(10, 3, 5, 0.58);
   color-scheme: dark;
 }
 
@@ -72,6 +73,13 @@
     color: var(--ink-primary);
     min-height: 100vh;
     transition: background-color 0.28s ease, color 0.28s ease;
+  }
+
+  [data-theme="obsidian"] body {
+    background-image:
+      radial-gradient(ellipse 85% 42% at 50% 0%, rgba(102, 20, 36, 0.38) 0%, transparent 72%),
+      radial-gradient(circle at 88% 18%, rgba(201, 164, 92, 0.07) 0%, transparent 45%);
+    background-attachment: fixed;
   }
 
   ::selection {

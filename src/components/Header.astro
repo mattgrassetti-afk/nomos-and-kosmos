@@ -11,7 +11,6 @@ const { lang, alternateUrl } = Astro.props;
 const t = UI[lang];
 const routes = ROUTES[lang];
 const currentPath = Astro.url.pathname;
-const isDev = import.meta.env.DEV;
 
 const navItems = [
   { href: routes.articles, label: t.nav.articles },
@@ -63,17 +62,6 @@ const navItems = [
             </a>
           );
         })
-      }
-      {
-        isDev && (
-          <a
-            href="/studio"
-            class="text-xs uppercase tracking-[0.14em] font-mono-meta px-2.5 py-1 border transition-colors"
-            style="border-color: var(--border-strong); color: var(--accent-gold);"
-          >
-            ✦ {t.nav.studio}
-          </a>
-        )
       }
     </nav>
 
@@ -133,17 +121,6 @@ const navItems = [
           {item.label}
         </a>
       ))
-    }
-    {
-      isDev && (
-        <a
-          href="/studio"
-          class="block font-mono-meta text-xs uppercase tracking-[0.16em] py-1.5"
-          style="color: var(--accent-gold);"
-        >
-          ✦ {t.nav.studio}
-        </a>
-      )
     }
   </div>
 </header>
