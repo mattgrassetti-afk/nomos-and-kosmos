@@ -16,5 +16,8 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss(), studioApiPlugin()],
+    optimizeDeps: {
+      include: ['react', 'react-dom', 'marked', 'lucide-react'],
+    },
   },
 });
