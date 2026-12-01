@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="sanctumGlow" cx="50%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#3B2E1E" stop-opacity="0.65"/>
+      <stop offset="42%" stop-color="#171419" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0B0D12" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="silmarilRadiance" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF4D6" stop-opacity="0.95"/>
+      <stop offset="28%" stop-color="#DEC28B" stop-opacity="0.55"/>
+      <stop offset="65%" stop-color="#C9A96E" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="basalt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E2028"/>
+      <stop offset="100%" stop-color="#080A0F"/>
+    </linearGradient>
+    <linearGradient id="gemFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF8E3"/>
+      <stop offset="50%" stop-color="#D9BA7C"/>
+      <stop offset="100%" stop-color="#8A6526"/>
+    </linearGradient>
+    <pattern id="fineHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#C9A96E" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#sanctumGlow)"/>
+  <rect width="1200" height="675" fill="url(#fineHatch)"/>
+
+  <!-- Sacred geometry / Covenant arches -->
+  <g stroke="#C9A96E" stroke-opacity="0.2" stroke-width="0.9">
+    <circle cx="600" cy="272" r="190"/>
+    <circle cx="600" cy="272" r="245" stroke-dasharray="3 7"/>
+    <circle cx="600" cy="272" r="128" stroke-opacity="0.34"/>
+    <!-- Sacred triangle of the Three -->
+    <polygon points="600,118 468,348 732,348" stroke="#C9A96E" stroke-opacity="0.38" stroke-width="1"/>
+    <polygon points="600,425 468,195 732,195" stroke="#B36468" stroke-opacity="0.22" stroke-width="0.8" stroke-dasharray="4 5"/>
+    <!-- Vertical axis of fate -->
+    <line x1="600" y1="36" x2="600" y2="640" stroke-opacity="0.2"/>
+    <line x1="120" y1="272" x2="1080" y2="272" stroke-opacity="0.14"/>
+  </g>
+
+  <!-- Radiance behind the Three Jewels -->
+  <circle cx="600" cy="202" r="115" fill="url(#silmarilRadiance)"/>
+  <circle cx="515" cy="316" r="88" fill="url(#silmarilRadiance)"/>
+  <circle cx="685" cy="316" r="88" fill="url(#silmarilRadiance)"/>
+
+  <!-- Three crystalline geometric jewels (Silmarils) -->
+  <!-- Top Jewel -->
+  <g transform="translate(600, 202)">
+    <polygon points="0,-36 24,0 0,36 -24,0" fill="url(#gemFill)" stroke="#FFF5D6" stroke-width="1"/>
+    <polygon points="0,-36 10,0 0,36 -10,0" fill="#FFFDF5" fill-opacity="0.35"/>
+    <line x1="-24" y1="0" x2="24" y2="0" stroke="#8A6526" stroke-opacity="0.6" stroke-width="0.8"/>
+    <line x1="0" y1="-58" x2="0" y2="58" stroke="#DEC28B" stroke-opacity="0.45" stroke-width="0.8"/>
+    <line x1="-44" y1="0" x2="44" y2="0" stroke="#DEC28B" stroke-opacity="0.45" stroke-width="0.8"/>
+  </g>
+  <!-- Left Jewel -->
+  <g transform="translate(515, 316)">
+    <polygon points="0,-28 19,0 0,28 -19,0" fill="url(#gemFill)" stroke="#FFF5D6" stroke-width="0.9"/>
+    <polygon points="0,-28 8,0 0,28 -8,0" fill="#FFFDF5" fill-opacity="0.32"/>
+    <line x1="-19" y1="0" x2="19" y2="0" stroke="#8A6526" stroke-opacity="0.6" stroke-width="0.7"/>
+  </g>
+  <!-- Right Jewel -->
+  <g transform="translate(685, 316)">
+    <polygon points="0,-28 19,0 0,28 -19,0" fill="url(#gemFill)" stroke="#FFF5D6" stroke-width="0.9"/>
+    <polygon points="0,-28 8,0 0,28 -8,0" fill="#FFFDF5" fill-opacity="0.32"/>
+    <line x1="-19" y1="0" x2="19" y2="0" stroke="#8A6526" stroke-opacity="0.6" stroke-width="0.7"/>
+  </g>
+
+  <!-- Shattered classical basalt columns (Ruin & Law) -->
+  <g fill="url(#basalt)" stroke="#C9A96E" stroke-opacity="0.28" stroke-width="1">
+    <!-- Left columns -->
+    <polygon points="150,675 150,410 198,382 222,424 222,675"/>
+    <polygon points="262,675 262,468 310,452 328,486 328,675"/>
+    <polygon points="365,675 365,530 424,518 424,675"/>
+    <!-- Right columns -->
+    <polygon points="1050,675 1050,400 1002,374 978,418 978,675"/>
+    <polygon points="938,675 938,465 892,448 872,482 872,675"/>
+    <polygon points="835,675 835,528 776,515 776,675"/>
+  </g>
+
+  <!-- Fluting lines on basalt columns -->
+  <g stroke="#EAE4D7" stroke-opacity="0.1" stroke-width="0.8">
+    <line x1="170" y1="406" x2="170" y2="675"/>
+    <line x1="186" y1="395" x2="186" y2="675"/>
+    <line x1="204" y1="402" x2="204" y2="675"/>
+    <line x1="284" y1="464" x2="284" y2="675"/>
+    <line x1="304" y1="460" x2="304" y2="675"/>
+    <line x1="1030" y1="396" x2="1030" y2="675"/>
+    <line x1="1014" y1="386" x2="1014" y2="675"/>
+    <line x1="996" y1="396" x2="996" y2="675"/>
+    <line x1="916" y1="460" x2="916" y2="675"/>
+    <line x1="896" y1="458" x2="896" y2="675"/>
+  </g>
+
+  <!-- Fractured altar / abyss horizon -->
+  <path d="M 0 580 L 420 555 L 545 595 L 600 572 L 655 595 L 780 555 L 1200 580 L 1200 675 L 0 675 Z" fill="#090B10"/>
+  <path d="M 0 580 L 420 555 L 545 595 L 600 572 L 655 595 L 780 555 L 1200 580" stroke="#B36468" stroke-opacity="0.38" stroke-width="1"/>
+
+  <!-- Editorial inner frame -->
+  <rect x="26" y="26" width="1148" height="623" stroke="#C9A96E" stroke-opacity="0.28" stroke-width="1"/>
+  <path d="M 26 48 L 48 26 M 1152 26 L 1174 48 M 26 627 L 48 649 M 1152 649 L 1174 627" stroke="#C9A96E" stroke-opacity="0.45" stroke-width="1"/>
+</svg>
