@@ -1,0 +1,99 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArchiveFilter, { type FilterableArticleItem } from '@/components/ArchiveFilter';
+import {
+  ROUTES,
+  UI,
+  formatDate,
+  getCategoryAccent,
+  type CategoryKey,
+  type Lang,
+  type StatusKey,
+} from '@/i18n/translations';
+import {
+  estimateReadingTime,
+  getArticleUrl,
+  getSlugFromId,
+} from '@/lib/content-helpers';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const otherLang: Lang = lang === 'it' ? 'en' : 'it';
+
+const articles = (await getCollection('articles', ({ data }) => data.lang === lang)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const items: FilterableArticleItem[] = articles.map((entry) => {
+  const slug = getSlugFromId(entry.id);
+  return {
+    slug,
+    href: getArticleUrl(lang, slug),
+    title: entry.data.title,
+    subtitle: entry.data.subtitle,
+    abstract: entry.data.abstract,
+    category: entry.data.category,
+    categoryLabel: t.categories[entry.data.category],
+    categoryAccent: getCategoryAccent(entry.data.category),
+    status: entry.data.status,
+    statusLabel: t.statuses[entry.data.status],
+    dateFormatted: formatDate(entry.data.date, lang),
+    readingTime: estimateReadingTime(entry.body),
+    readingTimeLabel: t.article.readingTime,
+    readEssayLabel: t.home.readEssay,
+    coverImage: entry.data.coverImage,
+    tags: entry.data.tags,
+  };
+});
+
+const categories = (Object.keys(t.categories) as CategoryKey[]).map((key) => ({
+  key,
+  label: t.categories[key],
+}));
+
+const statuses = (Object.keys(t.statuses) as StatusKey[]).map((key) => ({
+  key,
+  label: t.statuses[key],
+}));
+---
+
+<BaseLayout
+  title={t.archive.title}
+  description={t.archive.subtitle}
+  lang={lang}
+  alternateUrl={ROUTES[otherLang].articles}
+>
+  <section class="mx-auto max-w-6xl px-5 sm:px-8 pt-14 sm:pt-18">
+    <header class="pb-10 mb-10 border-b hairline max-w-3xl space-y-4">
+      <div class="font-mono-meta text-[11px] uppercase tracking-[0.2em]" style="color: var(--accent-gold);">
+        {t.archive.eyebrow}
+      </div>
+      <h1 class="font-display text-5xl sm:text-6xl font-normal leading-tight">
+        {t.archive.title}
+      </h1>
+      <p class="font-prose text-xl leading-relaxed" style="color: var(--ink-secondary);">
+        {t.archive.subtitle}
+      </p>
+    </header>
+
+    <ArchiveFilter
+      client:load
+      items={items}
+      categories={categories}
+      statuses={statuses}
+      labels={{
+        searchPlaceholder: t.archive.searchPlaceholder,
+        allCategories: t.archive.allCategories,
+        allStatuses: t.archive.allStatuses,
+        resultsCount: t.archive.resultsCount,
+        empty: t.archive.empty,
+        reset: t.archive.reset,
+      }}
+    />
+  </section>
+</BaseLayout>

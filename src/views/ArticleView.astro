@@ -1,0 +1,294 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CitationBox from '@/components/CitationBox';
+import {
+  ROUTES,
+  UI,
+  formatDate,
+  getCategoryAccent,
+  type Lang,
+} from '@/i18n/translations';
+import {
+  buildCitations,
+  estimateReadingTime,
+  findArticleTranslation,
+  getArticleUrl,
+  getSlugFromId,
+} from '@/lib/content-helpers';
+import { profile } from '@/lib/profile';
+
+interface Props {
+  article: CollectionEntry<'articles'>;
+  lang: Lang;
+}
+
+const { article, lang } = Astro.props;
+const t = UI[lang];
+const otherLang: Lang = lang === 'it' ? 'en' : 'it';
+const slug = getSlugFromId(article.id);
+const currentPath = getArticleUrl(lang, slug);
+
+const allArticles = await getCollection('articles');
+const translation = findArticleTranslation(allArticles, article);
+const alternateUrl = translation
+  ? getArticleUrl(otherLang, getSlugFromId(translation.id))
+  : ROUTES[otherLang].articles;
+
+const { Content, headings } = await render(article);
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const readMin = estimateReadingTime(article.body);
+const accent = getCategoryAccent(article.data.category);
+
+const citations = buildCitations({
+  author: profile.authorName,
+  siteTitle: profile.siteTitle,
+  title: article.data.title,
+  date: article.data.date,
+  slug,
+  lang,
+  urlPath: currentPath,
+});
+---
+
+<BaseLayout
+  title={article.data.title}
+  description={article.data.abstract}
+  lang={lang}
+  alternateUrl={alternateUrl}
+  showProgress={true}
+>
+  <article class="mx-auto max-w-[82rem] px-5 sm:px-8 pt-10 sm:pt-14">
+    <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3 pb-8 font-mono-meta text-[11px] uppercase tracking-[0.15em]">
+      <a href={ROUTES[lang].articles} class="hover:underline" style="color: var(--ink-secondary);">
+        ← {t.article.backToArchive}
+      </a>
+      {
+        translation && (
+          <a
+            href={alternateUrl}
+            class="px-2.5 py-1 border hairline hover:border-[var(--accent-gold)] transition-colors"
+            style="color: var(--accent-gold);"
+          >
+            {t.article.readInOtherLang} →
+          </a>
+        )
+      }
+    </div>
+
+    <header class="max-w-4xl mx-auto pb-10 mb-10 border-b hairline space-y-6">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono-meta text-[11px] uppercase tracking-[0.16em]">
+        <span class="flex items-center gap-2" style={`color: ${accent};`}>
+          <span class="w-1.5 h-1.5 rounded-full inline-block" style={`background-color: ${accent};`}></span>
+          {t.categories[article.data.category]}
+        </span>
+        <span style="color: var(--ink-muted);">·</span>
+        <span style="color: var(--ink-secondary);">{t.statuses[article.data.status]}</span>
+        <span style="color: var(--ink-muted);">·</span>
+        <span style="color: var(--ink-muted);">{readMin} {t.article.readingTime}</span>
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-normal leading-[1.1] tracking-[-0.015em]">
+        {article.data.title}
+      </h1>
+
+      {
+        article.data.subtitle && (
+          <p class="font-display italic text-2xl sm:text-[1.65rem] leading-snug" style="color: var(--ink-secondary);">
+            {article.data.subtitle}
+          </p>
+        )
+      }
+
+      <p class="font-prose text-lg sm:text-xl leading-relaxed pt-1" style="color: var(--ink-secondary);">
+        {article.data.abstract}
+      </p>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 font-mono-meta text-xs" style="color: var(--ink-muted);">
+        <span>{profile.authorName}</span>
+        <span>
+          {t.article.publishedOn} <time datetime={article.data.date.toISOString()}>{formatDate(article.data.date, lang)}</time>
+        </span>
+        {
+          article.data.updatedDate && (
+            <span style="color: var(--accent-gold);">
+              {t.article.updatedOn}{' '}
+              <time datetime={article.data.updatedDate.toISOString()}>{formatDate(article.data.updatedDate, lang)}</time>
+            </span>
+          )
+        }
+      </div>
+
+      {
+        article.data.coverImage && (
+          <figure class="pt-4">
+            <div class="editorial-plate aspect-[16/9]">
+              <img src={article.data.coverImage} alt={article.data.title} class="w-full h-full object-cover" />
+            </div>
+            {article.data.coverCaption && (
+              <figcaption class="font-mono-meta text-[11px] mt-3 tracking-[0.04em]" style="color: var(--ink-muted);">
+                {article.data.coverCaption}
+              </figcaption>
+            )}
+          </figure>
+        )
+      }
+
+      {
+        article.data.epigraph && (
+          <blockquote
+            class="mt-6 pl-5 py-2 border-l max-w-2xl"
+            style="border-color: var(--accent-gold);"
+          >
+            <p class="font-display italic text-xl sm:text-2xl leading-relaxed" style="color: var(--ink-primary);">
+              «{article.data.epigraph.quote}»
+            </p>
+            <footer class="font-mono-meta text-xs mt-2 tracking-[0.06em]" style="color: var(--ink-muted);">
+              — {article.data.epigraph.author}
+              {article.data.epigraph.source && <span>, <em>{article.data.epigraph.source}</em></span>}
+            </footer>
+          </blockquote>
+        )
+      }
+    </header>
+
+    <div class="grid grid-cols-1 xl:grid-cols-[210px_minmax(0,680px)_270px] justify-center gap-10 xl:gap-12 items-start">
+      <aside class="hidden xl:block sticky top-24 pr-4">
+        {
+          tocHeadings.length > 0 && (
+            <div class="space-y-3">
+              <div class="font-mono-meta text-[10px] uppercase tracking-[0.18em]" style="color: var(--accent-gold);">
+                {t.article.tocTitle}
+              </div>
+              <nav aria-label={t.article.tocTitle}>
+                <ul class="space-y-2 border-l hairline-subtle pl-3">
+                  {tocHeadings.map((h) => (
+                    <li class={h.depth === 3 ? 'pl-3' : ''}>
+                      <a
+                        href={`#${h.slug}`}
+                        class="block font-prose text-sm leading-snug transition-colors hover:text-[var(--accent-gold-bright)]"
+                        style="color: var(--ink-muted);"
+                      >
+                        {h.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+          )
+        }
+      </aside>
+
+      <div class="min-w-0 mx-auto w-full max-w-[680px]">
+        <div class="philosophical-prose" data-article-body>
+          <Content />
+        </div>
+
+        {
+          article.data.tags.length > 0 && (
+            <div class="flex flex-wrap gap-2 pt-10 mt-10 border-t hairline-subtle">
+              {article.data.tags.map((tag) => (
+                <span
+                  class="font-mono-meta text-[11px] uppercase tracking-[0.12em] px-2.5 py-1 border hairline-subtle"
+                  style="color: var(--ink-muted);"
+                >
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          )
+        }
+
+        <section class="mt-14 pt-10 border-t hairline space-y-5">
+          <div class="flex items-center justify-between gap-4">
+            <h2 class="font-mono-meta text-xs uppercase tracking-[0.18em]" style="color: var(--accent-gold);">
+              {t.article.referencesTitle}
+            </h2>
+            <span class="font-mono-meta text-[11px]" style="color: var(--ink-muted);">
+              {article.data.references.length}
+            </span>
+          </div>
+
+          {
+            article.data.references.length === 0 ? (
+              <p class="font-prose text-base italic" style="color: var(--ink-muted);">
+                {t.article.referencesEmpty}
+              </p>
+            ) : (
+              <ol class="space-y-4">
+                {article.data.references.map((ref, idx) => (
+                  <li
+                    class="border p-4 sm:p-5 space-y-1.5"
+                    style="border-color: var(--border-subtle); background-color: var(--bg-surface);"
+                  >
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                      <div class="font-prose text-base sm:text-[1.05rem] leading-snug">
+                        <span class="font-mono-meta text-xs mr-2" style="color: var(--accent-gold);">
+                          [{String(idx + 1).padStart(2, '0')}]
+                        </span>
+                        <span style="color: var(--ink-primary);">{ref.author}</span>
+                        {ref.year && <span style="color: var(--ink-muted);"> ({ref.year})</span>},{' '}
+                        <em style="color: var(--ink-primary);">{ref.title}</em>.
+                      </div>
+                      {ref.addedDate && (
+                        <span
+                          class="font-mono-meta text-[10px] uppercase tracking-[0.12em] px-2 py-0.5 border"
+                          style="border-color: var(--border-hairline); color: var(--accent-gold);"
+                        >
+                          {t.article.addedNote} {ref.addedDate}
+                        </span>
+                      )}
+                    </div>
+                    {ref.note && (
+                      <p class="font-prose text-sm leading-relaxed pl-8" style="color: var(--ink-secondary);">
+                        {ref.note}
+                      </p>
+                    )}
+                    {ref.url && (
+                      <div class="pl-8 pt-0.5">
+                        <a
+                          href={ref.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="font-mono-meta text-[11px] underline underline-offset-4"
+                          style="color: var(--accent-gold);"
+                        >
+                          {ref.url} ↗
+                        </a>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            )
+          }
+        </section>
+
+        <div class="mt-10">
+          <CitationBox
+            client:visible
+            titleLabel={t.article.citeTitle}
+            copyLabel={t.article.copy}
+            copiedLabel={t.article.copied}
+            citations={citations}
+          />
+        </div>
+      </div>
+
+      <aside class="hidden xl:block">
+        <div
+          class="marginalia-rail"
+          data-marginalia-rail
+          data-note-label={t.article.noteLabel}
+          aria-label={t.article.marginaliaTitle}
+        ></div>
+      </aside>
+    </div>
+  </article>
+
+  <script>
+    import { initMarginalia } from '@/scripts/marginalia';
+    initMarginalia();
+  </script>
+</BaseLayout>

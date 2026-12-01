@@ -1,0 +1,90 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import LibraryFilter, { type FilterableReferenceItem } from '@/components/LibraryFilter';
+import {
+  ROUTES,
+  UI,
+  getCategoryAccent,
+  type CategoryKey,
+  type Lang,
+  type ReferenceKindKey,
+} from '@/i18n/translations';
+import { getReferenceUrl, getSlugFromId } from '@/lib/content-helpers';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const otherLang: Lang = lang === 'it' ? 'en' : 'it';
+
+const refs = (await getCollection('references', ({ data }) => data.lang === lang)).sort((a, b) =>
+  a.data.author.localeCompare(b.data.author)
+);
+
+const items: FilterableReferenceItem[] = refs.map((entry) => {
+  const slug = getSlugFromId(entry.id);
+  return {
+    slug,
+    href: getReferenceUrl(lang, slug),
+    title: entry.data.title,
+    author: entry.data.author,
+    year: entry.data.year,
+    kind: entry.data.kind,
+    kindLabel: t.referenceKinds[entry.data.kind],
+    domain: entry.data.domain,
+    domainLabel: t.categories[entry.data.domain],
+    domainAccent: getCategoryAccent(entry.data.domain),
+    summary: entry.data.summary,
+    recordLabel: lang === 'it' ? 'Scheda' : 'Record',
+    tags: entry.data.tags,
+  };
+});
+
+const kinds = (Object.keys(t.referenceKinds) as ReferenceKindKey[]).map((key) => ({
+  key,
+  label: t.referenceKinds[key],
+}));
+
+const domains = (Object.keys(t.categories) as CategoryKey[]).map((key) => ({
+  key,
+  label: t.categories[key],
+}));
+---
+
+<BaseLayout
+  title={t.library.title}
+  description={t.library.subtitle}
+  lang={lang}
+  alternateUrl={ROUTES[otherLang].library}
+>
+  <section class="mx-auto max-w-6xl px-5 sm:px-8 pt-14 sm:pt-18">
+    <header class="pb-10 mb-10 border-b hairline max-w-3xl space-y-4">
+      <div class="font-mono-meta text-[11px] uppercase tracking-[0.2em]" style="color: var(--accent-gold);">
+        {t.library.eyebrow}
+      </div>
+      <h1 class="font-display text-5xl sm:text-6xl font-normal leading-tight">
+        {t.library.title}
+      </h1>
+      <p class="font-prose text-xl leading-relaxed" style="color: var(--ink-secondary);">
+        {t.library.subtitle}
+      </p>
+    </header>
+
+    <LibraryFilter
+      client:load
+      items={items}
+      kinds={kinds}
+      domains={domains}
+      labels={{
+        searchPlaceholder: t.library.searchPlaceholder,
+        allKinds: t.library.allKinds,
+        allDomains: t.library.allDomains,
+        resultsCount: t.library.resultsCount,
+        empty: t.library.empty,
+      }}
+    />
+  </section>
+</BaseLayout>

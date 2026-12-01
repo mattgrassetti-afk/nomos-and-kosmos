@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import ReferenceView from '@/views/ReferenceView.astro';
+import { getSlugFromId } from '@/lib/content-helpers';
+
+export async function getStaticPaths() {
+  const refs = await getCollection('references', ({ data }) => data.lang === 'it');
+  return refs.map((reference) => ({
+    params: { slug: getSlugFromId(reference.id) },
+    props: { reference },
+  }));
+}
+
+const { reference } = Astro.props;
+---
+<ReferenceView reference={reference} lang="it" />

@@ -1,0 +1,18 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import StudioApp from '@/components/StudioApp';
+
+const isDev = import.meta.env.DEV;
+---
+
+<BaseLayout
+  title="Studio Editoriale"
+  description="Ambiente grafico locale per scrivere articoli, aggiungere riferimenti, gestire la Biblioteca e aggiornare il profilo dottorale."
+  lang="it"
+  alternateUrl="/en/"
+  hideChrome={false}
+>
+  <section class="mx-auto max-w-7xl px-5 sm:px-8 py-10">
+    <StudioApp client:only="react" isDev={isDev} />
+  </section>
+</BaseLayout>

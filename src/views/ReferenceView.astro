@@ -1,0 +1,161 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ROUTES, UI, getCategoryAccent, type Lang } from '@/i18n/translations';
+import {
+  findReferenceTranslation,
+  getReferenceUrl,
+  getSlugFromId,
+} from '@/lib/content-helpers';
+
+interface Props {
+  reference: CollectionEntry<'references'>;
+  lang: Lang;
+}
+
+const { reference, lang } = Astro.props;
+const t = UI[lang];
+const otherLang: Lang = lang === 'it' ? 'en' : 'it';
+
+const allRefs = await getCollection('references');
+const translation = findReferenceTranslation(allRefs, reference);
+const alternateUrl = translation
+  ? getReferenceUrl(otherLang, getSlugFromId(translation.id))
+  : ROUTES[otherLang].library;
+
+const { Content } = await render(reference);
+const accent = getCategoryAccent(reference.data.domain);
+---
+
+<BaseLayout
+  title={`${reference.data.title} — ${reference.data.author}`}
+  description={reference.data.summary}
+  lang={lang}
+  alternateUrl={alternateUrl}
+>
+  <article class="mx-auto max-w-4xl px-5 sm:px-8 pt-10 sm:pt-14">
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-8 font-mono-meta text-[11px] uppercase tracking-[0.15em]">
+      <a href={ROUTES[lang].library} class="hover:underline" style="color: var(--ink-secondary);">
+        ← {t.library.backToLibrary}
+      </a>
+      {
+        translation && (
+          <a
+            href={alternateUrl}
+            class="px-2.5 py-1 border hairline hover:border-[var(--accent-gold)]"
+            style="color: var(--accent-gold);"
+          >
+            {t.article.readInOtherLang} →
+          </a>
+        )
+      }
+    </div>
+
+    <header class="pb-8 mb-10 border-b hairline space-y-4">
+      <div class="flex flex-wrap items-center gap-3 font-mono-meta text-[11px] uppercase tracking-[0.16em]">
+        <span style={`color: ${accent};`}>{t.referenceKinds[reference.data.kind]}</span>
+        <span style="color: var(--ink-muted);">·</span>
+        <span style="color: var(--ink-secondary);">{t.categories[reference.data.domain]}</span>
+        <span style="color: var(--ink-muted);">·</span>
+        <span style="color: var(--ink-muted);">{reference.data.year}</span>
+      </div>
+
+      <p class="font-mono-meta text-sm uppercase tracking-[0.14em]" style="color: var(--ink-secondary);">
+        {reference.data.author}
+      </p>
+
+      <h1 class="font-display text-4xl sm:text-5xl font-normal leading-tight">
+        {reference.data.title}
+      </h1>
+
+      <p class="font-prose text-xl leading-relaxed" style="color: var(--ink-secondary);">
+        {reference.data.summary}
+      </p>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-8 space-y-8">
+        {
+          reference.data.keyQuote && (
+            <section class="border-l pl-5 py-2" style="border-color: var(--accent-gold);">
+              <div class="font-mono-meta text-[10px] uppercase tracking-[0.18em] mb-2" style="color: var(--accent-gold);">
+                {t.library.keyQuote}
+              </div>
+              <blockquote class="font-display italic text-2xl leading-relaxed" style="color: var(--ink-primary);">
+                «{reference.data.keyQuote}»
+              </blockquote>
+            </section>
+          )
+        }
+
+        <section class="space-y-4">
+          <div class="font-mono-meta text-[11px] uppercase tracking-[0.18em]" style="color: var(--accent-gold);">
+            {t.library.commentary}
+          </div>
+          <div class="philosophical-prose">
+            <Content />
+          </div>
+        </section>
+      </div>
+
+      <aside class="lg:col-span-4">
+        <div class="border hairline p-6 space-y-4 sticky top-24" style="background-color: var(--bg-surface);">
+          <h2 class="font-mono-meta text-[11px] uppercase tracking-[0.18em] pb-3 border-b hairline-subtle" style="color: var(--accent-gold);">
+            {t.library.metadata}
+          </h2>
+          <dl class="space-y-3 text-sm">
+            <div>
+              <dt class="font-mono-meta text-[10px] uppercase tracking-[0.14em]" style="color: var(--ink-muted);">
+                {t.library.author}
+              </dt>
+              <dd class="font-prose text-base mt-0.5">{reference.data.author}</dd>
+            </div>
+            <div>
+              <dt class="font-mono-meta text-[10px] uppercase tracking-[0.14em]" style="color: var(--ink-muted);">
+                {t.library.year}
+              </dt>
+              <dd class="font-prose text-base mt-0.5">{reference.data.year}</dd>
+            </div>
+            {
+              reference.data.publisher && (
+                <div>
+                  <dt class="font-mono-meta text-[10px] uppercase tracking-[0.14em]" style="color: var(--ink-muted);">
+                    {t.library.publisher}
+                  </dt>
+                  <dd class="font-prose text-base mt-0.5">{reference.data.publisher}</dd>
+                </div>
+              )
+            }
+            {
+              reference.data.identifier && (
+                <div>
+                  <dt class="font-mono-meta text-[10px] uppercase tracking-[0.14em]" style="color: var(--ink-muted);">
+                    {t.library.identifier}
+                  </dt>
+                  <dd class="font-mono-meta text-xs mt-0.5 break-all" style="color: var(--ink-secondary);">
+                    {reference.data.identifier}
+                  </dd>
+                </div>
+              )
+            }
+          </dl>
+
+          {
+            reference.data.tags.length > 0 && (
+              <div class="pt-4 border-t hairline-subtle flex flex-wrap gap-1.5">
+                {reference.data.tags.map((tag) => (
+                  <span
+                    class="font-mono-meta text-[10px] uppercase tracking-[0.1em] px-2 py-0.5 border hairline-subtle"
+                    style="color: var(--ink-muted);"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            )
+          }
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

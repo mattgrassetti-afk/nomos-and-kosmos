@@ -1,0 +1,186 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AstrolabeDiagram from '@/components/AstrolabeDiagram.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import ReferenceCard from '@/components/ReferenceCard.astro';
+import { ROUTES, UI, type Lang } from '@/i18n/translations';
+import { profile } from '@/lib/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const routes = ROUTES[lang];
+const otherLang: Lang = lang === 'it' ? 'en' : 'it';
+const localized = profile[lang];
+
+const articles = (await getCollection('articles', ({ data }) => data.lang === lang)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const featuredArticle = articles.find((a) => a.data.featured) ?? articles[0];
+const recentArticles = articles.filter((a) => a.id !== featuredArticle?.id).slice(0, 4);
+
+const references = (await getCollection('references', ({ data }) => data.lang === lang))
+  .sort((a, b) => a.data.author.localeCompare(b.data.author))
+  .slice(0, 3);
+---
+
+<BaseLayout title={profile.siteTitle} description={localized.tagline} lang={lang} alternateUrl={ROUTES[otherLang].home}>
+  <section class="border-b hairline">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="font-mono-meta text-[11px] uppercase tracking-[0.2em] flex items-center gap-3" style="color: var(--accent-gold);">
+            <span class="inline-block w-6 h-[1px]" style="background-color: var(--accent-gold);"></span>
+            <span>{t.home.eyebrow}</span>
+          </div>
+
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-[4.25rem] font-normal leading-[1.06] tracking-[-0.015em]">
+            {profile.siteTitle}
+          </h1>
+
+          <p class="font-prose text-xl sm:text-2xl leading-[1.55] max-w-2xl" style="color: var(--ink-primary);">
+            {localized.heroStatement}
+          </p>
+
+          <p class="font-mono-meta text-xs tracking-[0.06em]" style="color: var(--ink-secondary);">
+            {profile.authorName} — {localized.role}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-3">
+            <a
+              href={routes.articles}
+              class="font-mono-meta text-xs uppercase tracking-[0.16em] px-6 py-3 border transition-colors"
+              style="border-color: var(--accent-gold); background-color: var(--accent-gold-soft); color: var(--accent-gold-bright);"
+            >
+              {t.home.ctaArticles} →
+            </a>
+            <a
+              href={routes.research}
+              class="font-mono-meta text-xs uppercase tracking-[0.16em] px-6 py-3 border hairline transition-colors hover:border-[var(--accent-gold)]"
+              style="color: var(--ink-secondary);"
+            >
+              {t.home.ctaResearch}
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex justify-center">
+          <AstrolabeDiagram />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px mt-14 border hairline" style="background-color: var(--border-hairline);">
+        {
+          t.home.poles.map((pole) => (
+            <div class="p-5" style="background-color: var(--bg-canvas);">
+              <div class="font-mono-meta text-[11px] tracking-[0.22em] mb-1.5" style="color: var(--accent-gold);">
+                {pole.term}
+              </div>
+              <p class="font-prose text-sm leading-relaxed" style="color: var(--ink-secondary);">
+                {pole.desc}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    featuredArticle && (
+      <section class="mx-auto max-w-6xl px-5 sm:px-8 pt-16 sm:pt-20">
+        <div class="flex items-center justify-between gap-4 mb-6">
+          <div class="font-mono-meta text-[11px] uppercase tracking-[0.2em]" style="color: var(--accent-gold);">
+            01 / {t.home.featuredLabel}
+          </div>
+          <div class="flex-1 h-[1px]" style="background-color: var(--border-subtle);" />
+        </div>
+
+        <ArticleCard article={featuredArticle} lang={lang} featured={true} />
+      </section>
+    )
+  }
+
+  <section class="mx-auto max-w-6xl px-5 sm:px-8 pt-16 sm:pt-20">
+    <div class="flex items-center justify-between gap-4 mb-6">
+      <div class="font-mono-meta text-[11px] uppercase tracking-[0.2em]" style="color: var(--accent-gold);">
+        02 / {t.home.recentLabel}
+      </div>
+      <div class="flex-1 h-[1px]" style="background-color: var(--border-subtle);"></div>
+      <a
+        href={routes.articles}
+        class="font-mono-meta text-[11px] uppercase tracking-[0.14em] hover:underline"
+        style="color: var(--ink-secondary);"
+      >
+        {t.home.allArticles} →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {recentArticles.map((article) => <ArticleCard article={article} lang={lang} />)}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 sm:px-8 pt-16 sm:pt-24">
+    <div class="flex items-center justify-between gap-4 mb-6">
+      <div class="font-mono-meta text-[11px] uppercase tracking-[0.2em]" style="color: var(--accent-gold);">
+        03 / {t.home.libraryLabel}
+      </div>
+      <div class="flex-1 h-[1px]" style="background-color: var(--border-subtle);"></div>
+      <a
+        href={routes.library}
+        class="font-mono-meta text-[11px] uppercase tracking-[0.14em] hover:underline"
+        style="color: var(--ink-secondary);"
+      >
+        {t.home.allLibrary} →
+      </a>
+    </div>
+
+    <p class="font-prose text-lg mb-7 max-w-2xl" style="color: var(--ink-secondary);">
+      {t.home.libraryDesc}
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {references.map((ref) => <ReferenceCard reference={ref} lang={lang} />)}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 sm:px-8 pt-16 sm:pt-24">
+    <div class="border hairline p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" style="background-color: var(--bg-surface);">
+      <div class="lg:col-span-8 space-y-4">
+        <div class="font-mono-meta text-[11px] uppercase tracking-[0.2em]" style="color: var(--accent-gold);">
+          04 / {t.home.researchLabel} · {localized.phd.cycle}
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl font-medium leading-tight">
+          {localized.phd.title}
+        </h2>
+        <p class="font-prose text-base sm:text-lg leading-relaxed" style="color: var(--ink-secondary);">
+          {localized.phd.abstract}
+        </p>
+      </div>
+      <div class="lg:col-span-4 flex flex-col items-start lg:items-end justify-between gap-5">
+        <div class="flex flex-wrap lg:justify-end gap-1.5">
+          {
+            localized.phd.keywords.slice(0, 4).map((kw) => (
+              <span class="font-mono-meta text-[10px] uppercase tracking-[0.12em] px-2.5 py-1 border hairline-subtle" style="color: var(--ink-muted);">
+                {kw}
+              </span>
+            ))
+          }
+        </div>
+        <a
+          href={routes.research}
+          class="font-mono-meta text-xs uppercase tracking-[0.16em] px-5 py-3 border transition-colors"
+          style="border-color: var(--border-strong); color: var(--accent-gold-bright);"
+        >
+          {t.home.readResearch} →
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
