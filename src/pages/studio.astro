@@ -5,32 +5,22 @@ import StudioApp from '@/components/StudioApp';
 const isDev = import.meta.env.DEV;
 ---
 
-{
-  isDev ? (
-    <BaseLayout
-      title="Studio Editoriale"
-      description="Ambiente grafico locale per scrivere articoli, aggiungere riferimenti, gestire la Biblioteca e aggiornare il profilo dottorale."
-      lang="it"
-      alternateUrl="/en/"
-      hideChrome={false}
-    >
+<BaseLayout
+  title={isDev ? 'Studio Editoriale' : 'NOMOS & KOSMOS'}
+  description="Ambiente grafico locale per scrivere articoli, aggiungere riferimenti, gestire la Biblioteca e aggiornare il profilo dottorale."
+  lang="it"
+  alternateUrl="/en/"
+  hideChrome={!isDev}
+>
+  {
+    isDev ? (
       <section class="mx-auto max-w-7xl px-5 sm:px-8 py-10">
         <StudioApp client:only="react" isDev={true} />
       </section>
-    </BaseLayout>
-  ) : (
-    <!doctype html>
-    <html lang="it">
-      <head>
-        <meta charset="UTF-8" />
-        <meta name="robots" content="noindex, nofollow" />
-        <meta http-equiv="refresh" content="0;url=/it/" />
-        <title>NOMOS & KOSMOS</title>
-        <script is:inline>
-          window.location.replace('/it/');
-        </script>
-      </head>
-      <body style="background:#160B0E;color:#F3ECE1;" />
-    </html>
-  )
-}
+    ) : (
+      <script is:inline>
+        window.location.replace('/it/');
+      </script>
+    )
+  }
+</BaseLayout>
