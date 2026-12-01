@@ -1,0 +1,377 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* ==========================================================================
+   OBSIDIANA SPECULATIVA (Default Dark) & CARTA DI STUDIO (Light Toggle)
+   ========================================================================== */
+:root,
+[data-theme="obsidian"] {
+  --bg-canvas: #0B0D12;
+  --bg-surface: #12151E;
+  --bg-elevated: #181C27;
+  --bg-subtle: rgba(234, 228, 215, 0.035);
+
+  --ink-primary: #EAE4D7;
+  --ink-secondary: #A69F92;
+  --ink-muted: #767067;
+
+  --accent-gold: #C9A96E;
+  --accent-gold-bright: #DFC48E;
+  --accent-gold-soft: rgba(201, 169, 110, 0.14);
+  --accent-ivory: #D8D0C0;
+  --accent-cobalt: #7898B8;
+  --accent-crimson: #B86B70;
+  --accent-sage: #85A37E;
+
+  --border-hairline: rgba(201, 169, 110, 0.19);
+  --border-subtle: rgba(234, 228, 215, 0.09);
+  --border-strong: rgba(201, 169, 110, 0.42);
+
+  --shadow-subtle: 0 20px 50px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+[data-theme="parchment"] {
+  --bg-canvas: #F5F1E8;
+  --bg-surface: #ECE6D9;
+  --bg-elevated: #E3DBCA;
+  --bg-subtle: rgba(26, 24, 21, 0.035);
+
+  --ink-primary: #1A1815;
+  --ink-secondary: #544E44;
+  --ink-muted: #7C756A;
+
+  --accent-gold: #8A6526;
+  --accent-gold-bright: #6F4F1A;
+  --accent-gold-soft: rgba(138, 101, 38, 0.11);
+  --accent-ivory: #3A352E;
+  --accent-cobalt: #2D5172;
+  --accent-crimson: #88383D;
+  --accent-sage: #3D6037;
+
+  --border-hairline: rgba(26, 24, 21, 0.15);
+  --border-subtle: rgba(26, 24, 21, 0.09);
+  --border-strong: rgba(138, 101, 38, 0.45);
+
+  --shadow-subtle: 0 18px 40px rgba(26, 24, 21, 0.08);
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    min-height: 100vh;
+    transition: background-color 0.28s ease, color 0.28s ease;
+  }
+
+  ::selection {
+    background-color: var(--accent-gold-soft);
+    color: var(--accent-gold-bright);
+  }
+}
+
+.font-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-prose {
+  font-family: 'Newsreader', Georgia, serif;
+}
+
+.font-mono-meta {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Structural editorial hairlines */
+.hairline {
+  border-color: var(--border-hairline);
+}
+
+.hairline-subtle {
+  border-color: var(--border-subtle);
+}
+
+/* Cover Plate editorial treatment */
+.editorial-plate {
+  position: relative;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+  overflow: hidden;
+}
+
+.editorial-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+[data-theme="parchment"] .editorial-plate img {
+  filter: contrast(0.96) saturate(0.92);
+}
+
+/* Subtle slow orbital drift for the Hero Astrolabe */
+@keyframes slowOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.astrolabe-orbit-slow {
+  transform-origin: 240px 240px;
+  animation: slowOrbit 140s linear infinite;
+}
+
+.astrolabe-orbit-reverse {
+  transform-origin: 240px 240px;
+  animation: slowOrbit 190s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astrolabe-orbit-slow,
+  .astrolabe-orbit-reverse {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   PHILOSOPHICAL PROSE & CRITICAL APPARATUS (MARGINALIA)
+   ========================================================================== */
+.philosophical-prose {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.1875rem; /* 19px */
+  line-height: 1.8;
+  color: var(--ink-primary);
+  font-variant-numeric: oldstyle-nums;
+  max-width: 65ch;
+}
+
+.philosophical-prose > p:first-of-type::first-letter {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 3.6rem;
+  line-height: 0.82;
+  float: left;
+  padding-right: 0.65rem;
+  padding-top: 0.25rem;
+  color: var(--accent-gold);
+  font-weight: 500;
+}
+
+.philosophical-prose p {
+  margin-bottom: 1.45rem;
+}
+
+.philosophical-prose h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.95rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--ink-primary);
+  margin-top: 3.1rem;
+  margin-bottom: 1.15rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  scroll-margin-top: 6rem;
+}
+
+.philosophical-prose h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--accent-gold-bright);
+  margin-top: 2.2rem;
+  margin-bottom: 0.85rem;
+  scroll-margin-top: 6rem;
+}
+
+.philosophical-prose blockquote {
+  margin: 2rem 0;
+  padding: 0.4rem 0 0.4rem 1.5rem;
+  border-left: 1px solid var(--accent-gold);
+  font-style: italic;
+  color: var(--ink-secondary);
+}
+
+.philosophical-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.philosophical-prose a {
+  color: var(--accent-gold-bright);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 4px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.philosophical-prose a:hover {
+  color: var(--ink-primary);
+  text-decoration-color: var(--accent-gold);
+}
+
+.philosophical-prose ul,
+.philosophical-prose ol {
+  margin: 1.35rem 0 1.65rem 1.4rem;
+}
+
+.philosophical-prose ul {
+  list-style-type: disc;
+}
+
+.philosophical-prose ol {
+  list-style-type: decimal;
+}
+
+.philosophical-prose li {
+  margin-bottom: 0.55rem;
+  padding-left: 0.35rem;
+}
+
+.philosophical-prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-hairline);
+  margin: 2.8rem auto;
+  width: 38%;
+}
+
+.philosophical-prose img {
+  border: 1px solid var(--border-hairline);
+  margin: 2.2rem 0;
+  width: 100%;
+  height: auto;
+}
+
+/* Footnote references inside prose */
+.philosophical-prose sup a[data-footnote-ref] {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--accent-gold);
+  text-decoration: none;
+  padding: 0.08rem 0.28rem;
+  margin-left: 0.1rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 2px;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.philosophical-prose sup a[data-footnote-ref]:hover,
+.philosophical-prose sup a[data-footnote-ref].is-active {
+  background-color: var(--accent-gold-soft);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold-bright);
+}
+
+/* Bottom footnotes section (kept for accessibility, mobile fallback & semantic clarity) */
+.philosophical-prose section.footnotes {
+  margin-top: 3.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.philosophical-prose section.footnotes h2 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--accent-gold);
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+  margin-bottom: 1rem;
+}
+
+.philosophical-prose section.footnotes ol {
+  margin-left: 1.25rem;
+}
+
+.philosophical-prose section.footnotes li {
+  margin-bottom: 0.75rem;
+}
+
+.philosophical-prose section.footnotes a[data-footnote-backref] {
+  text-decoration: none;
+  margin-left: 0.35rem;
+  color: var(--accent-gold);
+}
+
+/* Desktop Marginalia Rail */
+.marginalia-rail {
+  position: relative;
+}
+
+.marginalia-note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding-left: 1rem;
+  border-left: 1px solid var(--border-hairline);
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.marginalia-note.is-active {
+  border-left-color: var(--accent-gold);
+  color: var(--ink-primary);
+}
+
+.marginalia-note-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--accent-gold);
+  letter-spacing: 0.08em;
+  margin-right: 0.45rem;
+}
+
+/* Mobile inline expanded marginalia */
+.marginalia-inline-drawer {
+  margin: 0.9rem 0 1.4rem 0;
+  padding: 0.9rem 1.1rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-left: 2px solid var(--accent-gold);
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+/* On wide screens where marginalia rail is active, keep bottom footnotes subtle or compact */
+@media (min-width: 1200px) {
+  .has-marginalia-rail section.footnotes {
+    display: none;
+  }
+}
+
+/* Reading progress bar */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-bright));
+  z-index: 60;
+  transition: width 0.08s linear;
+}
