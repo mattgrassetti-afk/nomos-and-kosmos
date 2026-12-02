@@ -30,6 +30,7 @@ const references = (await getCollection('references', ({ data }) => data.lang ==
 ---
 
 <BaseLayout title={profile.siteTitle} description={localized.tagline} lang={lang} alternateUrl={ROUTES[otherLang].home}>
+  <!-- Hero Section -->
   <section class="border-b hairline">
     <div class="mx-auto max-w-6xl px-5 sm:px-8 py-14 sm:py-20 lg:py-24">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -43,9 +44,28 @@ const references = (await getCollection('references', ({ data }) => data.lang ==
             {profile.siteTitle}
           </h1>
 
-          <p class="font-prose text-xl sm:text-2xl leading-[1.55] max-w-2xl" style="color: var(--ink-primary);">
-            {localized.heroStatement}
-          </p>
+          {
+            localized.heroQuoteAttribution ? (
+              <blockquote
+                class="border-l-2 pl-5 py-1 max-w-2xl space-y-2"
+                style="border-color: var(--accent-gold);"
+              >
+                <p class="font-prose italic text-xl sm:text-2xl leading-[1.55]" style="color: var(--ink-primary);">
+                  {lang === 'it' ? `«${localized.heroStatement}»` : `“${localized.heroStatement}”`}
+                </p>
+                <footer
+                  class="font-mono-meta text-xs uppercase tracking-[0.14em] not-italic"
+                  style="color: var(--accent-gold);"
+                >
+                  — {localized.heroQuoteAttribution}
+                </footer>
+              </blockquote>
+            ) : (
+              <p class="font-prose text-xl sm:text-2xl leading-[1.55] max-w-2xl" style="color: var(--ink-primary);">
+                {localized.heroStatement}
+              </p>
+            )
+          }
 
           <p class="font-mono-meta text-xs tracking-[0.06em]" style="color: var(--ink-secondary);">
             {profile.authorName} — {localized.role}
@@ -74,6 +94,7 @@ const references = (await getCollection('references', ({ data }) => data.lang ==
         </div>
       </div>
 
+      <!-- Four Conceptual Poles -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px mt-14 border hairline" style="background-color: var(--border-hairline);">
         {
           t.home.poles.map((pole) => (
@@ -91,6 +112,7 @@ const references = (await getCollection('references', ({ data }) => data.lang ==
     </div>
   </section>
 
+  <!-- Featured Essay -->
   {
     featuredArticle && (
       <section class="mx-auto max-w-6xl px-5 sm:px-8 pt-16 sm:pt-20">
@@ -106,6 +128,7 @@ const references = (await getCollection('references', ({ data }) => data.lang ==
     )
   }
 
+  <!-- Recent Writings -->
   <section class="mx-auto max-w-6xl px-5 sm:px-8 pt-16 sm:pt-20">
     <div class="flex items-center justify-between gap-4 mb-6">
       <div class="font-mono-meta text-[11px] uppercase tracking-[0.2em]" style="color: var(--accent-gold);">
@@ -126,6 +149,7 @@ const references = (await getCollection('references', ({ data }) => data.lang ==
     </div>
   </section>
 
+  <!-- Library & Doctoral Project Split -->
   <section class="mx-auto max-w-6xl px-5 sm:px-8 pt-16 sm:pt-24">
     <div class="flex items-center justify-between gap-4 mb-6">
       <div class="font-mono-meta text-[11px] uppercase tracking-[0.2em]" style="color: var(--accent-gold);">
@@ -150,15 +174,24 @@ const references = (await getCollection('references', ({ data }) => data.lang ==
     </div>
   </section>
 
+  <!-- Doctoral Research Callout -->
   <section class="mx-auto max-w-6xl px-5 sm:px-8 pt-16 sm:pt-24">
     <div class="border hairline p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" style="background-color: var(--bg-surface);">
       <div class="lg:col-span-8 space-y-4">
         <div class="font-mono-meta text-[11px] uppercase tracking-[0.2em]" style="color: var(--accent-gold);">
-          04 / {t.home.researchLabel} · {localized.phd.cycle}
+          04 / {t.home.researchLabel}{localized.phd.cycle ? ` · ${localized.phd.cycle}` : ''}
         </div>
-        <h2 class="font-display text-3xl sm:text-4xl font-medium leading-tight">
-          {localized.phd.title}
-        </h2>
+        {
+          localized.phd.title ? (
+            <h2 class="font-display text-3xl sm:text-4xl font-medium leading-tight">
+              {localized.phd.title}
+            </h2>
+          ) : (
+            <h2 class="font-display text-2xl sm:text-3xl font-normal leading-snug" style="color: var(--ink-primary);">
+              {localized.phd.institution}
+            </h2>
+          )
+        }
         <p class="font-prose text-base sm:text-lg leading-relaxed" style="color: var(--ink-secondary);">
           {localized.phd.abstract}
         </p>

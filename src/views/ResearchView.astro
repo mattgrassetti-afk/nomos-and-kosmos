@@ -11,15 +11,27 @@ const { lang } = Astro.props;
 const t = UI[lang];
 const otherLang: Lang = lang === 'it' ? 'en' : 'it';
 const localized = profile[lang];
+
+const hasResearchLines = localized.researchLines.length > 0;
+const hasPublications = localized.publications.length > 0;
+const hasTalks = localized.talks.length > 0;
+
+let sectionIndex = 1;
+const fmtNum = (n: number) => String(n).padStart(2, '0');
+const phdNum = fmtNum(sectionIndex++);
+const linesNum = hasResearchLines ? fmtNum(sectionIndex++) : '';
+const pubsNum = hasPublications ? fmtNum(sectionIndex++) : '';
+const talksNum = hasTalks ? fmtNum(sectionIndex++) : '';
 ---
 
 <BaseLayout
   title={t.research.title}
-  description={localized.phd.title}
+  description={localized.phd.title || localized.phd.institution}
   lang={lang}
   alternateUrl={ROUTES[otherLang].research}
 >
   <section class="mx-auto max-w-5xl px-5 sm:px-8 pt-14 sm:pt-18 space-y-16">
+    <!-- Profile Header -->
     <header class="pb-12 border-b hairline grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <div class="lg:col-span-8 space-y-5">
         <div class="font-mono-meta text-[11px] uppercase tracking-[0.2em]" style="color: var(--accent-gold);">
@@ -67,14 +79,27 @@ const localized = profile[lang];
               {localized.affiliation}
             </p>
           </div>
+          {
+            profile.location && (
+              <div>
+                <div class="font-mono-meta text-[10px] uppercase tracking-[0.14em]" style="color: var(--ink-muted);">
+                  {lang === 'it' ? 'Sede / Città' : 'Location'}
+                </div>
+                <p class="font-prose text-sm mt-0.5" style="color: var(--ink-secondary);">
+                  {profile.location}
+                </p>
+              </div>
+            )
+          }
         </div>
       </aside>
     </header>
 
+    <!-- PhD Dissertation Project -->
     <section class="space-y-6">
       <div class="flex items-center gap-4">
         <h2 class="font-mono-meta text-xs uppercase tracking-[0.2em]" style="color: var(--accent-gold);">
-          01 / {t.research.phdSection}
+          {phdNum} / {t.research.phdSection}
         </h2>
         <div class="flex-1 h-[1px]" style="background-color: var(--border-subtle);"></div>
       </div>
@@ -82,118 +107,132 @@ const localized = profile[lang];
       <div class="border hairline p-6 sm:p-9 space-y-6" style="background-color: var(--bg-surface);">
         <div class="flex flex-wrap items-center justify-between gap-2 font-mono-meta text-[11px] uppercase tracking-[0.14em]" style="color: var(--ink-muted);">
           <span>{localized.phd.institution}</span>
-          <span style="color: var(--accent-gold);">{localized.phd.cycle}</span>
+          {localized.phd.cycle && <span style="color: var(--accent-gold);">{localized.phd.cycle}</span>}
         </div>
 
-        <h3 class="font-display text-3xl sm:text-4xl font-medium leading-snug">
-          {localized.phd.title}
-        </h3>
+        {
+          localized.phd.title && (
+            <h3 class="font-display text-3xl sm:text-4xl font-medium leading-snug">
+              {localized.phd.title}
+            </h3>
+          )
+        }
 
         <p class="font-prose text-lg leading-[1.78]" style="color: var(--ink-secondary);">
           {localized.phd.abstract}
         </p>
 
-        <div class="pt-4 border-t hairline-subtle flex flex-wrap items-center gap-2">
-          <span class="font-mono-meta text-[10px] uppercase tracking-[0.14em] mr-2" style="color: var(--ink-muted);">
-            {t.research.keywords}:
-          </span>
-          {
-            localized.phd.keywords.map((kw) => (
-              <span
-                class="font-mono-meta text-[11px] px-2.5 py-1 border hairline-subtle"
-                style="color: var(--ink-secondary);"
-              >
-                {kw}
-              </span>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
-    <section class="space-y-6">
-      <div class="flex items-center gap-4">
-        <h2 class="font-mono-meta text-xs uppercase tracking-[0.2em]" style="color: var(--accent-gold);">
-          02 / {t.research.interestsSection}
-        </h2>
-        <div class="flex-1 h-[1px]" style="background-color: var(--border-subtle);"></div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         {
-          localized.researchLines.map((line, i) => (
-            <div class="border hairline p-6 space-y-3" style="background-color: var(--bg-surface);">
-              <div class="font-mono-meta text-xs" style="color: var(--accent-gold);">
-                I.{i + 1}
-              </div>
-              <h3 class="font-display text-2xl font-medium leading-snug">{line.title}</h3>
-              <p class="font-prose text-base leading-relaxed" style="color: var(--ink-secondary);">
-                {line.description}
-              </p>
+          localized.phd.keywords.length > 0 && (
+            <div class="pt-4 border-t hairline-subtle flex flex-wrap items-center gap-2">
+              <span class="font-mono-meta text-[10px] uppercase tracking-[0.14em] mr-2" style="color: var(--ink-muted);">
+                {t.research.keywords}:
+              </span>
+              {localized.phd.keywords.map((kw) => (
+                <span
+                  class="font-mono-meta text-[11px] px-2.5 py-1 border hairline-subtle"
+                  style="color: var(--ink-secondary);"
+                >
+                  {kw}
+                </span>
+              ))}
             </div>
-          ))
+          )
         }
       </div>
     </section>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-      <section class="space-y-6">
-        <div class="flex items-center gap-4">
-          <h2 class="font-mono-meta text-xs uppercase tracking-[0.2em]" style="color: var(--accent-gold);">
-            03 / {t.research.publicationsSection}
-          </h2>
-          <div class="flex-1 h-[1px]" style="background-color: var(--border-subtle);"></div>
+    <!-- Research Lines (rendered only when populated) -->
+    {
+      hasResearchLines && (
+        <section class="space-y-6">
+          <div class="flex items-center gap-4">
+            <h2 class="font-mono-meta text-xs uppercase tracking-[0.2em]" style="color: var(--accent-gold);">
+              {linesNum} / {t.research.interestsSection}
+            </h2>
+            <div class="flex-1 h-[1px]" style="background-color: var(--border-subtle);" />
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {localized.researchLines.map((line, i) => (
+              <div class="border hairline p-6 space-y-3" style="background-color: var(--bg-surface);">
+                <div class="font-mono-meta text-xs" style="color: var(--accent-gold);">
+                  I.{i + 1}
+                </div>
+                <h3 class="font-display text-2xl font-medium leading-snug">{line.title}</h3>
+                <p class="font-prose text-base leading-relaxed" style="color: var(--ink-secondary);">
+                  {line.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <!-- Publications & Talks (each rendered only when populated) -->
+    {
+      (hasPublications || hasTalks) && (
+        <div class={`grid grid-cols-1 ${hasPublications && hasTalks ? 'lg:grid-cols-2' : ''} gap-12`}>
+          {hasPublications && (
+            <section class="space-y-6">
+              <div class="flex items-center gap-4">
+                <h2 class="font-mono-meta text-xs uppercase tracking-[0.2em]" style="color: var(--accent-gold);">
+                  {pubsNum} / {t.research.publicationsSection}
+                </h2>
+                <div class="flex-1 h-[1px]" style="background-color: var(--border-subtle);" />
+              </div>
+
+              <ul class="space-y-5">
+                {localized.publications.map((pub) => (
+                  <li class="border-l pl-5 py-1 space-y-1.5" style="border-color: var(--border-hairline);">
+                    <div class="font-mono-meta text-[11px] uppercase tracking-[0.14em]" style="color: var(--accent-gold);">
+                      {pub.year} · {pub.type}
+                    </div>
+                    <div class="font-display text-2xl leading-snug">
+                      {pub.url ? (
+                        <a href={pub.url} target="_blank" rel="noopener noreferrer" class="hover:underline">
+                          {pub.title} ↗
+                        </a>
+                      ) : (
+                        pub.title
+                      )}
+                    </div>
+                    <div class="font-prose text-sm italic" style="color: var(--ink-secondary);">
+                      {pub.venue}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {hasTalks && (
+            <section class="space-y-6">
+              <div class="flex items-center gap-4">
+                <h2 class="font-mono-meta text-xs uppercase tracking-[0.2em]" style="color: var(--accent-gold);">
+                  {talksNum} / {t.research.talksSection}
+                </h2>
+                <div class="flex-1 h-[1px]" style="background-color: var(--border-subtle);" />
+              </div>
+
+              <ul class="space-y-5">
+                {localized.talks.map((talk) => (
+                  <li class="border-l pl-5 py-1 space-y-1.5" style="border-color: var(--border-hairline);">
+                    <div class="font-mono-meta text-[11px] uppercase tracking-[0.14em]" style="color: var(--ink-muted);">
+                      {talk.date}
+                    </div>
+                    <div class="font-display text-2xl leading-snug">{talk.title}</div>
+                    <div class="font-prose text-sm italic" style="color: var(--ink-secondary);">
+                      {talk.event}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
-
-        <ul class="space-y-5">
-          {
-            localized.publications.map((pub) => (
-              <li class="border-l pl-5 py-1 space-y-1.5" style="border-color: var(--border-hairline);">
-                <div class="font-mono-meta text-[11px] uppercase tracking-[0.14em]" style="color: var(--accent-gold);">
-                  {pub.year} · {pub.type}
-                </div>
-                <div class="font-display text-2xl leading-snug">
-                  {pub.url ? (
-                    <a href={pub.url} target="_blank" rel="noopener noreferrer" class="hover:underline">
-                      {pub.title} ↗
-                    </a>
-                  ) : (
-                    pub.title
-                  )}
-                </div>
-                <div class="font-prose text-sm italic" style="color: var(--ink-secondary);">
-                  {pub.venue}
-                </div>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-
-      <section class="space-y-6">
-        <div class="flex items-center gap-4">
-          <h2 class="font-mono-meta text-xs uppercase tracking-[0.2em]" style="color: var(--accent-gold);">
-            04 / {t.research.talksSection}
-          </h2>
-          <div class="flex-1 h-[1px]" style="background-color: var(--border-subtle);"></div>
-        </div>
-
-        <ul class="space-y-5">
-          {
-            localized.talks.map((talk) => (
-              <li class="border-l pl-5 py-1 space-y-1.5" style="border-color: var(--border-hairline);">
-                <div class="font-mono-meta text-[11px] uppercase tracking-[0.14em]" style="color: var(--ink-muted);">
-                  {talk.date}
-                </div>
-                <div class="font-display text-2xl leading-snug">{talk.title}</div>
-                <div class="font-prose text-sm italic" style="color: var(--ink-secondary);">
-                  {talk.event}
-                </div>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-    </div>
+      )
+    }
   </section>
 </BaseLayout>

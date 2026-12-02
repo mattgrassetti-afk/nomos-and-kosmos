@@ -5,6 +5,7 @@ export interface LocalizedProfile {
   affiliation: string;
   tagline: string;
   heroStatement: string;
+  heroQuoteAttribution?: string;
   bio: string[];
   phd: {
     title: string;

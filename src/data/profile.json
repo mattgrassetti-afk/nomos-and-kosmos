@@ -1,22 +1,23 @@
 {
   "siteTitle": "NOMOS & KOSMOS",
-  "authorName": "Dott. Nome Cognome",
-  "email": "nome.cognome@universita.it",
-  "location": "Italia",
+  "authorName": "Dott. Grassetti Matteo",
+  "email": "cta.grassetti@gmail.com",
+  "location": "Roma",
   "it": {
-    "role": "Dottorando in Filosofia del Diritto",
-    "affiliation": "Dipartimento di Giurisprudenza · Università degli Studi",
+    "role": "Dottorando in Scienze Religiose – indirizzo Diritto, Politica e Religioni",
+    "affiliation": "Dipartimento di Teologia – Università della Svizzera Italiana",
     "tagline": "Quaderni di filosofia del diritto, teoria normativa e immaginari speculativi.",
-    "heroStatement": "Indago le forme del diritto, del potere e della promessa ai confini tra norma giuridica, filosofia politica, fantascienza e mito.",
+    "heroStatement": "Una vita senza ricerca non è degna di essere vissuta.",
+    "heroQuoteAttribution": "Platone, Apologia di Socrate, 38a",
     "bio": [
-      "Sono dottorando in Filosofia del Diritto. La mia ricerca ruota attorno alla struttura concettuale della normatività: come nascono i vincoli giuridici, su quali finzioni poggia la soggettività e cosa accade quando un ordinamento incontra il proprio limite.",
-      "Questo spazio raccoglie appunti di ricerca, saggi filosofici e letture critiche di fantascienza e fantasy. Non come svago parallelo, ma come laboratori speculativi in cui esperimenti mentali normativi, mondi senza Stato e teologie politiche del giuramento rivelano le premesse silenziose del nostro diritto."
+      "Sono dottorando in Scienze Religiose. La mia ricerca ruota attorno al concetto di buona fede e alle nuove sfide che questa società sta affrontando per farlo sopravvivere. Intendo dimostrare, attraverso una ricostruzione storica della sua evoluzione, come un elemento così fondamentale del diritto europeo sia oggi in crisi con l’avvento di internet e di come questa non sia necessariamente una lotta ma una possibile integrazione.",
+      "Questo spazio raccoglie appunti di ricerca, articoli filosofici e letture critiche di fantascienza e fantasy. Non come svago parallelo, ma come laboratori speculativi in cui esperimenti mentali normativi, mondi senza Stato e teologie politiche del giuramento rivelino aspetti occulti del nostro diritto."
     ],
     "phd": {
-      "title": "Architetture della Norma: Soggettività, Confine e Vincolo Giuridico nella Filosofia del Diritto Contemporanea",
-      "cycle": "XL Ciclo · In corso",
-      "institution": "Dipartimento di Giurisprudenza — Corso di Dottorato in Scienze Giuridiche",
-      "abstract": "La ricerca esamina la tenuta delle categorie classiche della filosofia del diritto — validità, imputazione, persona giuridica e spazio normativo — di fronte alla trasformazione tecnologica e alle forme post-statuali di normatività. Combinando l'eredità del normativismo kelseniano e della teoria analitica di Hart con strumenti di filosofia politica e semiotica del limite, il lavoro indaga come il diritto costruisca e riconosca soggetti non tradizionali e ordini normativi plurali.",
+      "title": "",
+      "cycle": "",
+      "institution": "Dipartimento di Teologia – Università della Svizzera Italiana · Dottorato in Scienze Religiose – indirizzo Diritto, Politica e Religioni",
+      "abstract": "La ricerca dottorale indaga la genealogia storica, il fondamento teorico e la tenuta contemporanea del concetto di buona fede, uno dei principi cardine della tradizione giuridica europea. Attraverso una ricostruzione storico-critica della sua evoluzione — dall'eredità romanistica e canonistica fino alla modernità giuridica — il progetto analizza le profonde trasformazioni e le nuove sfide che la società contemporanea deve affrontare per preservarne la vitalità normativa. Particolare attenzione è rivolta alla crisi che questo istituto attraversa con l'avvento di internet e degli ecosistemi digitali: l'obiettivo della tesi è dimostrare come l'incontro tra la buona fede e la dimensione tecnologica non debba necessariamente configurarsi come uno scontro irriducibile, ma possa piuttosto aprire la strada a forme inedite di adattamento, mediazione e integrazione giuridica.",
       "keywords": [
         "Filosofia del Diritto",
         "Teoria della Norma",
@@ -26,20 +27,7 @@
         "Immaginari Speculativi"
       ]
     },
-    "researchLines": [
-      {
-        "title": "Normatività e Soggettività Artificiale",
-        "description": "Analisi dei criteri di imputazione e personalità giuridica oltre la soggettività umana naturale."
-      },
-      {
-        "title": "Ordini Non-Statuali e Consuetudine",
-        "description": "Studio delle norme sociali, del consenso e della coercizione diffusa tra filosofia giuridica e utopia speculativa."
-      },
-      {
-        "title": "Teologia Politica del Giuramento",
-        "description": "Indagine sul linguaggio performativo, sul vincolo della parola data e sulle origini del patto giuridico."
-      }
-    ],
+    "researchLines": [],
     "publications": [
       {
         "year": "2026",
@@ -56,33 +44,23 @@
         "url": ""
       }
     ],
-    "talks": [
-      {
-        "date": "Maggio 2026",
-        "title": "Consuetudine e potere senza sovrano: lezioni giusfilosofiche dalla fantascienza politica",
-        "event": "Seminario Dottorale di Filosofia del Diritto e Teoria Politica"
-      },
-      {
-        "date": "Novembre 2025",
-        "title": "La parola che vincola: giuramento, colpa e promessa tra diritto arcaico e mito",
-        "event": "Convegno Giovani Ricercatori in Filosofia Giuridica"
-      }
-    ]
+    "talks": []
   },
   "en": {
-    "role": "PhD Candidate in Philosophy of Law",
-    "affiliation": "Department of Law · University",
+    "role": "PhD Candidate in Religious Studies – Law, Politics, and Religions Track",
+    "affiliation": "Department of Theology – Università della Svizzera Italiana",
     "tagline": "Notebooks in philosophy of law, normative theory, and speculative imaginaries.",
-    "heroStatement": "Investigating the architectures of law, power, and promise across jurisprudence, political philosophy, science fiction, and myth.",
+    "heroStatement": "The unexamined life is not worth living.",
+    "heroQuoteAttribution": "Plato, Apology, 38a",
     "bio": [
-      "I am a PhD Candidate in Philosophy of Law. My research explores the conceptual grammar of normativity: how legal obligations arise, what fictions sustain legal personhood, and what happens when a normative order confronts its own threshold.",
+      "I am a PhD Candidate in Religious Studies. My research revolves around the concept of good faith (bona fides) and the new challenges contemporary society faces in keeping it alive. Through a historical reconstruction of its evolution, I aim to show how such a foundational pillar of European law is currently in crisis with the rise of the internet—and how this encounter need not be a conflict, but rather a possible integration.",
       "This platform gathers research notes, philosophical essays, and critical readings of science fiction and fantasy. Far from being a side hobby, speculative fiction serves here as a normative laboratory where stateless worlds, artificial minds, and tragic oaths expose the silent premises of our legal categories."
     ],
     "phd": {
-      "title": "Architectures of the Norm: Personhood, Boundary, and Legal Obligation in Contemporary Jurisprudence",
-      "cycle": "PhD Programme · In Progress",
-      "institution": "Department of Law — Doctoral Programme in Legal Studies",
-      "abstract": "This dissertation examines the resilience of classical categories in philosophy of law—validity, imputation, legal personhood, and normative space—in the face of technological transformations and post-state normativity. Bridging Kelsenian normativism and Hartian analytical jurisprudence with political philosophy and the semiotics of boundaries, the project investigates how legal systems construct non-traditional subjects and plural orders.",
+      "title": "",
+      "cycle": "",
+      "institution": "Department of Theology – Università della Svizzera Italiana · PhD in Religious Studies – Law, Politics, and Religions Track",
+      "abstract": "This doctoral research investigates the historical genealogy, theoretical foundations, and contemporary resilience of the concept of good faith (bona fides), one of the cornerstones of the European legal tradition. Through a historico-critical reconstruction of its evolution—from its Roman and canon law heritage to modern jurisprudence—the project examines the profound transformations and new challenges contemporary society faces in preserving its normative vitality. Particular attention is devoted to the crisis this principle is experiencing with the rise of the internet and digital ecosystems: the dissertation aims to demonstrate that the encounter between good faith and the technological sphere need not unfold as an irreconcilable conflict, but may instead open the path toward new forms of adaptation, mediation, and legal integration.",
       "keywords": [
         "Philosophy of Law",
         "Normative Theory",
@@ -92,20 +70,7 @@
         "Speculative Imaginaries"
       ]
     },
-    "researchLines": [
-      {
-        "title": "Normativity & Artificial Personhood",
-        "description": "Examining criteria of legal imputation and personhood beyond natural human agency."
-      },
-      {
-        "title": "Stateless Orders & Custom",
-        "description": "Investigating social norms, consent, and diffuse coercion across jurisprudence and speculative utopia."
-      },
-      {
-        "title": "Political Theology of the Oath",
-        "description": "Exploring performative speech, binding promises, and the archaic roots of legal covenant."
-      }
-    ],
+    "researchLines": [],
     "publications": [
       {
         "year": "2026",
@@ -122,17 +87,6 @@
         "url": ""
       }
     ],
-    "talks": [
-      {
-        "date": "May 2026",
-        "title": "Custom and Power Without a Sovereign: Jurisprudential Lessons from Political Sci-Fi",
-        "event": "Doctoral Seminar in Philosophy of Law & Political Theory"
-      },
-      {
-        "date": "November 2025",
-        "title": "The Word That Binds: Oath, Guilt, and Promise Between Archaic Law and Myth",
-        "event": "Early-Career Symposium in Legal Philosophy"
-      }
-    ]
+    "talks": []
   }
 }
