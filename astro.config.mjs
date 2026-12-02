@@ -1,11 +1,12 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
+import netlify from '@astrojs/netlify';
 import tailwindcss from '@tailwindcss/vite';
 import remarkGfm from 'remark-gfm';
-import { studioApiPlugin } from './src/lib/vite-studio-plugin';
 
 export default defineConfig({
   output: 'static',
+  adapter: netlify(),
   integrations: [react()],
   markdown: {
     remarkPlugins: [remarkGfm],
@@ -15,7 +16,7 @@ export default defineConfig({
     },
   },
   vite: {
-    plugins: [tailwindcss(), studioApiPlugin()],
+    plugins: [tailwindcss()],
     optimizeDeps: {
       include: ['react', 'react-dom', 'marked', 'lucide-react'],
     },

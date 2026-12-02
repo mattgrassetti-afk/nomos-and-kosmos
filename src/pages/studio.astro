@@ -2,25 +2,18 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import StudioApp from '@/components/StudioApp';
 
-const isDev = import.meta.env.DEV;
+export const prerender = false;
 ---
 
 <BaseLayout
-  title={isDev ? 'Studio Editoriale' : 'NOMOS & KOSMOS'}
-  description="Ambiente grafico locale per scrivere articoli, aggiungere riferimenti, gestire la Biblioteca e aggiornare il profilo dottorale."
+  title="Studio Editoriale"
+  description="Area riservata di gestione editoriale."
   lang="it"
   alternateUrl="/en/"
-  hideChrome={!isDev}
+  hideChrome={false}
+  noindex={true}
 >
-  {
-    isDev ? (
-      <section class="mx-auto max-w-7xl px-5 sm:px-8 py-10">
-        <StudioApp client:only="react" isDev={true} />
-      </section>
-    ) : (
-      <script is:inline>
-        window.location.replace('/it/');
-      </script>
-    )
-  }
+  <section class="mx-auto max-w-7xl px-5 sm:px-8 py-10">
+    <StudioApp client:only="react" />
+  </section>
 </BaseLayout>

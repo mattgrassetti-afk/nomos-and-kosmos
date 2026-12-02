@@ -21,6 +21,7 @@ const articles = defineCollection({
     updatedDate: z.coerce.date().optional(),
     category: z.enum(['filosofia-del-diritto', 'filosofia', 'diritto', 'sci-fi', 'fantasy']),
     status: z.enum(['frammento', 'indagine', 'saggio']).default('saggio'),
+    draft: z.boolean().default(false),
     featured: z.boolean().default(false),
     abstract: z.string(),
     coverImage: z.string().optional(),

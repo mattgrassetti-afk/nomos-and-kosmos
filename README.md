@@ -1,32 +1,32 @@
 # NOMOS & KOSMOS
 
-Piattaforma editoriale statica bilingue (**Italiano / Inglese**) in estetica **Obsidiana Speculativa** (con modalità chiara **Carta di Studio**), pensata per un dottorando in **Filosofia del Diritto** con una voce filosofica unitaria tra diritto, filosofia, sci-fi e fantasy.
+Piattaforma editoriale bilingue (**Italiano / Inglese**) in estetica **Bordeaux Nobiliare** (con modalità chiara **Carta di Studio**), pensata per un dottorando in **Filosofia del Diritto** con una voce filosofica unitaria tra diritto, filosofia, sci-fi e fantasy.
 
 ## Caratteristiche principali
 
-- **Estetica Obsidiana Speculativa + Carta di Studio**: design editoriale *dark-first* con tipografia serif da edizione critica (`Cormorant Garamond`, `Newsreader`, `IBM Plex Mono`), filetti `1px` oro antico, diagramma Astrolabio nell'Hero e toggle persistente per la modalità chiara.
-- **Apparato Critico & Marginalia**: le note Markdown (`[^1]`) si dispongono automaticamente nel margine destro su desktop (`>= 1200px`) allineate al paragrafo e si aprono come pannelli inline su mobile.
-- **Riferimenti liberi per articolo**: ogni testo dispone di una lista modificabile di riferimenti bibliografici (con supporto alla data di aggiunta per integrare riferimenti successivi nel tempo) e del box *Come citare* (Chicago / APA / BibTeX).
-- **Copertine ibride opzionali**: gli articoli possono vivere di pura tipografia monumentale oppure includere tavole/illustrazioni di copertina.
-- **Biblioteca autonoma & Profilo Dottorale**: archivio ragionato delle letture fondamentali e pagina dedicata a tesi di dottorato, linee di ricerca, pubblicazioni e convegni.
-- **Bilingue IT / EN**: rotte localizzate (`/it/scritti`, `/en/writings`, `/it/biblioteca`, `/en/library`, `/it/ricerca`, `/en/research`) con collegamento automatico delle traduzioni tramite `translationKey`.
-- **Studio Grafico Locale (`/studio`)**: durante `npm run dev`, un'interfaccia grafica integrata consente di creare e modificare articoli, riferimenti, copertine, schede Biblioteca e profilo salvando direttamente file `.md` e `.json` locali (compatibili con Obsidian e VS Code).
+- **Estetica Bordeaux & Oro Brunito + Carta di Studio**: design editoriale *dark-first* con tipografia da edizione critica (`Cormorant Garamond`, `Newsreader`, `IBM Plex Mono`), filetti `1px` oro brunito, diagramma Astrolabio nell'Hero e toggle persistente per la modalità chiara.
+- **Apparato Critico & Marginalia**: le note Markdown (`[^1]`) si dispongono automaticamente nel margine destro su desktop (`>= 1200px`) e si aprono inline su mobile.
+- **Riferimenti liberi per articolo**: lista modificabile di riferimenti bibliografici e successivi (`addedDate`) + box *Come citare* (Chicago / APA / BibTeX).
+- **Copertine ibride opzionali & immagini nel testo**: articoli puramente tipografici oppure con tavole di copertina e immagini caricate direttamente nel corpo del testo.
+- **Studio Editoriale Online Protetto (`/studio`)**: nascosto dal menu e protetto da **Codice + Password** con cookie `HttpOnly` firmato HMAC-SHA256, gestione **Bozze (`draft`)**, modalità unificata **`ITA / ENG / ITA & ENG`** e salvataggio automatico via commit atomico su GitHub → rebuild automatico su **Netlify**.
 
 ## Avvio in locale
+
+1. Copia `.env.example` in `.env` e imposta `STUDIO_ACCESS_CODE`, `STUDIO_PASSWORD` e `STUDIO_SESSION_SECRET`.
+2. Installa ed esegui:
 
 ```bash
 npm install
 npm run dev
 ```
 
-- Sito locale: `http://localhost:4321/it/`
-- Studio grafico di scrittura: `http://localhost:4321/studio`
+- Sito locale: `http://127.0.0.1:4321/it/`
+- Studio editoriale: `http://127.0.0.1:4321/studio`
 
-## Build Statica (Vercel / Netlify / Cloudflare Pages)
+## Deploy su Netlify (con Studio Online)
 
-```bash
-npm run check
-npm run build
-```
-
-La build statica viene generata in `dist/`, pronta per qualsiasi hosting statico senza necessità di database o server.
+1. Imposta il repository GitHub su **Private** (supportato gratuitamente da Netlify, così anche le bozze restano private).
+2. Collega il repository su **Netlify** (`Build command`: `npm run build`, `Publish directory`: `dist`, già preconfigurati in `netlify.toml`).
+3. Su GitHub crea un **Fine-Grained Personal Access Token** limitato al solo repository `nomos-and-kosmos` con permesso **Contents: Read and write**.
+4. In Netlify → *Site configuration → Environment variables* inserisci le variabili elencate in `.env.example` (`STUDIO_ACCESS_CODE`, `STUDIO_PASSWORD`, `STUDIO_SESSION_SECRET`, `GITHUB_OWNER`, `GITHUB_REPO`, `GITHUB_BRANCH`, `GITHUB_TOKEN`).
+5. Fai il deploy: le pagine pubbliche restano 100% statiche e velocissime, mentre `/studio` ti permette di scrivere e pubblicare da qualunque dispositivo.
