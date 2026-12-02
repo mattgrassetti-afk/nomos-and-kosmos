@@ -31,33 +31,43 @@
   --border-subtle: rgba(237, 230, 214, 0.12);
   --border-strong: rgba(237, 230, 214, 0.48);
 
+  --astrolabe-glow-core: #6B2732;
+  --astrolabe-glow-mid: #4A3C31;
+
   --shadow-subtle: 0 22px 54px rgba(18, 12, 12, 0.45);
   color-scheme: dark;
 }
 
+/* ==========================================================================
+   MUTED ELEGANCE (Light Toggle — Carta di Studio)
+   Exact palette: #FBF9F5 · #F0EFE9 · #EAEAEA · #C6CAD2 · #DCCEC0 · #B6AEAA · #393930
+   ========================================================================== */
 [data-theme="parchment"] {
-  --bg-canvas: #F5F1E8;
-  --bg-surface: #ECE6D9;
-  --bg-elevated: #E3DBCA;
-  --bg-subtle: rgba(26, 24, 21, 0.035);
+  --bg-canvas: #FBF9F5;
+  --bg-surface: #F0EFE9;
+  --bg-elevated: #EAEAEA;
+  --bg-subtle: rgba(57, 57, 48, 0.04);
 
-  --ink-primary: #1A1815;
-  --ink-secondary: #544E44;
-  --ink-muted: #7C756A;
+  --ink-primary: #393930;
+  --ink-secondary: #5E5B53;
+  --ink-muted: #7F7973;
 
-  --accent-gold: #8A6526;
-  --accent-gold-bright: #6F4F1A;
-  --accent-gold-soft: rgba(138, 101, 38, 0.11);
-  --accent-ivory: #3A352E;
-  --accent-cobalt: #2D5172;
-  --accent-crimson: #88383D;
-  --accent-sage: #3D6037;
+  --accent-gold: #5B5349;
+  --accent-gold-bright: #393930;
+  --accent-gold-soft: #DCCEC0;
+  --accent-ivory: #393930;
+  --accent-cobalt: #556478;
+  --accent-crimson: #7B4E52;
+  --accent-sage: #556150;
 
-  --border-hairline: rgba(26, 24, 21, 0.15);
-  --border-subtle: rgba(26, 24, 21, 0.09);
-  --border-strong: rgba(138, 101, 38, 0.45);
+  --border-hairline: #B6AEAA;
+  --border-subtle: rgba(182, 174, 170, 0.48);
+  --border-strong: #393930;
 
-  --shadow-subtle: 0 18px 40px rgba(26, 24, 21, 0.08);
+  --astrolabe-glow-core: #DCCEC0;
+  --astrolabe-glow-mid: #C6CAD2;
+
+  --shadow-subtle: 0 18px 40px rgba(57, 57, 48, 0.08);
   color-scheme: light;
 }
 
@@ -111,6 +121,41 @@
 
   [data-theme="obsidian"] .reading-progress {
     background: linear-gradient(90deg, #6B2732, #EDE6D6);
+  }
+
+  [data-theme="parchment"] body {
+    background-image:
+      radial-gradient(ellipse 75% 36% at 78% 0%, rgba(198, 202, 210, 0.34) 0%, transparent 70%),
+      radial-gradient(ellipse 65% 32% at 15% 4%, rgba(220, 206, 192, 0.35) 0%, transparent 72%);
+  }
+
+  [data-theme="parchment"] body > header {
+    background-color: rgba(251, 249, 245, 0.92) !important;
+    border-bottom-color: rgba(182, 174, 170, 0.65) !important;
+  }
+
+  [data-theme="parchment"] body > footer {
+    background-color: #EAEAEA !important;
+    border-top-color: #B6AEAA !important;
+  }
+
+  [data-theme="parchment"] .philosophical-prose > p:first-of-type::first-letter {
+    color: #393930;
+    background-color: #DCCEC0;
+    padding: 0.35rem 0.65rem 0.25rem;
+    margin-right: 0.7rem;
+    margin-top: 0.2rem;
+    border: 1px solid #B6AEAA;
+  }
+
+  [data-theme="parchment"] .philosophical-prose blockquote {
+    border-left: 2px solid #393930;
+    background-color: #F0EFE9;
+    padding: 0.9rem 1.4rem;
+  }
+
+  [data-theme="parchment"] .reading-progress {
+    background: linear-gradient(90deg, #C6CAD2, #393930);
   }
 
   ::selection {
