@@ -29,7 +29,7 @@ const otherLang: Lang = lang === 'it' ? 'en' : 'it';
 const slug = getSlugFromId(article.id);
 const currentPath = getArticleUrl(lang, slug);
 
-const allArticles = await getCollection('articles');
+const allArticles = await getCollection('articles', ({ data }) => !data.draft);
 const translation = findArticleTranslation(allArticles, article);
 const alternateUrl = translation
   ? getArticleUrl(otherLang, getSlugFromId(translation.id))

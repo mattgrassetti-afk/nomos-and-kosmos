@@ -25,7 +25,7 @@ const { lang } = Astro.props;
 const t = UI[lang];
 const otherLang: Lang = lang === 'it' ? 'en' : 'it';
 
-const articles = (await getCollection('articles', ({ data }) => data.lang === lang)).sort(
+const articles = (await getCollection('articles', ({ data }) => data.lang === lang && !data.draft)).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
 
