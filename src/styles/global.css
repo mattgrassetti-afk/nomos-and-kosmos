@@ -2,39 +2,36 @@
 @plugin "@tailwindcss/typography";
 
 /* ==========================================================================
-   BURGUNDY VICTORIAN (Default Dark) & CARTA DI STUDIO (Light Toggle)
-   Exact palette: Body #6B2732 · Trim #EDE6D6 · Door #2C2C2C · Accent #4A3C31
+   SLATE & AMBER GOLD (Default Dark) & MUTED ELEGANCE (Light Toggle)
+   Dark palette: #2A2F35 · #5B6770 · #F2C14E · #FFF4D6 · #9AA5B1
    ========================================================================== */
 :root,
 [data-theme="obsidian"] {
-  --bg-canvas: #2C2C2C;
-  --bg-surface: #3A3029;
-  --bg-elevated: #4A3C31;
-  --bg-subtle: rgba(237, 230, 214, 0.05);
+  --bg-canvas: #2A2F35;
+  --bg-surface: #333A42;
+  --bg-elevated: #5B6770;
+  --bg-subtle: rgba(255, 244, 214, 0.045);
 
-  --ink-primary: #EDE6D6;
-  --ink-secondary: #D3C9B6;
-  --ink-muted: #ABA08E;
+  --ink-primary: #FFF4D6;
+  --ink-secondary: #D4DCE3;
+  --ink-muted: #9AA5B1;
 
-  --accent-gold: #D9CCB4;
-  --accent-gold-bright: #EDE6D6;
-  --accent-gold-soft: #6B2732;
-  --accent-bordeaux: #6B2732;
-  --accent-bordeaux-bright: #8A3543;
-  --accent-umber: #4A3C31;
-  --accent-ivory: #EDE6D6;
-  --accent-cobalt: #9FB4C4;
-  --accent-crimson: #D98A95;
-  --accent-sage: #A8BC9E;
+  --accent-gold: #F2C14E;
+  --accent-gold-bright: #FFF4D6;
+  --accent-gold-soft: rgba(242, 193, 78, 0.16);
+  --accent-ivory: #FFF4D6;
+  --accent-cobalt: #9AA5B1;
+  --accent-crimson: #E08D86;
+  --accent-sage: #9DC1A8;
 
-  --border-hairline: rgba(237, 230, 214, 0.22);
-  --border-subtle: rgba(237, 230, 214, 0.12);
-  --border-strong: rgba(237, 230, 214, 0.48);
+  --border-hairline: rgba(154, 165, 177, 0.30);
+  --border-subtle: rgba(91, 103, 112, 0.48);
+  --border-strong: rgba(242, 193, 78, 0.65);
 
-  --astrolabe-glow-core: #6B2732;
-  --astrolabe-glow-mid: #4A3C31;
+  --astrolabe-glow-core: #F2C14E;
+  --astrolabe-glow-mid: #5B6770;
 
-  --shadow-subtle: 0 22px 54px rgba(18, 12, 12, 0.45);
+  --shadow-subtle: 0 22px 54px rgba(16, 20, 24, 0.45);
   color-scheme: dark;
 }
 
@@ -90,37 +87,38 @@
 
   [data-theme="obsidian"] body {
     background-image:
-      linear-gradient(180deg, rgba(107, 39, 50, 0.55) 0%, rgba(107, 39, 50, 0.18) 26rem, rgba(74, 60, 49, 0.14) 54rem, transparent 100%);
+      radial-gradient(ellipse 75% 40% at 75% 0%, rgba(91, 103, 112, 0.34) 0%, transparent 68%),
+      radial-gradient(ellipse 55% 30% at 15% 4%, rgba(242, 193, 78, 0.09) 0%, transparent 65%);
     background-attachment: scroll;
   }
 
   [data-theme="obsidian"] body > header {
-    border-bottom-color: rgba(237, 230, 214, 0.28) !important;
-    background-color: rgba(107, 39, 50, 0.94) !important;
+    border-bottom-color: rgba(154, 165, 177, 0.28) !important;
+    background-color: rgba(42, 47, 53, 0.92) !important;
   }
 
   [data-theme="obsidian"] body > footer {
-    background-color: #241F1C !important;
-    border-top-color: #6B2732 !important;
+    background-color: #22272C !important;
+    border-top-color: rgba(91, 103, 112, 0.6) !important;
   }
 
   [data-theme="obsidian"] .philosophical-prose > p:first-of-type::first-letter {
-    color: #EDE6D6;
-    background-color: #6B2732;
+    color: #F2C14E;
+    background-color: rgba(91, 103, 112, 0.28);
     padding: 0.35rem 0.65rem 0.25rem;
     margin-right: 0.7rem;
     margin-top: 0.2rem;
-    border: 1px solid rgba(237, 230, 214, 0.35);
+    border: 1px solid rgba(242, 193, 78, 0.45);
   }
 
   [data-theme="obsidian"] .philosophical-prose blockquote {
-    border-left: 2px solid #6B2732;
-    background-color: rgba(74, 60, 49, 0.35);
+    border-left: 2px solid #F2C14E;
+    background-color: rgba(91, 103, 112, 0.22);
     padding: 0.9rem 1.4rem;
   }
 
   [data-theme="obsidian"] .reading-progress {
-    background: linear-gradient(90deg, #6B2732, #EDE6D6);
+    background: linear-gradient(90deg, #F2C14E, #FFF4D6);
   }
 
   [data-theme="parchment"] body {

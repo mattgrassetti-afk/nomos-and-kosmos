@@ -42,7 +42,7 @@ export const UI = {
     },
     theme: {
       toLight: 'Carta di Studio',
-      toDark: 'Bordeaux',
+      toDark: 'Ardesia & Oro',
       toggleAria: 'Cambia tema visivo',
     },
     home: {
@@ -160,7 +160,7 @@ export const UI = {
     },
     theme: {
       toLight: 'Study Paper',
-      toDark: 'Bordeaux',
+      toDark: 'Slate & Gold',
       toggleAria: 'Switch color theme',
     },
     home: {
