@@ -2,33 +2,36 @@
 @plugin "@tailwindcss/typography";
 
 /* ==========================================================================
-   BORDEAUX NOBILIARE (Default Dark) & CARTA DI STUDIO (Light Toggle)
+   BURGUNDY VICTORIAN (Default Dark) & CARTA DI STUDIO (Light Toggle)
+   Exact palette: Body #6B2732 · Trim #EDE6D6 · Door #2C2C2C · Accent #4A3C31
    ========================================================================== */
 :root,
 [data-theme="obsidian"] {
-  --bg-canvas: #160B0E;
-  --bg-surface: #221015;
-  --bg-elevated: #2E151C;
-  --bg-subtle: rgba(243, 236, 225, 0.04);
+  --bg-canvas: #2C2C2C;
+  --bg-surface: #3A3029;
+  --bg-elevated: #4A3C31;
+  --bg-subtle: rgba(237, 230, 214, 0.05);
 
-  --ink-primary: #F3ECE1;
-  --ink-secondary: #C6B7AE;
-  --ink-muted: #95807A;
+  --ink-primary: #EDE6D6;
+  --ink-secondary: #D3C9B6;
+  --ink-muted: #ABA08E;
 
-  --accent-gold: #C9A45C;
-  --accent-gold-bright: #E4C788;
-  --accent-gold-soft: rgba(114, 24, 42, 0.42);
-  --accent-bordeaux: #6E1828;
-  --accent-ivory: #E8DDD0;
-  --accent-cobalt: #8BA6C4;
-  --accent-crimson: #D8727B;
-  --accent-sage: #8FAD88;
+  --accent-gold: #D9CCB4;
+  --accent-gold-bright: #EDE6D6;
+  --accent-gold-soft: #6B2732;
+  --accent-bordeaux: #6B2732;
+  --accent-bordeaux-bright: #8A3543;
+  --accent-umber: #4A3C31;
+  --accent-ivory: #EDE6D6;
+  --accent-cobalt: #9FB4C4;
+  --accent-crimson: #D98A95;
+  --accent-sage: #A8BC9E;
 
-  --border-hairline: rgba(201, 164, 92, 0.24);
-  --border-subtle: rgba(243, 236, 225, 0.11);
-  --border-strong: rgba(201, 164, 92, 0.52);
+  --border-hairline: rgba(237, 230, 214, 0.22);
+  --border-subtle: rgba(237, 230, 214, 0.12);
+  --border-strong: rgba(237, 230, 214, 0.48);
 
-  --shadow-subtle: 0 22px 54px rgba(10, 3, 5, 0.58);
+  --shadow-subtle: 0 22px 54px rgba(18, 12, 12, 0.45);
   color-scheme: dark;
 }
 
@@ -77,9 +80,37 @@
 
   [data-theme="obsidian"] body {
     background-image:
-      radial-gradient(ellipse 85% 42% at 50% 0%, rgba(102, 20, 36, 0.38) 0%, transparent 72%),
-      radial-gradient(circle at 88% 18%, rgba(201, 164, 92, 0.07) 0%, transparent 45%);
-    background-attachment: fixed;
+      linear-gradient(180deg, rgba(107, 39, 50, 0.55) 0%, rgba(107, 39, 50, 0.18) 26rem, rgba(74, 60, 49, 0.14) 54rem, transparent 100%);
+    background-attachment: scroll;
+  }
+
+  [data-theme="obsidian"] body > header {
+    border-bottom-color: rgba(237, 230, 214, 0.28) !important;
+    background-color: rgba(107, 39, 50, 0.94) !important;
+  }
+
+  [data-theme="obsidian"] body > footer {
+    background-color: #241F1C !important;
+    border-top-color: #6B2732 !important;
+  }
+
+  [data-theme="obsidian"] .philosophical-prose > p:first-of-type::first-letter {
+    color: #EDE6D6;
+    background-color: #6B2732;
+    padding: 0.35rem 0.65rem 0.25rem;
+    margin-right: 0.7rem;
+    margin-top: 0.2rem;
+    border: 1px solid rgba(237, 230, 214, 0.35);
+  }
+
+  [data-theme="obsidian"] .philosophical-prose blockquote {
+    border-left: 2px solid #6B2732;
+    background-color: rgba(74, 60, 49, 0.35);
+    padding: 0.9rem 1.4rem;
+  }
+
+  [data-theme="obsidian"] .reading-progress {
+    background: linear-gradient(90deg, #6B2732, #EDE6D6);
   }
 
   ::selection {
