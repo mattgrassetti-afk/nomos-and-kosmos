@@ -25,6 +25,20 @@ const alternateUrl = translation
 
 const { Content } = await render(reference);
 const accent = getCategoryAccent(reference.data.domain);
+
+const referenceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: reference.data.title,
+  author: {
+    '@type': 'Person',
+    name: reference.data.author,
+  },
+  datePublished: reference.data.year,
+  description: reference.data.summary,
+  inLanguage: lang,
+  keywords: reference.data.tags.join(', '),
+};
 ---
 
 <BaseLayout
@@ -32,6 +46,8 @@ const accent = getCategoryAccent(reference.data.domain);
   description={reference.data.summary}
   lang={lang}
   alternateUrl={alternateUrl}
+  keywords={reference.data.tags}
+  jsonLd={referenceJsonLd}
 >
   <article class="mx-auto max-w-4xl px-5 sm:px-8 pt-10 sm:pt-14">
     <div class="flex flex-wrap items-center justify-between gap-3 pb-8 font-mono-meta text-[11px] uppercase tracking-[0.15em]">
@@ -74,6 +90,7 @@ const accent = getCategoryAccent(reference.data.domain);
     </header>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <!-- Commentary -->
       <div class="lg:col-span-8 space-y-8">
         {
           reference.data.keyQuote && (
@@ -98,6 +115,7 @@ const accent = getCategoryAccent(reference.data.domain);
         </section>
       </div>
 
+      <!-- Bibliographic Sidebar -->
       <aside class="lg:col-span-4">
         <div class="border hairline p-6 space-y-4 sticky top-24" style="background-color: var(--bg-surface);">
           <h2 class="font-mono-meta text-[11px] uppercase tracking-[0.18em] pb-3 border-b hairline-subtle" style="color: var(--accent-gold);">

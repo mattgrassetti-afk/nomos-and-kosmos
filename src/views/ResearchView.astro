@@ -22,6 +22,19 @@ const phdNum = fmtNum(sectionIndex++);
 const linesNum = hasResearchLines ? fmtNum(sectionIndex++) : '';
 const pubsNum = hasPublications ? fmtNum(sectionIndex++) : '';
 const talksNum = hasTalks ? fmtNum(sectionIndex++) : '';
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.authorName,
+  jobTitle: localized.role,
+  email: profile.email,
+  affiliation: {
+    '@type': 'Organization',
+    name: localized.affiliation,
+  },
+  knowsAbout: localized.phd.keywords,
+};
 ---
 
 <BaseLayout
@@ -29,6 +42,8 @@ const talksNum = hasTalks ? fmtNum(sectionIndex++) : '';
   description={localized.phd.title || localized.phd.institution}
   lang={lang}
   alternateUrl={ROUTES[otherLang].research}
+  keywords={localized.phd.keywords}
+  jsonLd={personJsonLd}
 >
   <section class="mx-auto max-w-5xl px-5 sm:px-8 pt-14 sm:pt-18 space-y-16">
     <!-- Profile Header -->

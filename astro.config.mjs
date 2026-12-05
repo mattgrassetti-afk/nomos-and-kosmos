@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import remarkGfm from 'remark-gfm';
 
 export default defineConfig({
+  site: process.env.SITE_URL || process.env.URL || 'https://interpares.netlify.app',
   output: 'static',
   adapter: netlify(),
   integrations: [react()],

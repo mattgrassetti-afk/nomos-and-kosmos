@@ -49,6 +49,40 @@ const citations = buildCitations({
   lang,
   urlPath: currentPath,
 });
+
+const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, '') : Astro.url.origin;
+const articleUrl = new URL(currentPath, siteOrigin).toString();
+const articleImage = new URL(article.data.coverImage || '/images/logo.svg', siteOrigin).toString();
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  headline: article.data.title,
+  alternativeHeadline: article.data.subtitle,
+  description: article.data.abstract,
+  image: articleImage,
+  datePublished: article.data.date.toISOString(),
+  dateModified: (article.data.updatedDate ?? article.data.date).toISOString(),
+  inLanguage: lang,
+  keywords: article.data.tags.join(', '),
+  mainEntityOfPage: articleUrl,
+  author: {
+    '@type': 'Person',
+    name: profile.authorName,
+    affiliation: {
+      '@type': 'Organization',
+      name: profile[lang].affiliation,
+    },
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: profile.siteTitle,
+    logo: {
+      '@type': 'ImageObject',
+      url: new URL('/images/logo.svg', siteOrigin).toString(),
+    },
+  },
+};
 ---
 
 <BaseLayout
@@ -57,8 +91,15 @@ const citations = buildCitations({
   lang={lang}
   alternateUrl={alternateUrl}
   showProgress={true}
+  ogType="article"
+  ogImage={article.data.coverImage}
+  publishedTime={article.data.date.toISOString()}
+  modifiedTime={(article.data.updatedDate ?? article.data.date).toISOString()}
+  keywords={article.data.tags}
+  jsonLd={articleJsonLd}
 >
   <article class="mx-auto max-w-[82rem] px-5 sm:px-8 pt-10 sm:pt-14">
+    <!-- Top breadcrumb & language bridge -->
     <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3 pb-8 font-mono-meta text-[11px] uppercase tracking-[0.15em]">
       <a href={ROUTES[lang].articles} class="hover:underline" style="color: var(--ink-secondary);">
         ← {t.article.backToArchive}
@@ -76,6 +117,7 @@ const citations = buildCitations({
       }
     </div>
 
+    <!-- Article Monumental Header -->
     <header class="max-w-4xl mx-auto pb-10 mb-10 border-b hairline space-y-6">
       <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono-meta text-[11px] uppercase tracking-[0.16em]">
         <span class="flex items-center gap-2" style={`color: ${accent};`}>
@@ -119,6 +161,7 @@ const citations = buildCitations({
         }
       </div>
 
+      <!-- Optional Cover Plate -->
       {
         article.data.coverImage && (
           <figure class="pt-4">
@@ -134,6 +177,7 @@ const citations = buildCitations({
         )
       }
 
+      <!-- Optional Philosophical Epigraph -->
       {
         article.data.epigraph && (
           <blockquote
@@ -152,7 +196,9 @@ const citations = buildCitations({
       }
     </header>
 
+    <!-- 3-Column Critical Edition Reading Grid: TOC | Prose | Marginalia -->
     <div class="grid grid-cols-1 xl:grid-cols-[210px_minmax(0,680px)_270px] justify-center gap-10 xl:gap-12 items-start">
+      <!-- Left Sticky TOC -->
       <aside class="hidden xl:block sticky top-24 pr-4">
         {
           tocHeadings.length > 0 && (
@@ -180,11 +226,13 @@ const citations = buildCitations({
         }
       </aside>
 
+      <!-- Center Reading Column -->
       <div class="min-w-0 mx-auto w-full max-w-[680px]">
         <div class="philosophical-prose" data-article-body>
           <Content />
         </div>
 
+        <!-- Tags -->
         {
           article.data.tags.length > 0 && (
             <div class="flex flex-wrap gap-2 pt-10 mt-10 border-t hairline-subtle">
@@ -200,6 +248,7 @@ const citations = buildCitations({
           )
         }
 
+        <!-- Free Editable Bibliographic & Subsequent References -->
         <section class="mt-14 pt-10 border-t hairline space-y-5">
           <div class="flex items-center justify-between gap-4">
             <h2 class="font-mono-meta text-xs uppercase tracking-[0.18em]" style="color: var(--accent-gold);">
@@ -265,6 +314,7 @@ const citations = buildCitations({
           }
         </section>
 
+        <!-- How to Cite -->
         <div class="mt-10">
           <CitationBox
             client:visible
@@ -276,6 +326,7 @@ const citations = buildCitations({
         </div>
       </div>
 
+      <!-- Right Marginalia Rail (Desktop) -->
       <aside class="hidden xl:block">
         <div
           class="marginalia-rail"

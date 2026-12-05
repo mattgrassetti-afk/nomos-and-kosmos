@@ -13,6 +13,12 @@ interface Props {
   showProgress?: boolean;
   hideChrome?: boolean;
   noindex?: boolean;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  keywords?: string[];
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const {
@@ -23,9 +29,48 @@ const {
   showProgress = false,
   hideChrome = false,
   noindex = false,
+  ogType = 'website',
+  ogImage,
+  publishedTime,
+  modifiedTime,
+  keywords = [],
+  jsonLd,
 } = Astro.props;
 
 const fullTitle = title === profile.siteTitle ? title : `${title} — ${profile.siteTitle}`;
+const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, '') : Astro.url.origin;
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const alternateFullUrl = new URL(alternateUrl, siteOrigin).toString();
+const itUrl = lang === 'it' ? canonicalUrl : alternateFullUrl;
+const enUrl = lang === 'en' ? canonicalUrl : alternateFullUrl;
+const imagePath = ogImage || '/images/logo.svg';
+const ogImageUrl = imagePath.startsWith('http') ? imagePath : new URL(imagePath, siteOrigin).toString();
+const ogLocale = lang === 'it' ? 'it_IT' : 'en_US';
+const ogAlternateLocale = lang === 'it' ? 'en_US' : 'it_IT';
+const rssPath = lang === 'it' ? '/it/rss.xml' : '/en/rss.xml';
+
+const defaultWebsiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: profile.siteTitle,
+  url: siteOrigin,
+  description: profile[lang].tagline,
+  inLanguage: lang,
+  author: {
+    '@type': 'Person',
+    name: profile.authorName,
+    affiliation: {
+      '@type': 'Organization',
+      name: profile[lang].affiliation,
+    },
+  },
+};
+
+const structuredData = jsonLd
+  ? Array.isArray(jsonLd)
+    ? [defaultWebsiteSchema, ...jsonLd]
+    : [defaultWebsiteSchema, jsonLd]
+  : [defaultWebsiteSchema];
 ---
 
 <!doctype html>
@@ -35,8 +80,45 @@ const fullTitle = title === profile.siteTitle ? title : `${title} — ${profile.
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="author" content={profile.authorName} />
+    {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
+    <meta
+      name="robots"
+      content={noindex
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+    />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    {!noindex && <link rel="alternate" hreflang="it" href={itUrl} />}
+    {!noindex && <link rel="alternate" hreflang="en" href={enUrl} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={itUrl} />}
+    <link rel="alternate" type="application/rss+xml" title={`${profile.siteTitle} (${lang.toUpperCase()})`} href={rssPath} />
+    <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
+    <link rel="apple-touch-icon" href="/images/logo.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={profile.siteTitle} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogAlternateLocale} />
+    <meta property="og:image" content={ogImageUrl} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+    {ogType === 'article' && <meta property="article:author" content={profile.authorName} />}
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Structured Data (JSON-LD) -->
+    {!noindex && (
+      <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    )}
 
     <!-- Editorial Google Fonts: Cormorant Garamond, Newsreader, IBM Plex Mono, Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
