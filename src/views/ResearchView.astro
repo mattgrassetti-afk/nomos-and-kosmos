@@ -2,7 +2,6 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { ROUTES, UI, type Lang } from '@/i18n/translations';
 import { profile } from '@/lib/profile';
-import { safeExternalUrl } from '@/lib/url-safety';
 
 interface Props {
   lang: Lang;
@@ -24,14 +23,12 @@ const linesNum = hasResearchLines ? fmtNum(sectionIndex++) : '';
 const pubsNum = hasPublications ? fmtNum(sectionIndex++) : '';
 const talksNum = hasTalks ? fmtNum(sectionIndex++) : '';
 
-const instagramHref = safeExternalUrl(profile.instagramUrl);
-
 const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: profile.authorName,
   jobTitle: localized.role,
-  ...(instagramHref ? { sameAs: [instagramHref] } : {}),
+  email: profile.email,
   affiliation: {
     '@type': 'Organization',
     name: localized.affiliation,
@@ -72,45 +69,23 @@ const personJsonLd = {
         </div>
       </div>
 
-      <aside class="lg:col-span-4 border hairline p-6 space-y-4" style="background-color: var(--bg-surface);">
+      <aside class="lg:col-span-4 soft-card rounded-2xl p-6 space-y-4">
         <div class="font-mono-meta text-[11px] uppercase tracking-[0.18em] pb-3 border-b hairline-subtle" style="color: var(--accent-gold);">
           {t.research.contactSection}
         </div>
-        <div class="space-y-4">
-          {
-            instagramHref && (
-              <div>
-                <div class="font-mono-meta text-[10px] uppercase tracking-[0.14em] mb-1.5" style="color: var(--ink-muted);">
-                  {t.research.instagramLabel}
-                </div>
-                <a
-                  href={instagramHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2.5 px-3.5 py-2.5 border hairline hover:border-[var(--accent-gold)] transition-colors font-mono-meta text-xs w-full"
-                  style="color: var(--accent-gold-bright); background-color: var(--bg-canvas);"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="w-4 h-4 shrink-0"
-                    style="color: var(--accent-gold);"
-                    aria-hidden="true"
-                  >
-                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                  </svg>
-                  <span class="truncate">{profile.instagramHandle}</span>
-                  <span class="ml-auto opacity-70">↗</span>
-                </a>
-              </div>
-            )
-          }
+        <div class="space-y-3">
+          <div>
+            <div class="font-mono-meta text-[10px] uppercase tracking-[0.14em]" style="color: var(--ink-muted);">
+              {t.research.emailLabel}
+            </div>
+            <a
+              href={`mailto:${profile.email}`}
+              class="font-mono-meta text-xs underline underline-offset-4 break-all hover:text-[var(--accent-gold-bright)]"
+              style="color: var(--accent-gold);"
+            >
+              {profile.email}
+            </a>
+          </div>
           <div>
             <div class="font-mono-meta text-[10px] uppercase tracking-[0.14em]" style="color: var(--ink-muted);">
               {t.research.institution}
@@ -144,7 +119,7 @@ const personJsonLd = {
         <div class="flex-1 h-[1px]" style="background-color: var(--border-subtle);"></div>
       </div>
 
-      <div class="border hairline p-6 sm:p-9 space-y-6" style="background-color: var(--bg-surface);">
+      <div class="soft-card rounded-2xl p-6 sm:p-9 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-2 font-mono-meta text-[11px] uppercase tracking-[0.14em]" style="color: var(--ink-muted);">
           <span>{localized.phd.institution}</span>
           {localized.phd.cycle && <span style="color: var(--accent-gold);">{localized.phd.cycle}</span>}
@@ -170,8 +145,8 @@ const personJsonLd = {
               </span>
               {localized.phd.keywords.map((kw) => (
                 <span
-                  class="font-mono-meta text-[11px] px-2.5 py-1 border hairline-subtle"
-                  style="color: var(--ink-secondary);"
+                  class="font-ui text-[11px] font-medium px-3 py-1 rounded-full border hairline-subtle"
+                  style="color: var(--ink-secondary); background-color: var(--bg-canvas);"
                 >
                   {kw}
                 </span>
@@ -195,7 +170,7 @@ const personJsonLd = {
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             {localized.researchLines.map((line, i) => (
-              <div class="border hairline p-6 space-y-3" style="background-color: var(--bg-surface);">
+              <div class="soft-card rounded-2xl p-6 space-y-3">
                 <div class="font-mono-meta text-xs" style="color: var(--accent-gold);">
                   I.{i + 1}
                 </div>
@@ -224,28 +199,25 @@ const personJsonLd = {
               </div>
 
               <ul class="space-y-5">
-                {localized.publications.map((pub) => {
-                  const safePubUrl = safeExternalUrl(pub.url);
-                  return (
-                    <li class="border-l pl-5 py-1 space-y-1.5" style="border-color: var(--border-hairline);">
-                      <div class="font-mono-meta text-[11px] uppercase tracking-[0.14em]" style="color: var(--accent-gold);">
-                        {pub.year} · {pub.type}
-                      </div>
-                      <div class="font-display text-2xl leading-snug">
-                        {safePubUrl ? (
-                          <a href={safePubUrl} target="_blank" rel="noopener noreferrer" class="hover:underline">
-                            {pub.title} ↗
-                          </a>
-                        ) : (
-                          pub.title
-                        )}
-                      </div>
-                      <div class="font-prose text-sm italic" style="color: var(--ink-secondary);">
-                        {pub.venue}
-                      </div>
-                    </li>
-                  );
-                })}
+                {localized.publications.map((pub) => (
+                  <li class="border-l pl-5 py-1 space-y-1.5" style="border-color: var(--border-hairline);">
+                    <div class="font-mono-meta text-[11px] uppercase tracking-[0.14em]" style="color: var(--accent-gold);">
+                      {pub.year} · {pub.type}
+                    </div>
+                    <div class="font-display text-2xl leading-snug">
+                      {pub.url ? (
+                        <a href={pub.url} target="_blank" rel="noopener noreferrer" class="hover:underline">
+                          {pub.title} ↗
+                        </a>
+                      ) : (
+                        pub.title
+                      )}
+                    </div>
+                    <div class="font-prose text-sm italic" style="color: var(--ink-secondary);">
+                      {pub.venue}
+                    </div>
+                  </li>
+                ))}
               </ul>
             </section>
           )}

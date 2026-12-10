@@ -45,11 +45,7 @@ export default function CitationBox({
 
   return (
     <section
-      className="border p-5 sm:p-6"
-      style={{
-        borderColor: 'var(--border-hairline)',
-        backgroundColor: 'var(--bg-surface)',
-      }}
+      className="soft-card rounded-2xl p-5 sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 mb-4 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
         <h3
@@ -64,7 +60,7 @@ export default function CitationBox({
               key={tab}
               type="button"
               onClick={() => setStyle(tab)}
-              className="cursor-pointer font-mono-meta text-[11px] uppercase tracking-[0.1em] px-2.5 py-1 border transition-colors"
+              className="cursor-pointer font-ui text-[11px] font-medium uppercase tracking-[0.08em] px-3 py-1 rounded-full border transition-colors"
               style={{
                 borderColor: style === tab ? 'var(--accent-gold)' : 'var(--border-subtle)',
                 color: style === tab ? 'var(--accent-gold-bright)' : 'var(--ink-secondary)',
@@ -80,7 +76,7 @@ export default function CitationBox({
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         {style === 'bibtex' ? (
           <pre
-            className="font-mono-meta text-xs leading-relaxed overflow-x-auto flex-1 whitespace-pre-wrap"
+            className="font-code text-xs leading-relaxed overflow-x-auto flex-1 whitespace-pre-wrap"
             style={{ color: 'var(--ink-secondary)' }}
           >
             {currentText}
@@ -97,7 +93,7 @@ export default function CitationBox({
         <button
           type="button"
           onClick={handleCopy}
-          className="cursor-pointer shrink-0 inline-flex items-center gap-1.5 font-mono-meta text-[11px] uppercase tracking-[0.14em] px-3 py-1.5 border transition-colors"
+          className="cursor-pointer shrink-0 inline-flex items-center gap-1.5 font-ui text-[11px] font-medium uppercase tracking-[0.12em] px-3.5 py-1.5 rounded-full border transition-colors"
           style={{
             borderColor: 'var(--border-strong)',
             color: copied ? 'var(--accent-sage)' : 'var(--accent-gold)',

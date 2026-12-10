@@ -80,11 +80,7 @@ export default function ArchiveFilter({
     <div className="space-y-8">
       {/* Filter toolbar */}
       <div
-        className="border p-4 sm:p-5 space-y-4"
-        style={{
-          borderColor: 'var(--border-hairline)',
-          backgroundColor: 'var(--bg-surface)',
-        }}
+        className="soft-card rounded-2xl p-4 sm:p-5 space-y-4"
       >
         <div className="flex flex-col md:flex-row gap-3 md:items-center justify-between">
           <div className="relative flex-1 max-w-md">
@@ -97,7 +93,7 @@ export default function ArchiveFilter({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={labels.searchPlaceholder}
-              className="w-full pl-9 pr-8 py-2 text-sm border outline-none transition-colors"
+              className="w-full pl-9 pr-8 py-2 text-sm border rounded-xl outline-none transition-colors"
               style={{
                 backgroundColor: 'var(--bg-canvas)',
                 borderColor: 'var(--border-subtle)',
@@ -121,7 +117,7 @@ export default function ArchiveFilter({
             <select
               value={activeStatus}
               onChange={(e) => setActiveStatus(e.target.value)}
-              className="cursor-pointer font-mono-meta text-xs uppercase tracking-[0.1em] px-3 py-2 border outline-none"
+              className="cursor-pointer font-ui text-xs font-medium uppercase tracking-[0.08em] px-3.5 py-2 border rounded-xl outline-none"
               style={{
                 backgroundColor: 'var(--bg-canvas)',
                 borderColor: 'var(--border-subtle)',
@@ -176,7 +172,7 @@ export default function ArchiveFilter({
             <button
               type="button"
               onClick={() => setSelectedTopics([])}
-              className="cursor-pointer font-mono-meta text-[11px] uppercase tracking-[0.14em] px-3 py-1.5 border transition-colors"
+              className="cursor-pointer font-ui text-[11px] font-medium uppercase tracking-[0.1em] px-3.5 py-1.5 rounded-full border transition-colors"
               style={{
                 borderColor:
                   selectedTopics.length === 0
@@ -202,7 +198,7 @@ export default function ArchiveFilter({
                   type="button"
                   onClick={() => toggleTopic(topic.key)}
                   aria-pressed={active}
-                  className="cursor-pointer inline-flex items-center gap-1.5 font-mono-meta text-[11px] uppercase tracking-[0.14em] px-3 py-1.5 border transition-colors"
+                  className="cursor-pointer inline-flex items-center gap-1.5 font-ui text-[11px] font-medium uppercase tracking-[0.1em] px-3.5 py-1.5 rounded-full border transition-colors"
                   style={{
                     borderColor: active
                       ? 'var(--accent-gold)'
@@ -230,11 +226,7 @@ export default function ArchiveFilter({
       {/* Results grid */}
       {filtered.length === 0 ? (
         <div
-          className="border p-12 text-center space-y-4"
-          style={{
-            borderColor: 'var(--border-hairline)',
-            backgroundColor: 'var(--bg-surface)',
-          }}
+          className="soft-card rounded-2xl p-12 text-center space-y-4"
         >
           <p className="font-prose text-lg" style={{ color: 'var(--ink-secondary)' }}>
             {labels.empty}
@@ -247,7 +239,7 @@ export default function ArchiveFilter({
                 setSelectedTopics([]);
                 setActiveStatus('all');
               }}
-              className="cursor-pointer font-mono-meta text-xs uppercase tracking-[0.14em] px-4 py-2 border"
+              className="cursor-pointer font-ui text-xs font-semibold uppercase tracking-[0.12em] px-5 py-2.5 rounded-full border"
               style={{ borderColor: 'var(--accent-gold)', color: 'var(--accent-gold)' }}
             >
               {labels.reset}
@@ -259,11 +251,7 @@ export default function ArchiveFilter({
           {filtered.map((item) => (
             <article
               key={item.slug}
-              className="group border p-6 flex flex-col justify-between transition-colors hover:border-[var(--border-strong)]"
-              style={{
-                borderColor: 'var(--border-hairline)',
-                backgroundColor: 'var(--bg-surface)',
-              }}
+              className="group soft-card rounded-2xl p-6 flex flex-col justify-between"
             >
               <div>
                 <div
@@ -315,7 +303,7 @@ export default function ArchiveFilter({
                     {item.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="font-mono-meta text-[10px] uppercase tracking-[0.1em] px-2 py-0.5 border"
+                        className="font-ui text-[10px] font-medium uppercase tracking-[0.08em] px-2.5 py-0.5 rounded-full border"
                         style={{
                           borderColor: 'var(--border-subtle)',
                           color: 'var(--ink-muted)',

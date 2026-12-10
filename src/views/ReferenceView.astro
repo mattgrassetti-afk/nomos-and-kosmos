@@ -58,7 +58,7 @@ const referenceJsonLd = {
         translation && (
           <a
             href={alternateUrl}
-            class="px-2.5 py-1 border hairline hover:border-[var(--accent-gold)]"
+            class="px-3.5 py-1.5 rounded-full border hairline hover:border-[var(--accent-gold)] transition-colors"
             style="color: var(--accent-gold);"
           >
             {t.article.readInOtherLang} →
@@ -117,7 +117,7 @@ const referenceJsonLd = {
 
       <!-- Bibliographic Sidebar -->
       <aside class="lg:col-span-4">
-        <div class="border hairline p-6 space-y-4 sticky top-24" style="background-color: var(--bg-surface);">
+        <div class="soft-card rounded-2xl p-6 space-y-4 sticky top-24">
           <h2 class="font-mono-meta text-[11px] uppercase tracking-[0.18em] pb-3 border-b hairline-subtle" style="color: var(--accent-gold);">
             {t.library.metadata}
           </h2>
@@ -163,7 +163,7 @@ const referenceJsonLd = {
               <div class="pt-4 border-t hairline-subtle flex flex-wrap gap-1.5">
                 {reference.data.tags.map((tag) => (
                   <span
-                    class="font-mono-meta text-[10px] uppercase tracking-[0.1em] px-2 py-0.5 border hairline-subtle"
+                    class="font-ui text-[10px] font-medium uppercase tracking-[0.08em] px-2.5 py-0.5 rounded-full border hairline-subtle"
                     style="color: var(--ink-muted);"
                   >
                     #{tag}

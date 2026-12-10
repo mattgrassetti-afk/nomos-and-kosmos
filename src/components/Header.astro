@@ -30,11 +30,11 @@ const navItems = [
       <img
         src="/images/logo.svg"
         alt={profile.siteTitle}
-        width="32"
-        height="32"
-        class="w-8 h-8 shrink-0 rounded-md object-cover border hairline"
+        width="34"
+        height="34"
+        class="w-8.5 h-8.5 shrink-0 rounded-xl object-cover border hairline shadow-sm"
       />
-      <span class="font-display text-lg sm:text-xl tracking-[0.14em] uppercase font-medium truncate">
+      <span class="font-display text-lg sm:text-xl tracking-[0.08em] font-medium truncate">
         {profile.siteTitle}
       </span>
     </a>
@@ -65,13 +65,13 @@ const navItems = [
     <div class="flex items-center gap-2.5 sm:gap-3">
       <a
         href={alternateUrl}
-        class="font-mono-meta text-[11px] uppercase tracking-[0.14em] px-2.5 py-1 border hairline transition-colors hover:border-[var(--accent-gold)]"
+        class="font-ui text-[11px] font-medium uppercase tracking-[0.12em] px-3 py-1.5 rounded-full border hairline transition-colors hover:border-[var(--accent-gold)]"
         style="color: var(--ink-secondary);"
         title={lang === 'it' ? 'Switch to English' : 'Passa all’Italiano'}
       >
-        <span style={lang === 'it' ? 'color: var(--accent-gold-bright);' : ''}>IT</span>
+        <span style={lang === 'it' ? 'color: var(--accent-gold-bright); font-weight: 600;' : ''}>IT</span>
         <span class="mx-1 opacity-40">/</span>
-        <span style={lang === 'en' ? 'color: var(--accent-gold-bright);' : ''}>EN</span>
+        <span style={lang === 'en' ? 'color: var(--accent-gold-bright); font-weight: 600;' : ''}>EN</span>
       </a>
 
       <button
@@ -80,11 +80,11 @@ const navItems = [
         data-label-light={t.theme.toLight}
         data-label-dark={t.theme.toDark}
         aria-label={t.theme.toggleAria}
-        class="cursor-pointer font-mono-meta text-[11px] uppercase tracking-[0.12em] px-2.5 py-1 border hairline transition-colors hover:border-[var(--accent-gold)] flex items-center gap-1.5"
+        class="cursor-pointer font-ui text-[11px] font-medium uppercase tracking-[0.1em] px-3 py-1.5 rounded-full border hairline transition-colors hover:border-[var(--accent-gold)] flex items-center gap-1.5"
         style="color: var(--ink-secondary);"
       >
         <span class="inline-block w-2 h-2 rounded-full" style="background-color: var(--accent-gold);"></span>
-        <span data-theme-label class="hidden sm:inline">{t.theme.toLight}</span>
+        <span data-theme-label class="hidden sm:inline">{t.theme.toDark}</span>
       </button>
 
       <!-- Mobile menu button -->
@@ -93,7 +93,7 @@ const navItems = [
         id="mobile-menu-btn"
         aria-label="Menu"
         aria-expanded="false"
-        class="md:hidden cursor-pointer px-2 py-1 border hairline font-mono-meta text-xs"
+        class="md:hidden cursor-pointer px-2.5 py-1.5 rounded-xl border hairline font-ui text-xs"
         style="color: var(--ink-primary);"
       >
         ☰

@@ -2,77 +2,77 @@
 @plugin "@tailwindcss/typography";
 
 /* ==========================================================================
-   SLATE & AMBER GOLD (Default Dark) & MUTED ELEGANCE (Light Toggle)
-   Dark palette: #2A2F35 · #5B6770 · #F2C14E · #FFF4D6 · #9AA5B1
+   WARM ALABASTER & GOLD (Default Light) & SOFT SLATE (Dark Toggle)
    ========================================================================== */
 :root,
-[data-theme="obsidian"] {
-  --bg-canvas: #2A2F35;
-  --bg-surface: #333A42;
-  --bg-elevated: #5B6770;
-  --bg-subtle: rgba(255, 244, 214, 0.045);
+[data-theme="parchment"] {
+  --bg-canvas: #FAF8F4;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F3EFE7;
+  --bg-subtle: rgba(31, 36, 43, 0.035);
 
-  --ink-primary: #FFF4D6;
-  --ink-secondary: #D4DCE3;
-  --ink-muted: #9AA5B1;
+  --ink-primary: #1F242B;
+  --ink-secondary: #4B5563;
+  --ink-muted: #57606A;
 
-  --accent-gold: #F2C14E;
-  --accent-gold-bright: #FFF4D6;
-  --accent-gold-soft: rgba(242, 193, 78, 0.16);
-  --accent-ivory: #FFF4D6;
-  --accent-cobalt: #9AA5B1;
-  --accent-crimson: #E08D86;
-  --accent-sage: #9DC1A8;
+  --accent-gold: #B4832C;
+  --accent-gold-bright: #7A5210;
+  --accent-gold-soft: rgba(180, 131, 44, 0.12);
+  --accent-ivory: #1F242B;
+  --accent-cobalt: #46607A;
+  --accent-crimson: #9E4A52;
+  --accent-sage: #476C56;
 
-  --border-hairline: rgba(154, 165, 177, 0.30);
-  --border-subtle: rgba(91, 103, 112, 0.48);
-  --border-strong: rgba(242, 193, 78, 0.65);
+  --border-hairline: rgba(31, 36, 43, 0.10);
+  --border-subtle: rgba(31, 36, 43, 0.07);
+  --border-strong: rgba(180, 131, 44, 0.55);
 
-  --astrolabe-glow-core: #F2C14E;
-  --astrolabe-glow-mid: #5B6770;
+  --astrolabe-glow-core: #E8D5AE;
+  --astrolabe-glow-mid: #EDE8DF;
 
-  --shadow-subtle: 0 22px 54px rgba(16, 20, 24, 0.45);
-  color-scheme: dark;
+  --shadow-subtle: 0 10px 30px -10px rgba(31, 36, 43, 0.08);
+  --shadow-hover: 0 18px 40px -12px rgba(31, 36, 43, 0.14);
+  color-scheme: light;
 }
 
 /* ==========================================================================
-   MUTED ELEGANCE (Light Toggle — Carta di Studio)
-   Exact palette: #FBF9F5 · #F0EFE9 · #EAEAEA · #C6CAD2 · #DCCEC0 · #B6AEAA · #393930
+   SOFT SLATE & AMBER GOLD (Dark Toggle — Ardesia Morbida)
    ========================================================================== */
-[data-theme="parchment"] {
-  --bg-canvas: #FBF9F5;
-  --bg-surface: #F0EFE9;
-  --bg-elevated: #EAEAEA;
-  --bg-subtle: rgba(57, 57, 48, 0.04);
+[data-theme="obsidian"] {
+  --bg-canvas: #2C323B;
+  --bg-surface: #363E49;
+  --bg-elevated: #434D5B;
+  --bg-subtle: rgba(248, 245, 238, 0.05);
 
-  --ink-primary: #393930;
-  --ink-secondary: #5E5B53;
-  --ink-muted: #7F7973;
+  --ink-primary: #F8F5EE;
+  --ink-secondary: #D5DCE4;
+  --ink-muted: #9CA7B5;
 
-  --accent-gold: #5B5349;
-  --accent-gold-bright: #393930;
-  --accent-gold-soft: #DCCEC0;
-  --accent-ivory: #393930;
-  --accent-cobalt: #556478;
-  --accent-crimson: #7B4E52;
-  --accent-sage: #556150;
+  --accent-gold: #E8BC5A;
+  --accent-gold-bright: #FFF4D6;
+  --accent-gold-soft: rgba(232, 188, 90, 0.16);
+  --accent-ivory: #F8F5EE;
+  --accent-cobalt: #94B0CC;
+  --accent-crimson: #E59891;
+  --accent-sage: #9DC8AA;
 
-  --border-hairline: #B6AEAA;
-  --border-subtle: rgba(182, 174, 170, 0.48);
-  --border-strong: #393930;
+  --border-hairline: rgba(213, 220, 228, 0.14);
+  --border-subtle: rgba(213, 220, 228, 0.09);
+  --border-strong: rgba(232, 188, 90, 0.58);
 
-  --astrolabe-glow-core: #DCCEC0;
-  --astrolabe-glow-mid: #C6CAD2;
+  --astrolabe-glow-core: #E8BC5A;
+  --astrolabe-glow-mid: #434D5B;
 
-  --shadow-subtle: 0 18px 40px rgba(57, 57, 48, 0.08);
-  color-scheme: light;
+  --shadow-subtle: 0 14px 36px -10px rgba(15, 19, 24, 0.35);
+  --shadow-hover: 0 22px 48px -12px rgba(15, 19, 24, 0.48);
+  color-scheme: dark;
 }
 
 @layer base {
   html {
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -87,73 +87,77 @@
 
   [data-theme="obsidian"] body {
     background-image:
-      radial-gradient(ellipse 75% 40% at 75% 0%, rgba(91, 103, 112, 0.34) 0%, transparent 68%),
-      radial-gradient(ellipse 55% 30% at 15% 4%, rgba(242, 193, 78, 0.09) 0%, transparent 65%);
+      radial-gradient(ellipse 75% 40% at 75% 0%, rgba(102, 118, 138, 0.24) 0%, transparent 68%),
+      radial-gradient(ellipse 55% 30% at 15% 4%, rgba(232, 188, 90, 0.08) 0%, transparent 65%);
     background-attachment: scroll;
   }
 
   [data-theme="obsidian"] body > header {
-    border-bottom-color: rgba(154, 165, 177, 0.28) !important;
-    background-color: rgba(42, 47, 53, 0.92) !important;
+    border-bottom-color: rgba(213, 220, 228, 0.12) !important;
+    background-color: rgba(44, 50, 59, 0.90) !important;
   }
 
   [data-theme="obsidian"] body > footer {
-    background-color: #22272C !important;
-    border-top-color: rgba(91, 103, 112, 0.6) !important;
+    background-color: #252A32 !important;
+    border-top-color: rgba(213, 220, 228, 0.12) !important;
   }
 
   [data-theme="obsidian"] .philosophical-prose > p:first-of-type::first-letter {
-    color: #F2C14E;
-    background-color: rgba(91, 103, 112, 0.28);
+    color: #E8BC5A;
+    background-color: rgba(232, 188, 90, 0.14);
     padding: 0.35rem 0.65rem 0.25rem;
     margin-right: 0.7rem;
     margin-top: 0.2rem;
-    border: 1px solid rgba(242, 193, 78, 0.45);
+    border: 1px solid rgba(232, 188, 90, 0.38);
+    border-radius: 0.75rem;
   }
 
   [data-theme="obsidian"] .philosophical-prose blockquote {
-    border-left: 2px solid #F2C14E;
-    background-color: rgba(91, 103, 112, 0.22);
-    padding: 0.9rem 1.4rem;
+    border-left: 3px solid #E8BC5A;
+    background-color: rgba(67, 77, 91, 0.45);
+    padding: 0.95rem 1.4rem;
+    border-radius: 0 0.75rem 0.75rem 0;
   }
 
   [data-theme="obsidian"] .reading-progress {
-    background: linear-gradient(90deg, #F2C14E, #FFF4D6);
+    background: linear-gradient(90deg, #E8BC5A, #FFF4D6);
   }
 
   [data-theme="parchment"] body {
     background-image:
-      radial-gradient(ellipse 75% 36% at 78% 0%, rgba(198, 202, 210, 0.34) 0%, transparent 70%),
-      radial-gradient(ellipse 65% 32% at 15% 4%, rgba(220, 206, 192, 0.35) 0%, transparent 72%);
+      radial-gradient(ellipse 75% 36% at 78% 0%, rgba(232, 213, 174, 0.20) 0%, transparent 70%),
+      radial-gradient(ellipse 65% 32% at 15% 4%, rgba(226, 220, 210, 0.18) 0%, transparent 72%);
   }
 
   [data-theme="parchment"] body > header {
-    background-color: rgba(251, 249, 245, 0.92) !important;
-    border-bottom-color: rgba(182, 174, 170, 0.65) !important;
+    background-color: rgba(250, 248, 244, 0.88) !important;
+    border-bottom-color: rgba(31, 36, 43, 0.08) !important;
   }
 
   [data-theme="parchment"] body > footer {
-    background-color: #EAEAEA !important;
-    border-top-color: #B6AEAA !important;
+    background-color: #F3EFE7 !important;
+    border-top-color: rgba(31, 36, 43, 0.09) !important;
   }
 
   [data-theme="parchment"] .philosophical-prose > p:first-of-type::first-letter {
-    color: #393930;
-    background-color: #DCCEC0;
+    color: #8F6318;
+    background-color: rgba(180, 131, 44, 0.12);
     padding: 0.35rem 0.65rem 0.25rem;
     margin-right: 0.7rem;
     margin-top: 0.2rem;
-    border: 1px solid #B6AEAA;
+    border: 1px solid rgba(180, 131, 44, 0.28);
+    border-radius: 0.75rem;
   }
 
   [data-theme="parchment"] .philosophical-prose blockquote {
-    border-left: 2px solid #393930;
-    background-color: #F0EFE9;
-    padding: 0.9rem 1.4rem;
+    border-left: 3px solid #B4832C;
+    background-color: #F3EFE7;
+    padding: 0.95rem 1.4rem;
+    border-radius: 0 0.75rem 0.75rem 0;
   }
 
   [data-theme="parchment"] .reading-progress {
-    background: linear-gradient(90deg, #C6CAD2, #393930);
+    background: linear-gradient(90deg, #B4832C, #E8BC5A);
   }
 
   ::selection {
@@ -163,15 +167,37 @@
 }
 
 .font-display {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Fraunces', Georgia, serif;
 }
 
 .font-prose {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Source Serif 4', Georgia, serif;
+}
+
+.font-ui {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
 
 .font-mono-meta {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.font-code {
   font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Soft surface card helper */
+.soft-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-subtle);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.soft-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
 }
 
 /* Structural editorial hairlines */
@@ -187,6 +213,7 @@
 .editorial-plate {
   position: relative;
   border: 1px solid var(--border-hairline);
+  border-radius: 1rem;
   background-color: var(--bg-surface);
   overflow: hidden;
 }
@@ -233,18 +260,17 @@
    PHILOSOPHICAL PROSE & CRITICAL APPARATUS (MARGINALIA)
    ========================================================================== */
 .philosophical-prose {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: 1.1875rem; /* 19px */
-  line-height: 1.8;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.15rem; /* ~18.4px */
+  line-height: 1.82;
   color: var(--ink-primary);
-  font-variant-numeric: oldstyle-nums;
   max-width: 65ch;
 }
 
 .philosophical-prose > p:first-of-type::first-letter {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 3.6rem;
-  line-height: 0.82;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 3.4rem;
+  line-height: 0.85;
   float: left;
   padding-right: 0.65rem;
   padding-top: 0.25rem;
@@ -257,10 +283,10 @@
 }
 
 .philosophical-prose h2 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.95rem;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.9rem;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   line-height: 1.25;
   color: var(--ink-primary);
   margin-top: 3.1rem;
@@ -271,8 +297,8 @@
 }
 
 .philosophical-prose h3 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.45rem;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.42rem;
   font-weight: 500;
   font-style: italic;
   color: var(--accent-gold-bright);
@@ -333,6 +359,7 @@
 
 .philosophical-prose img {
   border: 1px solid var(--border-hairline);
+  border-radius: 1rem;
   margin: 2.2rem 0;
   width: 100%;
   height: auto;
@@ -340,15 +367,15 @@
 
 /* Footnote references inside prose */
 .philosophical-prose sup a[data-footnote-ref] {
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: 0.72rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--accent-gold);
   text-decoration: none;
-  padding: 0.08rem 0.28rem;
-  margin-left: 0.1rem;
+  padding: 0.1rem 0.38rem;
+  margin-left: 0.12rem;
   border: 1px solid var(--border-hairline);
-  border-radius: 2px;
+  border-radius: 9999px;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -405,8 +432,8 @@
   left: 0;
   right: 0;
   padding-left: 1rem;
-  border-left: 1px solid var(--border-hairline);
-  font-family: 'Newsreader', Georgia, serif;
+  border-left: 2px solid var(--border-hairline);
+  font-family: 'Source Serif 4', Georgia, serif;
   font-size: 0.875rem;
   line-height: 1.55;
   color: var(--ink-secondary);
@@ -419,21 +446,23 @@
 }
 
 .marginalia-note-num {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.68rem;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.7rem;
   color: var(--accent-gold);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   margin-right: 0.45rem;
 }
 
 /* Mobile inline expanded marginalia */
 .marginalia-inline-drawer {
   margin: 0.9rem 0 1.4rem 0;
-  padding: 0.9rem 1.1rem;
+  padding: 1rem 1.2rem;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-left: 2px solid var(--accent-gold);
-  font-family: 'Newsreader', Georgia, serif;
+  border-left: 3px solid var(--accent-gold);
+  border-radius: 0.85rem;
+  font-family: 'Source Serif 4', Georgia, serif;
   font-size: 0.95rem;
   line-height: 1.6;
   color: var(--ink-secondary);

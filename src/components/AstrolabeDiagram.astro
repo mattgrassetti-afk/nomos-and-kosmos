@@ -6,71 +6,129 @@ const { className = '' } = Astro.props;
 ---
 
 <div class={`relative flex items-center justify-center select-none ${className}`} aria-hidden="true">
-  <svg viewBox="0 0 480 480" class="w-full max-w-[400px] h-auto" fill="none">
-    <!-- Outer subtle glow -->
+  <svg viewBox="0 0 480 480" class="w-full max-w-[390px] h-auto" fill="none">
     <defs>
-      <radialGradient id="astroGlow" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="var(--astrolabe-glow-core)" stop-opacity="0.58" />
-        <stop offset="55%" stop-color="var(--astrolabe-glow-mid)" stop-opacity="0.28" />
+      <radialGradient id="emblemGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="var(--astrolabe-glow-core)" stop-opacity="0.45" />
+        <stop offset="58%" stop-color="var(--astrolabe-glow-mid)" stop-opacity="0.22" />
         <stop offset="100%" stop-color="var(--bg-canvas)" stop-opacity="0" />
       </radialGradient>
     </defs>
 
-    <circle cx="240" cy="240" r="220" fill="url(#astroGlow)" />
+    <!-- Soft ambient radial glow (transparent edges, no box) -->
+    <circle cx="240" cy="240" r="228" fill="url(#emblemGlow)" />
 
-    <!-- Static structural axes -->
-    <g stroke="var(--accent-gold)" stroke-opacity="0.24" stroke-width="0.8">
-      <line x1="240" y1="24" x2="240" y2="456" />
-      <line x1="24" y1="240" x2="456" y2="240" />
-      <line x1="88" y1="88" x2="392" y2="392" stroke-dasharray="2 6" stroke-opacity="0.18" />
-      <line x1="392" y1="88" x2="88" y2="392" stroke-dasharray="2 6" stroke-opacity="0.18" />
+    <!-- Laurel Wreath (Left & Right symmetrical branches) -->
+    <g fill="var(--accent-gold)" stroke="var(--accent-gold)" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Left stem -->
+      <path d="M 272 414 C 192 406, 98 340, 88 236 C 82 170, 108 118, 148 84" fill="none" stroke-width="4.5" />
+      <!-- Right stem -->
+      <path d="M 208 414 C 288 406, 382 340, 392 236 C 398 170, 372 118, 332 84" fill="none" stroke-width="4.5" />
+
+      <!-- Left outer & inner leaves -->
+      <g stroke="none">
+        <path d="M 218 408 C 198 424, 172 422, 162 406 C 180 398, 204 398, 218 408 Z" />
+        <path d="M 182 396 C 158 410, 134 402, 128 384 C 148 378, 170 384, 182 396 Z" />
+        <path d="M 150 374 C 122 384, 100 372, 96 352 C 118 350, 138 358, 150 374 Z" />
+        <path d="M 122 344 C 94 348, 74 332, 74 312 C 96 314, 114 326, 122 344 Z" />
+        <path d="M 102 308 C 72 306, 56 286, 60 266 C 80 272, 96 288, 102 308 Z" />
+        <path d="M 90 268 C 60 260, 50 236, 58 218 C 76 228, 88 246, 90 268 Z" />
+        <path d="M 88 226 C 60 212, 54 186, 66 170 C 82 184, 90 204, 88 226 Z" />
+        <path d="M 94 184 C 70 164, 68 138, 84 124 C 96 142, 100 164, 94 184 Z" />
+        <path d="M 108 144 C 90 120, 94 96, 112 86 C 120 104, 118 126, 108 144 Z" />
+        <path d="M 130 110 C 120 84, 130 64, 150 62 C 150 82, 144 98, 130 110 Z" />
+
+        <path d="M 192 388 C 194 366, 212 354, 228 360 C 218 378, 206 386, 192 388 Z" />
+        <path d="M 158 364 C 164 340, 184 330, 198 340 C 186 356, 172 364, 158 364 Z" />
+        <path d="M 130 332 C 140 308, 160 302, 172 314 C 158 328, 144 334, 130 332 Z" />
+        <path d="M 110 294 C 122 272, 144 268, 154 282 C 138 294, 122 298, 110 294 Z" />
+        <path d="M 98 252 C 114 232, 136 232, 142 248 C 126 256, 110 258, 98 252 Z" />
+        <path d="M 96 210 C 114 192, 136 196, 140 212 C 122 218, 108 216, 96 210 Z" />
+        <path d="M 104 168 C 124 154, 144 162, 144 178 C 128 180, 114 176, 104 168 Z" />
+        <path d="M 120 130 C 142 120, 160 130, 156 146 C 140 144, 128 138, 120 130 Z" />
+      </g>
+
+      <!-- Right outer & inner leaves (mirrored around x=240) -->
+      <g stroke="none" transform="translate(480, 0) scale(-1, 1)">
+        <path d="M 218 408 C 198 424, 172 422, 162 406 C 180 398, 204 398, 218 408 Z" />
+        <path d="M 182 396 C 158 410, 134 402, 128 384 C 148 378, 170 384, 182 396 Z" />
+        <path d="M 150 374 C 122 384, 100 372, 96 352 C 118 350, 138 358, 150 374 Z" />
+        <path d="M 122 344 C 94 348, 74 332, 74 312 C 96 314, 114 326, 122 344 Z" />
+        <path d="M 102 308 C 72 306, 56 286, 60 266 C 80 272, 96 288, 102 308 Z" />
+        <path d="M 90 268 C 60 260, 50 236, 58 218 C 76 228, 88 246, 90 268 Z" />
+        <path d="M 88 226 C 60 212, 54 186, 66 170 C 82 184, 90 204, 88 226 Z" />
+        <path d="M 94 184 C 70 164, 68 138, 84 124 C 96 142, 100 164, 94 184 Z" />
+        <path d="M 108 144 C 90 120, 94 96, 112 86 C 120 104, 118 126, 108 144 Z" />
+        <path d="M 130 110 C 120 84, 130 64, 150 62 C 150 82, 144 98, 130 110 Z" />
+
+        <path d="M 192 388 C 194 366, 212 354, 228 360 C 218 378, 206 386, 192 388 Z" />
+        <path d="M 158 364 C 164 340, 184 330, 198 340 C 186 356, 172 364, 158 364 Z" />
+        <path d="M 130 332 C 140 308, 160 302, 172 314 C 158 328, 144 334, 130 332 Z" />
+        <path d="M 110 294 C 122 272, 144 268, 154 282 C 138 294, 122 298, 110 294 Z" />
+        <path d="M 98 252 C 114 232, 136 232, 142 248 C 126 256, 110 258, 98 252 Z" />
+        <path d="M 96 210 C 114 192, 136 196, 140 212 C 122 218, 108 216, 96 210 Z" />
+        <path d="M 104 168 C 124 154, 144 162, 144 178 C 128 180, 114 176, 104 168 Z" />
+        <path d="M 120 130 C 142 120, 160 130, 156 146 C 140 144, 128 138, 120 130 Z" />
+      </g>
     </g>
 
-    <!-- Slowly rotating outer celestial ring -->
-    <g class="astrolabe-orbit-slow">
-      <circle cx="240" cy="240" r="196" stroke="var(--accent-gold)" stroke-opacity="0.34" stroke-width="0.9" />
-      <circle cx="240" cy="240" r="172" stroke="var(--accent-gold)" stroke-opacity="0.2" stroke-width="0.8" stroke-dasharray="4 8" />
-      <!-- Cardinal markers -->
-      <circle cx="240" cy="44" r="3.5" fill="var(--bg-canvas)" stroke="var(--accent-gold)" stroke-width="1.2" />
-      <circle cx="436" cy="240" r="3.5" fill="var(--bg-canvas)" stroke="var(--accent-cobalt)" stroke-width="1.2" />
-      <circle cx="240" cy="436" r="3.5" fill="var(--bg-canvas)" stroke="var(--accent-sage)" stroke-width="1.2" />
-      <circle cx="44" cy="240" r="3.5" fill="var(--bg-canvas)" stroke="var(--accent-crimson)" stroke-width="1.2" />
-    </g>
+    <!-- Central Interwoven Circuit Emblem (Adaptive Theme Colors) -->
+    <g stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <!-- Primary-ink traces & hollow nodes -->
+      <g stroke="var(--ink-primary)">
+        <line x1="240" y1="78" x2="240" y2="140" />
+        <circle cx="240" cy="68" r="9" fill="var(--bg-canvas)" />
+        <circle cx="240" cy="150" r="9" fill="var(--bg-canvas)" />
 
-    <!-- Counter-rotating inner elliptical orbits -->
-    <g class="astrolabe-orbit-reverse">
-      <ellipse cx="240" cy="240" rx="145" ry="74" transform="rotate(-28 240 240)" stroke="var(--accent-gold)" stroke-opacity="0.32" stroke-width="0.9" />
-      <ellipse cx="240" cy="240" rx="145" ry="74" transform="rotate(28 240 240)" stroke="var(--accent-cobalt)" stroke-opacity="0.28" stroke-width="0.85" />
-      <circle cx="240" cy="240" r="98" stroke="var(--accent-gold)" stroke-opacity="0.25" stroke-width="0.85" />
-    </g>
+        <line x1="240" y1="304" x2="240" y2="366" />
+        <circle cx="240" cy="294" r="9" fill="var(--bg-canvas)" />
+        <circle cx="240" cy="376" r="9" fill="var(--bg-canvas)" />
 
-    <!-- Inscribed philosophical square & diamond (Ius Commune) -->
-    <polygon
-      points="240,142 338,240 240,338 142,240"
-      stroke="var(--accent-gold)"
-      stroke-opacity="0.48"
-      stroke-width="1"
-    />
-    <rect
-      x="171"
-      y="171"
-      width="138"
-      height="138"
-      stroke="var(--ink-primary)"
-      stroke-opacity="0.16"
-      stroke-width="0.8"
-    />
+        <line x1="146" y1="222" x2="210" y2="222" />
+        <circle cx="136" cy="222" r="9" fill="var(--bg-canvas)" />
 
-    <!-- Center fulcrum -->
-    <circle cx="240" cy="240" r="24" fill="var(--bg-canvas)" stroke="var(--accent-gold)" stroke-width="1" />
-    <polygon points="240,229 251,240 240,251 229,240" fill="var(--accent-gold)" fill-opacity="0.9" />
+        <line x1="270" y1="222" x2="334" y2="222" />
+        <circle cx="344" cy="222" r="9" fill="var(--bg-canvas)" />
 
-    <!-- Four Cardinal Philosophical Labels -->
-    <g fill="var(--accent-gold)" font-family="'IBM Plex Mono', monospace" font-size="10" letter-spacing="3" text-anchor="middle">
-      <text x="240" y="18">NOMOS</text>
-      <text x="240" y="472">MYTHOS</text>
-      <text x="16" y="244" transform="rotate(-90 16 244)">LOGOS</text>
-      <text x="466" y="244" transform="rotate(90 466 244)">FUTURA</text>
+        <path d="M 212 318 L 212 270 L 268 174 L 268 126" />
+      </g>
+
+      <!-- Gold accent traces & nodes -->
+      <g stroke="var(--accent-gold)">
+        <path d="M 212 126 L 212 174 L 268 270 L 268 318" />
+        <circle cx="212" cy="116" r="8" fill="var(--bg-canvas)" />
+
+        <path d="M 192 146 L 192 184 L 240 232" />
+        <path d="M 288 146 L 288 184 L 240 232" />
+        <path d="M 192 298 L 192 260 L 222 230" />
+        <path d="M 288 298 L 288 260 L 258 230" />
+
+        <path d="M 174 168 L 174 196 L 204 226" />
+        <path d="M 306 168 L 306 196 L 276 226" />
+        <path d="M 174 276 L 174 248 L 204 218" />
+        <path d="M 306 276 L 306 248 L 276 218" />
+
+        <circle cx="308" cy="156" r="7.5" fill="var(--bg-canvas)" />
+        <circle cx="172" cy="288" r="7.5" fill="var(--bg-canvas)" />
+      </g>
+
+      <!-- Solid accent dots -->
+      <g stroke="none">
+        <circle cx="268" cy="116" r="7.5" fill="var(--accent-gold)" />
+        <circle cx="192" cy="138" r="6" fill="var(--accent-gold)" />
+        <circle cx="288" cy="138" r="6" fill="var(--accent-gold)" />
+        <circle cx="172" cy="158" r="8.5" fill="var(--accent-gold)" />
+        <circle cx="308" cy="288" r="8.5" fill="var(--accent-gold)" />
+        <circle cx="192" cy="308" r="6" fill="var(--accent-gold)" />
+        <circle cx="288" cy="308" r="6" fill="var(--accent-gold)" />
+
+        <circle cx="198" cy="78" r="5.5" fill="var(--accent-gold)" />
+        <circle cx="282" cy="78" r="5.5" fill="var(--accent-gold)" />
+        <circle cx="146" cy="186" r="6.5" fill="var(--ink-primary)" />
+        <circle cx="334" cy="186" r="6.5" fill="var(--ink-primary)" />
+        <circle cx="146" cy="258" r="6.5" fill="var(--accent-gold)" />
+        <circle cx="334" cy="258" r="6.5" fill="var(--accent-gold)" />
+      </g>
     </g>
   </svg>
 </div>

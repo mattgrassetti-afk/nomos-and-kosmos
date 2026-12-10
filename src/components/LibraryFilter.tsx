@@ -56,11 +56,7 @@ export default function LibraryFilter({
   return (
     <div className="space-y-8">
       <div
-        className="border p-4 sm:p-5 space-y-4"
-        style={{
-          borderColor: 'var(--border-hairline)',
-          backgroundColor: 'var(--bg-surface)',
-        }}
+        className="soft-card rounded-2xl p-4 sm:p-5 space-y-4"
       >
         <div className="flex flex-col md:flex-row gap-3 md:items-center justify-between">
           <div className="relative flex-1 max-w-md">
@@ -73,7 +69,7 @@ export default function LibraryFilter({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={labels.searchPlaceholder}
-              className="w-full pl-9 pr-8 py-2 text-sm border outline-none"
+              className="w-full pl-9 pr-8 py-2 text-sm border rounded-xl outline-none"
               style={{
                 backgroundColor: 'var(--bg-canvas)',
                 borderColor: 'var(--border-subtle)',
@@ -113,7 +109,7 @@ export default function LibraryFilter({
           <button
             type="button"
             onClick={() => setActiveTopic('all')}
-            className="cursor-pointer font-mono-meta text-[11px] uppercase tracking-[0.14em] px-3 py-1.5 border transition-colors"
+            className="cursor-pointer font-ui text-[11px] font-medium uppercase tracking-[0.1em] px-3.5 py-1.5 rounded-full border transition-colors"
             style={{
               borderColor: activeTopic === 'all' ? 'var(--accent-gold)' : 'var(--border-subtle)',
               backgroundColor: activeTopic === 'all' ? 'var(--accent-gold-soft)' : 'transparent',
@@ -127,7 +123,7 @@ export default function LibraryFilter({
               key={tp.key}
               type="button"
               onClick={() => setActiveTopic(tp.key)}
-              className="cursor-pointer inline-flex items-center gap-1.5 font-mono-meta text-[11px] uppercase tracking-[0.14em] px-3 py-1.5 border transition-colors"
+              className="cursor-pointer inline-flex items-center gap-1.5 font-ui text-[11px] font-medium uppercase tracking-[0.1em] px-3.5 py-1.5 rounded-full border transition-colors"
               style={{
                 borderColor: activeTopic === tp.key ? 'var(--accent-gold)' : 'var(--border-subtle)',
                 backgroundColor: activeTopic === tp.key ? 'var(--accent-gold-soft)' : 'transparent',
@@ -143,11 +139,7 @@ export default function LibraryFilter({
 
       {filtered.length === 0 ? (
         <div
-          className="border p-12 text-center space-y-4"
-          style={{
-            borderColor: 'var(--border-hairline)',
-            backgroundColor: 'var(--bg-surface)',
-          }}
+          className="soft-card rounded-2xl p-12 text-center space-y-4"
         >
           <p className="font-prose text-lg" style={{ color: 'var(--ink-secondary)' }}>
             {labels.empty}
@@ -160,7 +152,7 @@ export default function LibraryFilter({
                 setActiveTopic('all');
                 setWithNotesOnly(false);
               }}
-              className="cursor-pointer font-mono-meta text-xs uppercase tracking-[0.14em] px-4 py-2 border"
+              className="cursor-pointer font-ui text-xs font-semibold uppercase tracking-[0.12em] px-5 py-2.5 rounded-full border"
               style={{ borderColor: 'var(--accent-gold)', color: 'var(--accent-gold)' }}
             >
               {labels.reset}
@@ -172,11 +164,7 @@ export default function LibraryFilter({
           {filtered.map((item) => (
             <article
               key={item.id}
-              className="border p-5 sm:p-6 flex flex-col justify-between gap-5 transition-colors hover:border-[var(--border-strong)]"
-              style={{
-                borderColor: 'var(--border-hairline)',
-                backgroundColor: 'var(--bg-surface)',
-              }}
+              className="soft-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5"
             >
               <div className="space-y-3">
                 <div
