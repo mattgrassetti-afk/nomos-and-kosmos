@@ -23,6 +23,13 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    resolve: {
+      alias: import.meta.env.PROD
+        ? {
+            'react-dom/server': 'react-dom/server.edge',
+          }
+        : undefined,
+    },
     optimizeDeps: {
       include: ['react', 'react-dom', 'marked', 'dompurify', 'lucide-react'],
     },
