@@ -1,16 +1,14 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import LibraryFilter, { type FilterableReferenceItem } from '@/components/LibraryFilter';
+import LibraryFilter from '@/components/LibraryFilter';
 import {
   ROUTES,
   UI,
-  getCategoryAccent,
-  type CategoryKey,
+  getTopicAccent,
   type Lang,
-  type ReferenceKindKey,
 } from '@/i18n/translations';
-import { getReferenceUrl, getSlugFromId } from '@/lib/content-helpers';
+import { getSiteBibliography } from '@/lib/bibliography';
+import { ARTICLE_TOPICS } from '@/lib/taxonomy';
 
 interface Props {
   lang: Lang;
@@ -20,37 +18,20 @@ const { lang } = Astro.props;
 const t = UI[lang];
 const otherLang: Lang = lang === 'it' ? 'en' : 'it';
 
-const refs = (await getCollection('references', ({ data }) => data.lang === lang)).sort((a, b) =>
-  a.data.author.localeCompare(b.data.author)
-);
-
-const items: FilterableReferenceItem[] = refs.map((entry) => {
-  const slug = getSlugFromId(entry.id);
-  return {
-    slug,
-    href: getReferenceUrl(lang, slug),
-    title: entry.data.title,
-    author: entry.data.author,
-    year: entry.data.year,
-    kind: entry.data.kind,
-    kindLabel: t.referenceKinds[entry.data.kind],
-    domain: entry.data.domain,
-    domainLabel: t.categories[entry.data.domain],
-    domainAccent: getCategoryAccent(entry.data.domain),
-    summary: entry.data.summary,
-    recordLabel: lang === 'it' ? 'Scheda' : 'Record',
-    tags: entry.data.tags,
-  };
-});
-
-const kinds = (Object.keys(t.referenceKinds) as ReferenceKindKey[]).map((key) => ({
-  key,
-  label: t.referenceKinds[key],
+const rawBib = await getSiteBibliography(lang);
+const items = rawBib.map((entry) => ({
+  ...entry,
+  topicLabels: entry.topics.map((key) => ({
+    key,
+    label: t.topics[key],
+    accent: getTopicAccent(key),
+  })),
 }));
 
-const domains = (Object.keys(t.categories) as CategoryKey[]).map((key) => ({
+const topics = ARTICLE_TOPICS.map((key) => ({
   key,
-  label: t.categories[key],
+  label: t.topics[key],
+  accent: getTopicAccent(key),
 }));
 ---
 
@@ -76,14 +57,17 @@ const domains = (Object.keys(t.categories) as CategoryKey[]).map((key) => ({
     <LibraryFilter
       client:load
       items={items}
-      kinds={kinds}
-      domains={domains}
+      topics={topics}
       labels={{
         searchPlaceholder: t.library.searchPlaceholder,
-        allKinds: t.library.allKinds,
-        allDomains: t.library.allDomains,
+        allTopics: t.library.allTopics,
+        withNotesOnly: t.library.withNotesOnly,
         resultsCount: t.library.resultsCount,
+        citedInLabel: t.library.citedInLabel,
+        openReadingNote: t.library.openReadingNote,
+        openSourceUrl: t.library.openSourceUrl,
         empty: t.library.empty,
+        reset: t.library.reset,
       }}
     />
   </section>

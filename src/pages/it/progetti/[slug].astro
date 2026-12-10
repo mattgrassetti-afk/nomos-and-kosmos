@@ -1,0 +1,15 @@
+---
+import ProjectDetailView from '@/views/ProjectDetailView.astro';
+import { getPublicProjectsForLang } from '@/lib/projects';
+
+export async function getStaticPaths() {
+  const projects = getPublicProjectsForLang('it');
+  return projects.map((project) => ({
+    params: { slug: project.content.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+<ProjectDetailView project={project} lang="it" />

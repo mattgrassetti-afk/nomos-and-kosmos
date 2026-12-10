@@ -4,7 +4,11 @@ subtitle: "A thought experiment on stateless normativity in Ursula K. Le Guin"
 lang: "en"
 translationKey: "anarchismo-giuridico-anarres"
 date: "2026-09-29"
-category: "sci-fi"
+topics:
+  - "filosofia"
+  - "diritto"
+  - "fantascienza"
+  - "articoli"
 status: "saggio"
 featured: false
 abstract: "Anarres is not a world without norms, but a world without codified law or state coercion. Reading Ursula K. Le Guin's masterpiece through H.L.A. Hart reveals how custom, stripped of explicit secondary rules, generates subtle and pervasive forms of conformism."

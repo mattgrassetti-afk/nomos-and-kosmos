@@ -4,7 +4,11 @@ subtitle: "Pacta sunt servanda, binding speech, and tragic fate in The Silmarill
 lang: "en"
 translationKey: "giuramento-e-rovina-tolkien"
 date: "2026-08-14"
-category: "fantasy"
+topics:
+  - "filosofia"
+  - "diritto"
+  - "fantasy"
+  - "articoli"
 status: "saggio"
 featured: false
 abstract: "In The Silmarillion, the Oath of Fëanor is no mere plot engine, but a stark meditation on the binding power of speech. Reading Tolkien alongside legal philosophy and Giorgio Agamben's archaeology of the oath reveals the razor edge between the promise that founds order and the vow that unmakes a world."

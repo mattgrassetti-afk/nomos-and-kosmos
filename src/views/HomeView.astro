@@ -3,8 +3,8 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import AstrolabeDiagram from '@/components/AstrolabeDiagram.astro';
 import ArticleCard from '@/components/ArticleCard.astro';
-import ReferenceCard from '@/components/ReferenceCard.astro';
-import { ROUTES, UI, type Lang } from '@/i18n/translations';
+import { ROUTES, UI, getTopicAccent, type Lang } from '@/i18n/translations';
+import { getSiteBibliography } from '@/lib/bibliography';
 import { profile } from '@/lib/profile';
 
 interface Props {
@@ -24,9 +24,7 @@ const articles = (await getCollection('articles', ({ data }) => data.lang === la
 const featuredArticle = articles.find((a) => a.data.featured) ?? articles[0];
 const recentArticles = articles.filter((a) => a.id !== featuredArticle?.id).slice(0, 4);
 
-const references = (await getCollection('references', ({ data }) => data.lang === lang))
-  .sort((a, b) => a.data.author.localeCompare(b.data.author))
-  .slice(0, 3);
+const bibEntries = (await getSiteBibliography(lang)).slice(0, 3);
 ---
 
 <BaseLayout title={profile.siteTitle} description={localized.tagline} lang={lang} alternateUrl={ROUTES[otherLang].home}>
@@ -149,7 +147,7 @@ const references = (await getCollection('references', ({ data }) => data.lang ==
     </div>
   </section>
 
-  <!-- Library & Doctoral Project Split -->
+  <!-- Library (Auto-Bibliography preview) -->
   <section class="mx-auto max-w-6xl px-5 sm:px-8 pt-16 sm:pt-24">
     <div class="flex items-center justify-between gap-4 mb-6">
       <div class="font-mono-meta text-[11px] uppercase tracking-[0.2em]" style="color: var(--accent-gold);">
@@ -170,7 +168,46 @@ const references = (await getCollection('references', ({ data }) => data.lang ==
     </p>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {references.map((ref) => <ReferenceCard reference={ref} lang={lang} />)}
+      {
+        bibEntries.map((entry) => {
+          const targetHref = entry.readingNote?.url || entry.citations[0]?.articleUrl || routes.library;
+          const accent = entry.topics[0] ? getTopicAccent(entry.topics[0]) : 'var(--accent-gold)';
+          return (
+            <article
+              class="group border hairline p-5 sm:p-6 flex flex-col justify-between transition-colors hover:border-[var(--border-strong)]"
+              style="background-color: var(--bg-surface);"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b hairline-subtle font-mono-meta text-[11px] uppercase tracking-[0.14em]">
+                  <span style={`color: ${accent};`}>
+                    {entry.citations.length} {entry.citations.length === 1 ? (lang === 'it' ? 'citazione' : 'citation') : (lang === 'it' ? 'citazioni' : 'citations')}
+                  </span>
+                  {entry.year && <span style="color: var(--ink-muted);">{entry.year}</span>}
+                </div>
+                <div class="font-mono-meta text-xs uppercase tracking-[0.1em]" style="color: var(--ink-secondary);">
+                  {entry.author}
+                </div>
+                <h3 class="font-display text-2xl font-medium leading-snug mt-1 group-hover:text-[var(--accent-gold-bright)] transition-colors">
+                  <a href={targetHref}>{entry.title}</a>
+                </h3>
+                {(entry.readingNote?.summary || entry.citations[0]?.note) && (
+                  <p class="font-prose text-[0.95rem] mt-3 leading-relaxed" style="color: var(--ink-secondary);">
+                    {entry.readingNote?.summary || entry.citations[0]?.note}
+                  </p>
+                )}
+              </div>
+              <div class="pt-4 mt-5 border-t hairline-subtle flex items-center justify-between font-mono-meta text-[11px]">
+                <span class="truncate pr-2" style="color: var(--ink-muted);">
+                  {entry.citations[0]?.articleTitle}
+                </span>
+                <a href={targetHref} class="shrink-0 uppercase tracking-[0.14em]" style="color: var(--accent-gold);">
+                  {entry.readingNote ? (lang === 'it' ? 'Scheda' : 'Note') : (lang === 'it' ? 'Vedi' : 'View')} →
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
     </div>
   </section>
 

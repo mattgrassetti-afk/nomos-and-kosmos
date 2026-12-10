@@ -4,7 +4,11 @@ subtitle: "Un esperimento mentale sulla normatività senza Stato in Ursula K. Le
 lang: "it"
 translationKey: "anarchismo-giuridico-anarres"
 date: "2026-09-29"
-category: "sci-fi"
+topics:
+  - "filosofia"
+  - "diritto"
+  - "fantascienza"
+  - "articoli"
 status: "saggio"
 featured: false
 abstract: "Anarres non è un mondo senza norme, ma un mondo senza diritto codificato e senza apparato coercitivo statale. Leggere il capolavoro di Ursula K. Le Guin con gli strumenti di H.L.A. Hart rivela come la consuetudine, privata di regole secondarie esplicite, possa generare forme sottili e pervasive di conformismo."

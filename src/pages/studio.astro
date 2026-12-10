@@ -1,8 +1,15 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import StudioApp from '@/components/StudioApp';
+import { isAuthConfigured, isAuthenticated } from '@/lib/studio-auth';
+import { getStorageMode } from '@/lib/studio-storage';
 
 export const prerender = false;
+
+const runtimeEnv = Astro.locals.runtime?.env;
+const authenticated = await isAuthenticated(Astro.request, runtimeEnv);
+const configured = isAuthConfigured(runtimeEnv);
+const mode = authenticated ? getStorageMode(runtimeEnv) : 'local';
 ---
 
 <BaseLayout
@@ -14,6 +21,11 @@ export const prerender = false;
   noindex={true}
 >
   <section class="mx-auto max-w-7xl px-5 sm:px-8 py-10">
-    <StudioApp client:only="react" />
+    <StudioApp
+      client:only="react"
+      initialAuthenticated={authenticated}
+      initialConfigured={configured}
+      initialMode={mode}
+    />
   </section>
 </BaseLayout>

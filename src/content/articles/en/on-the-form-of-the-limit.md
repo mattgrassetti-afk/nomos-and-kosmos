@@ -4,7 +4,10 @@ subtitle: "Working notes on the geometry of nomos"
 lang: "en"
 translationKey: "forma-del-limite"
 date: "2026-11-22"
-category: "diritto"
+topics:
+  - "diritto"
+  - "filosofia"
+  - "opinioni"
 status: "frammento"
 featured: false
 abstract: "Before it becomes a verbal command, law is a trace carved in space: a furrow, a threshold, a line of inclusion and exclusion. A short research fragment on the border as a jurisprudential device."

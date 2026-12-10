@@ -1,0 +1,155 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ROUTES, UI, type Lang } from '@/i18n/translations';
+import { getProjectUrl } from '@/lib/content-helpers';
+import { getPublicProjectsForLang } from '@/lib/projects';
+import type { ProjectPhase } from '@/types/projects';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const otherLang: Lang = lang === 'it' ? 'en' : 'it';
+const projects = getPublicProjectsForLang(lang);
+
+function getPhaseColor(phase: ProjectPhase): string {
+  switch (phase) {
+    case 'Pubblicato':
+      return 'var(--accent-sage)';
+    case 'Revisione':
+    case 'Stesura':
+      return 'var(--accent-gold)';
+    case 'Ricerca & Fonti':
+      return 'var(--accent-cobalt)';
+    case 'Ideazione':
+      return 'var(--accent-crimson)';
+  }
+}
+---
+
+<BaseLayout
+  title={t.projects.title}
+  description={t.projects.subtitle}
+  lang={lang}
+  alternateUrl={ROUTES[otherLang].projects}
+>
+  <section class="mx-auto max-w-6xl px-5 sm:px-8 pt-14 sm:pt-18 space-y-12">
+    <header class="pb-10 border-b hairline max-w-3xl space-y-4">
+      <div class="flex flex-wrap items-center gap-3 font-mono-meta text-[11px] uppercase tracking-[0.2em]">
+        <span style="color: var(--accent-gold);">{t.projects.eyebrow}</span>
+        <span style="color: var(--ink-muted);">·</span>
+        <span style="color: var(--ink-secondary);">{projects.length} {t.projects.activeCount}</span>
+      </div>
+      <h1 class="font-display text-5xl sm:text-6xl font-normal leading-tight">
+        {t.projects.title}
+      </h1>
+      <p class="font-prose text-xl leading-relaxed" style="color: var(--ink-secondary);">
+        {t.projects.subtitle}
+      </p>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      {
+        projects.map((proj) => {
+          const href = getProjectUrl(lang, proj.content.slug);
+          const phaseColor = getPhaseColor(proj.phase);
+          const completedChapters = proj.content.chapters.filter((c) => c.status === 'completato').length;
+          return (
+            <article
+              class="group border hairline p-6 sm:p-8 flex flex-col justify-between gap-6 transition-colors hover:border-[var(--border-strong)]"
+              style="background-color: var(--bg-surface);"
+            >
+              <div class="space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b hairline-subtle font-mono-meta text-[11px] uppercase tracking-[0.14em]">
+                  <span style="color: var(--accent-gold);">
+                    {proj.content.emblem} · {proj.content.category}
+                  </span>
+                  <span
+                    class="px-2.5 py-0.5 border"
+                    style={`border-color: ${phaseColor}; color: ${phaseColor};`}
+                  >
+                    {proj.phase}
+                  </span>
+                </div>
+
+                <div class="space-y-2">
+                  <h2 class="font-display text-3xl font-medium leading-snug group-hover:text-[var(--accent-gold-bright)] transition-colors">
+                    <a href={href}>{proj.content.title}</a>
+                  </h2>
+                  {proj.content.format && (
+                    <p class="font-mono-meta text-xs" style="color: var(--ink-muted);">
+                      {proj.content.format}
+                    </p>
+                  )}
+                </div>
+
+                <!-- Progress bar -->
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between font-mono-meta text-[11px] uppercase tracking-[0.12em]">
+                    <span style="color: var(--ink-muted);">{t.projects.progressLabel}</span>
+                    <span style="color: var(--accent-gold);">{proj.progress}%</span>
+                  </div>
+                  <div
+                    class="h-2 w-full border hairline-subtle overflow-hidden"
+                    style="background-color: var(--bg-canvas);"
+                    role="progressbar"
+                    aria-valuenow={proj.progress}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-label={`${t.projects.progressLabel} ${proj.content.title}`}
+                  >
+                    <div
+                      class="h-full transition-all"
+                      style={`width: ${proj.progress}%; background-color: var(--accent-gold);`}
+                    />
+                  </div>
+                </div>
+
+                <p class="font-prose text-base leading-relaxed" style="color: var(--ink-secondary);">
+                  {proj.content.summary}
+                </p>
+
+                {proj.content.highlights.length > 0 && (
+                  <ul class="space-y-2 pt-3 border-t hairline-subtle">
+                    {proj.content.highlights.slice(0, 3).map((item) => (
+                      <li class="flex items-start gap-2.5 font-prose text-sm" style="color: var(--ink-primary);">
+                        <span class="mt-1.5 w-1.5 h-1.5 rotate-45 inline-block shrink-0" style="background-color: var(--accent-gold);"></span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div class="space-y-4 pt-4 border-t hairline-subtle">
+                <div class="flex flex-wrap items-center justify-between gap-2 font-mono-meta text-[11px]" style="color: var(--ink-muted);">
+                  <span>
+                    {proj.content.chapters.length > 0
+                      ? `${completedChapters}/${proj.content.chapters.length} ${lang === 'it' ? 'capitoli' : 'chapters'}`
+                      : proj.content.domainLabel}
+                  </span>
+                  {proj.content.targetRelease && (
+                    <span style="color: var(--ink-secondary);">
+                      {t.projects.horizonLabel}: {proj.content.targetRelease}
+                    </span>
+                  )}
+                </div>
+
+                <a
+                  href={href}
+                  class="inline-flex items-center gap-2 font-mono-meta text-xs uppercase tracking-[0.16em] transition-colors group-hover:text-[var(--accent-gold-bright)]"
+                  style="color: var(--accent-gold);"
+                >
+                  <span>{t.projects.openDetail}</span>
+                  <span class="transition-transform group-hover:translate-x-1">→</span>
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+</BaseLayout>

@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { ARTICLE_TOPICS } from '@/lib/taxonomy';
 
 export const articleReferenceSchema = z.object({
   author: z.string(),
@@ -19,7 +20,8 @@ const articles = defineCollection({
     translationKey: z.string(),
     date: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-    category: z.enum(['filosofia-del-diritto', 'filosofia', 'diritto', 'sci-fi', 'fantasy']),
+    topics: z.array(z.enum(ARTICLE_TOPICS)).min(1).default(['articoli']),
+    category: z.enum(['filosofia-del-diritto', 'filosofia', 'diritto', 'sci-fi', 'fantasy']).optional(),
     status: z.enum(['frammento', 'indagine', 'saggio']).default('saggio'),
     draft: z.boolean().default(false),
     featured: z.boolean().default(false),

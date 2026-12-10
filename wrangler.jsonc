@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ius-commune",
+  "compatibility_date": "2025-05-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "pages_build_output_dir": "./dist"
+  // Opzionale per produzione su Cloudflare Pages:
+  // Collega un namespace KV chiamato STUDIO_KV nelle impostazioni Pages
+  // per abilitare rate limiting distribuito e revoca sessioni server-side:
+  // "kv_namespaces": [
+  //   { "binding": "STUDIO_KV", "id": "<YOUR_KV_NAMESPACE_ID>" }
+  // ]
+}

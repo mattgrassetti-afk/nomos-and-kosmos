@@ -1,3 +1,5 @@
+import { TOPIC_ACCENTS, type TopicKey } from '@/lib/taxonomy';
+
 export type Lang = 'it' | 'en';
 
 export type CategoryKey =
@@ -20,14 +22,16 @@ export const ROUTES = {
   it: {
     home: '/it/',
     articles: '/it/scritti',
-    library: '/it/biblioteca',
+    projects: '/it/progetti',
     research: '/it/ricerca',
+    library: '/it/biblioteca',
   },
   en: {
     home: '/en/',
     articles: '/en/writings',
-    library: '/en/library',
+    projects: '/en/projects',
     research: '/en/research',
+    library: '/en/library',
   },
 } as const;
 
@@ -36,8 +40,9 @@ export const UI = {
     nav: {
       home: 'Indice',
       articles: 'Scritti',
-      library: 'Biblioteca',
+      projects: 'Progetti',
       research: 'Ricerca & Profilo',
+      library: 'Biblioteca',
       studio: 'Studio',
     },
     theme: {
@@ -53,11 +58,11 @@ export const UI = {
       recentLabel: 'Scritti Recenti',
       allArticles: 'Tutti gli scritti',
       libraryLabel: 'Dalla Biblioteca',
-      libraryDesc: 'Articoli di ricerca e speculativi, saggi, recensioni, opinioni e confronti.',
+      libraryDesc: 'I titoli citati negli scritti: una bibliografia viva tra filosofia del diritto, giurisprudenza e immaginari speculativi.',
       allLibrary: 'Apri la Biblioteca',
       researchLabel: 'Progetto di Dottorato',
       readResearch: 'Profilo accademico e pubblicazioni',
-      readEssay: 'Leggi il saggio',
+      readEssay: 'Leggi il testo',
       poles: [
         { term: 'NOMOS', desc: 'Diritto e storia del diritto' },
         { term: 'LOGOS', desc: 'Linguaggio e rigore concettuale' },
@@ -65,6 +70,15 @@ export const UI = {
         { term: 'FUTURA', desc: 'Laboratori normativi contemporanei e nuove sfide' },
       ],
     },
+    topics: {
+      filosofia: 'Filosofia',
+      diritto: 'Diritto',
+      fantasy: 'Fantasy',
+      fantascienza: 'Fantascienza',
+      articoli: 'Articoli',
+      opinioni: 'Opinioni',
+      'commento-a-sentenza': 'Commento a sentenza',
+    } as Record<TopicKey, string>,
     categories: {
       'filosofia-del-diritto': 'Filosofia del Diritto',
       filosofia: 'Filosofia',
@@ -104,24 +118,68 @@ export const UI = {
       eyebrow: 'Archivio Editoriale',
       title: 'Scritti',
       subtitle:
-        'Saggi, indagini e frammenti in cui la filosofia del diritto dialoga con la teoria politica, la fantascienza e il mito.',
+        'Articoli, opinioni e commenti a sentenza in cui filosofia e diritto dialogano con la teoria normativa, la fantascienza e il fantasy.',
       searchPlaceholder: 'Cerca per titolo, concetto, parola chiave...',
-      allCategories: 'Tutti gli ambiti',
+      allTopics: 'Tutti i tag',
       allStatuses: 'Tutti gli stati',
       resultsCount: 'scritti trovati',
+      multiHint: 'Puoi selezionare più tag contemporaneamente',
       empty: 'Nessuno scritto corrisponde ai criteri selezionati.',
       reset: 'Reimposta filtri',
     },
+    projects: {
+      eyebrow: 'Cantieri di Ricerca',
+      title: 'Progetti',
+      subtitle:
+        'Tesi di dottorato, ricerche in corso e laboratori tematici: segui l’avanzamento dei capitoli, le domande guida, i materiali scaricabili e gli scritti collegati.',
+      activeCount: 'cantieri attivi',
+      progressLabel: 'Avanzamento Lavori',
+      horizonLabel: 'Orizzonte',
+      openDetail: 'Apri Scheda Progetto',
+      backToProjects: 'Torna ai Progetti',
+      questionsTitle: 'Domande di Ricerca',
+      highlightsTitle: 'Punti Chiave del Progetto',
+      chaptersTitle: 'Architettura & Capitoli',
+      roadmapTitle: 'Cronoprogramma & Fasi',
+      specsTitle: 'Scheda del Progetto',
+      materialsTitle: 'Materiali, Working Papers & Allegati',
+      relatedArticlesTitle: 'Scritti Collegati su Ius Commune',
+      citeTitle: 'Come citare questo progetto di ricerca',
+      contactEyebrow: 'Dialogo Accademico',
+      contactTitle: 'Vuoi confrontarti su questa ricerca?',
+      contactDesc: 'Consulta il profilo dottorale o scrivimi su Instagram per osservazioni, inviti o scambi bibliografici.',
+      contactCta: 'Profilo & Ricerca',
+      chapterStatuses: {
+        completato: 'Completato',
+        in_corso: 'In stesura',
+        da_iniziare: 'In programma',
+      },
+      roadmapStatuses: {
+        completata: 'Completata',
+        in_corso: 'In corso',
+        prossima: 'Prossimamente',
+      },
+      materialKinds: {
+        pdf: 'Documento PDF',
+        'working-paper': 'Working Paper',
+        slides: 'Slide / Presentazione',
+        external: 'Risorsa Esterna',
+      },
+    },
     library: {
-      eyebrow: 'Archivio delle Letture',
+      eyebrow: 'Bibliografia del Sito',
       title: 'Biblioteca',
       subtitle:
-        'Un catalogo ragionato di monografie, saggi, romanzi sci-fi e fantasy, sentenze e concetti che alimentano la ricerca.',
-      searchPlaceholder: 'Cerca per autore, titolo, concetto...',
-      allKinds: 'Tutte le tipologie',
-      allDomains: 'Tutti gli ambiti',
-      resultsCount: 'schede in archivio',
-      empty: 'Nessuna scheda trovata per i filtri attuali.',
+        'Tutti i titoli, le opere e le fonti citate negli scritti di Ius Commune, raccolti automaticamente in una bibliografia viva con rimando ai testi citanti.',
+      searchPlaceholder: 'Cerca per autore, titolo, opera o articolo citante...',
+      allTopics: 'Tutti gli ambiti',
+      withNotesOnly: 'Solo con nota di lettura estesa',
+      resultsCount: 'titoli in bibliografia',
+      citedInLabel: 'Citato in',
+      openReadingNote: 'Apri nota di lettura',
+      openSourceUrl: 'Fonte esterna',
+      empty: 'Nessun titolo trovato per i filtri attuali.',
+      reset: 'Reimposta filtri',
       backToLibrary: 'Torna alla Biblioteca',
       keyQuote: 'Passaggio Chiave',
       commentary: 'Note di Lettura',
@@ -141,8 +199,8 @@ export const UI = {
       interestsSection: 'Linee di Ricerca',
       publicationsSection: 'Pubblicazioni & Working Papers',
       talksSection: 'Convegni & Seminari',
-      contactSection: 'Contatti Accademici',
-      emailLabel: 'Corrispondenza',
+      contactSection: 'Contatti & Social',
+      instagramLabel: 'Instagram',
     },
     footer: {
       colophon:
@@ -154,8 +212,9 @@ export const UI = {
     nav: {
       home: 'Index',
       articles: 'Writings',
-      library: 'Library',
+      projects: 'Projects',
       research: 'Research & Profile',
+      library: 'Library',
       studio: 'Studio',
     },
     theme: {
@@ -171,11 +230,11 @@ export const UI = {
       recentLabel: 'Recent Writings',
       allArticles: 'All writings',
       libraryLabel: 'From the Library',
-      libraryDesc: 'Research and speculative articles, essays, reviews, opinions, and dialogues.',
+      libraryDesc: 'Works cited across the writings: a living bibliography spanning legal philosophy, jurisprudence, and speculative imaginaries.',
       allLibrary: 'Open Library',
       researchLabel: 'Doctoral Project',
       readResearch: 'Academic profile & publications',
-      readEssay: 'Read essay',
+      readEssay: 'Read text',
       poles: [
         { term: 'NOMOS', desc: 'Law and history of law' },
         { term: 'LOGOS', desc: 'Language and conceptual rigor' },
@@ -183,6 +242,15 @@ export const UI = {
         { term: 'FUTURA', desc: 'Contemporary normative laboratories and new challenges' },
       ],
     },
+    topics: {
+      filosofia: 'Philosophy',
+      diritto: 'Law',
+      fantasy: 'Fantasy',
+      fantascienza: 'Sci-Fi',
+      articoli: 'Articles',
+      opinioni: 'Opinions',
+      'commento-a-sentenza': 'Case Commentary',
+    } as Record<TopicKey, string>,
     categories: {
       'filosofia-del-diritto': 'Philosophy of Law',
       filosofia: 'Philosophy',
@@ -222,24 +290,68 @@ export const UI = {
       eyebrow: 'Editorial Archive',
       title: 'Writings',
       subtitle:
-        'Essays, inquiries, and fragments where philosophy of law meets political theory, science fiction, and myth.',
+        'Articles, opinions, and case commentaries where philosophy and law meet normative theory, science fiction, and fantasy.',
       searchPlaceholder: 'Search by title, concept, keyword...',
-      allCategories: 'All domains',
+      allTopics: 'All tags',
       allStatuses: 'All statuses',
       resultsCount: 'writings found',
+      multiHint: 'Select one or multiple tags together',
       empty: 'No writings match the selected filters.',
       reset: 'Reset filters',
     },
+    projects: {
+      eyebrow: 'Research Workshops',
+      title: 'Projects',
+      subtitle:
+        'Doctoral dissertation, ongoing inquiries, and thematic workshops: track chapter progress, guiding questions, materials, and linked writings.',
+      activeCount: 'active projects',
+      progressLabel: 'Progress',
+      horizonLabel: 'Horizon',
+      openDetail: 'Open Project Brief',
+      backToProjects: 'Back to Projects',
+      questionsTitle: 'Research Questions',
+      highlightsTitle: 'Key Highlights',
+      chaptersTitle: 'Architecture & Chapters',
+      roadmapTitle: 'Roadmap & Milestones',
+      specsTitle: 'Project Profile',
+      materialsTitle: 'Materials, Working Papers & Links',
+      relatedArticlesTitle: 'Linked Writings on Ius Commune',
+      citeTitle: 'How to cite this research project',
+      contactEyebrow: 'Scholarly Exchange',
+      contactTitle: 'Interested in discussing this research?',
+      contactDesc: 'Explore the doctoral profile or reach out on Instagram for comments, invitations, or bibliographic exchange.',
+      contactCta: 'Profile & Research',
+      chapterStatuses: {
+        completato: 'Completed',
+        in_corso: 'Drafting',
+        da_iniziare: 'Planned',
+      },
+      roadmapStatuses: {
+        completata: 'Completed',
+        in_corso: 'In progress',
+        prossima: 'Upcoming',
+      },
+      materialKinds: {
+        pdf: 'PDF Document',
+        'working-paper': 'Working Paper',
+        slides: 'Slides / Deck',
+        external: 'External Resource',
+      },
+    },
     library: {
-      eyebrow: 'Reading Archive',
+      eyebrow: 'Site Bibliography',
       title: 'Library',
       subtitle:
-        'A curated catalogue of monographs, papers, sci-fi & fantasy novels, legal sources, and concepts feeding the research.',
-      searchPlaceholder: 'Search by author, title, concept...',
-      allKinds: 'All types',
-      allDomains: 'All domains',
-      resultsCount: 'entries in archive',
-      empty: 'No entries match the current filters.',
+        'Every book, paper, and legal source cited across Ius Commune writings, automatically assembled into a living bibliography linked back to the citing texts.',
+      searchPlaceholder: 'Search by author, title, work, or citing article...',
+      allTopics: 'All topics',
+      withNotesOnly: 'With extended reading note only',
+      resultsCount: 'cited works',
+      citedInLabel: 'Cited in',
+      openReadingNote: 'Open reading note',
+      openSourceUrl: 'External link',
+      empty: 'No bibliographic entries match the current filters.',
+      reset: 'Reset filters',
       backToLibrary: 'Back to Library',
       keyQuote: 'Key Passage',
       commentary: 'Reading Notes',
@@ -259,8 +371,8 @@ export const UI = {
       interestsSection: 'Research Lines',
       publicationsSection: 'Publications & Working Papers',
       talksSection: 'Conferences & Seminars',
-      contactSection: 'Academic Correspondence',
-      emailLabel: 'Email',
+      contactSection: 'Contacts & Social',
+      instagramLabel: 'Instagram',
     },
     footer: {
       colophon:
@@ -269,6 +381,10 @@ export const UI = {
     },
   },
 } as const;
+
+export function getTopicAccent(topic: TopicKey): string {
+  return TOPIC_ACCENTS[topic] ?? 'var(--accent-gold)';
+}
 
 export function getCategoryAccent(category: CategoryKey): string {
   switch (category) {

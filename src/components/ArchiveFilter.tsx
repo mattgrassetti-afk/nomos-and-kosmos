@@ -7,9 +7,8 @@ export interface FilterableArticleItem {
   title: string;
   subtitle?: string;
   abstract: string;
-  category: string;
-  categoryLabel: string;
-  categoryAccent: string;
+  topics: Array<{ key: string; label: string; accent: string }>;
+  primaryAccent: string;
   status: string;
   statusLabel: string;
   dateFormatted: string;
@@ -22,13 +21,14 @@ export interface FilterableArticleItem {
 
 interface ArchiveFilterProps {
   items: FilterableArticleItem[];
-  categories: Array<{ key: string; label: string }>;
+  topics: Array<{ key: string; label: string; accent: string }>;
   statuses: Array<{ key: string; label: string }>;
   labels: {
     searchPlaceholder: string;
-    allCategories: string;
+    allTopics: string;
     allStatuses: string;
     resultsCount: string;
+    multiHint: string;
     empty: string;
     reset: string;
   };
@@ -36,37 +36,49 @@ interface ArchiveFilterProps {
 
 export default function ArchiveFilter({
   items,
-  categories,
+  topics,
   statuses,
   labels,
 }: ArchiveFilterProps) {
   const [query, setQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState<string>('all');
+  const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
   const [activeStatus, setActiveStatus] = useState<string>('all');
+
+  const toggleTopic = (key: string) => {
+    setSelectedTopics((prev) =>
+      prev.includes(key) ? prev.filter((t) => t !== key) : [...prev, key]
+    );
+  };
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return items.filter((item) => {
-      if (activeCategory !== 'all' && item.category !== activeCategory) return false;
+      if (selectedTopics.length > 0) {
+        const itemTopicKeys = item.topics.map((t) => t.key);
+        const matchesAll = selectedTopics.every((t) => itemTopicKeys.includes(t));
+        if (!matchesAll) return false;
+      }
       if (activeStatus !== 'all' && item.status !== activeStatus) return false;
       if (!q) return true;
       const haystack = [
         item.title,
         item.subtitle ?? '',
         item.abstract,
-        item.categoryLabel,
+        ...item.topics.map((t) => t.label),
         ...item.tags,
       ]
         .join(' ')
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [items, query, activeCategory, activeStatus]);
+  }, [items, query, selectedTopics, activeStatus]);
 
-  const hasFilters = query.trim() !== '' || activeCategory !== 'all' || activeStatus !== 'all';
+  const hasFilters =
+    query.trim() !== '' || selectedTopics.length > 0 || activeStatus !== 'all';
 
   return (
     <div className="space-y-8">
+      {/* Filter toolbar */}
       <div
         className="border p-4 sm:p-5 space-y-4"
         style={{
@@ -133,37 +145,89 @@ export default function ArchiveFilter({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 pt-3 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
-          <button
-            type="button"
-            onClick={() => setActiveCategory('all')}
-            className="cursor-pointer font-mono-meta text-[11px] uppercase tracking-[0.14em] px-3 py-1.5 border transition-colors"
-            style={{
-              borderColor: activeCategory === 'all' ? 'var(--accent-gold)' : 'var(--border-subtle)',
-              backgroundColor: activeCategory === 'all' ? 'var(--accent-gold-soft)' : 'transparent',
-              color: activeCategory === 'all' ? 'var(--accent-gold-bright)' : 'var(--ink-secondary)',
-            }}
-          >
-            {labels.allCategories}
-          </button>
-          {categories.map((cat) => (
+        {/* Multi-select 7 Topic Pills */}
+        <div
+          className="space-y-2 pt-3 border-t"
+          style={{ borderColor: 'var(--border-subtle)' }}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span
+              className="font-mono-meta text-[10px] uppercase tracking-[0.14em]"
+              style={{ color: 'var(--ink-muted)' }}
+            >
+              {labels.multiHint}
+            </span>
+            {hasFilters && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery('');
+                  setSelectedTopics([]);
+                  setActiveStatus('all');
+                }}
+                className="cursor-pointer font-mono-meta text-[10px] uppercase tracking-[0.14em] underline underline-offset-4"
+                style={{ color: 'var(--accent-gold)' }}
+              >
+                {labels.reset}
+              </button>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
             <button
-              key={cat.key}
               type="button"
-              onClick={() => setActiveCategory(cat.key)}
+              onClick={() => setSelectedTopics([])}
               className="cursor-pointer font-mono-meta text-[11px] uppercase tracking-[0.14em] px-3 py-1.5 border transition-colors"
               style={{
-                borderColor: activeCategory === cat.key ? 'var(--accent-gold)' : 'var(--border-subtle)',
-                backgroundColor: activeCategory === cat.key ? 'var(--accent-gold-soft)' : 'transparent',
-                color: activeCategory === cat.key ? 'var(--accent-gold-bright)' : 'var(--ink-secondary)',
+                borderColor:
+                  selectedTopics.length === 0
+                    ? 'var(--accent-gold)'
+                    : 'var(--border-subtle)',
+                backgroundColor:
+                  selectedTopics.length === 0
+                    ? 'var(--accent-gold-soft)'
+                    : 'transparent',
+                color:
+                  selectedTopics.length === 0
+                    ? 'var(--accent-gold-bright)'
+                    : 'var(--ink-secondary)',
               }}
             >
-              {cat.label}
+              {labels.allTopics}
             </button>
-          ))}
+            {topics.map((topic) => {
+              const active = selectedTopics.includes(topic.key);
+              return (
+                <button
+                  key={topic.key}
+                  type="button"
+                  onClick={() => toggleTopic(topic.key)}
+                  aria-pressed={active}
+                  className="cursor-pointer inline-flex items-center gap-1.5 font-mono-meta text-[11px] uppercase tracking-[0.14em] px-3 py-1.5 border transition-colors"
+                  style={{
+                    borderColor: active
+                      ? 'var(--accent-gold)'
+                      : 'var(--border-subtle)',
+                    backgroundColor: active
+                      ? 'var(--accent-gold-soft)'
+                      : 'transparent',
+                    color: active
+                      ? 'var(--accent-gold-bright)'
+                      : 'var(--ink-secondary)',
+                  }}
+                >
+                  <span
+                    className="w-1.5 h-1.5 rounded-full inline-block"
+                    style={{ backgroundColor: topic.accent }}
+                  />
+                  {topic.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
+      {/* Results grid */}
       {filtered.length === 0 ? (
         <div
           className="border p-12 text-center space-y-4"
@@ -180,7 +244,7 @@ export default function ArchiveFilter({
               type="button"
               onClick={() => {
                 setQuery('');
-                setActiveCategory('all');
+                setSelectedTopics([]);
                 setActiveStatus('all');
               }}
               className="cursor-pointer font-mono-meta text-xs uppercase tracking-[0.14em] px-4 py-2 border"
@@ -206,13 +270,18 @@ export default function ArchiveFilter({
                   className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b font-mono-meta text-[11px] uppercase tracking-[0.14em]"
                   style={{ borderColor: 'var(--border-subtle)' }}
                 >
-                  <span className="flex items-center gap-2" style={{ color: item.categoryAccent }}>
+                  <div className="flex flex-wrap items-center gap-1.5">
                     <span
                       className="w-1.5 h-1.5 rounded-full inline-block"
-                      style={{ backgroundColor: item.categoryAccent }}
+                      style={{ backgroundColor: item.primaryAccent }}
                     />
-                    {item.categoryLabel}
-                  </span>
+                    {item.topics.map((tp, idx) => (
+                      <span key={tp.key} className="inline-flex items-center gap-1.5">
+                        {idx > 0 && <span style={{ color: 'var(--ink-muted)' }}>·</span>}
+                        <span style={{ color: tp.accent }}>{tp.label}</span>
+                      </span>
+                    ))}
+                  </div>
                   <span style={{ color: 'var(--ink-muted)' }}>
                     {item.statusLabel} · {item.readingTime} {item.readingTimeLabel}
                   </span>
@@ -252,7 +321,7 @@ export default function ArchiveFilter({
                           color: 'var(--ink-muted)',
                         }}
                       >
-                        {tag}
+                        #{tag}
                       </span>
                     ))}
                   </div>

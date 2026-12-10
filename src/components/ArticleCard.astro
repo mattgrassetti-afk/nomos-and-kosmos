@@ -3,14 +3,16 @@ import type { CollectionEntry } from 'astro:content';
 import {
   UI,
   formatDate,
-  getCategoryAccent,
+  getTopicAccent,
   type Lang,
 } from '@/i18n/translations';
 import {
   estimateReadingTime,
+  getArticleTopics,
   getArticleUrl,
   getSlugFromId,
 } from '@/lib/content-helpers';
+import { getPrimaryTopicAccent } from '@/lib/taxonomy';
 
 interface Props {
   article: CollectionEntry<'articles'>;
@@ -23,7 +25,8 @@ const t = UI[lang];
 const slug = getSlugFromId(article.id);
 const href = getArticleUrl(lang, slug);
 const readMin = estimateReadingTime(article.body);
-const accent = getCategoryAccent(article.data.category);
+const topics = getArticleTopics(article);
+const accent = getPrimaryTopicAccent(topics);
 ---
 
 <article
@@ -33,16 +36,23 @@ const accent = getCategoryAccent(article.data.category);
   style="background-color: var(--bg-surface);"
 >
   <div>
+    <!-- Meta bar -->
     <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b hairline-subtle font-mono-meta text-[11px] uppercase tracking-[0.14em]">
-      <span class="flex items-center gap-2" style={`color: ${accent};`}>
-        <span class="w-1.5 h-1.5 rounded-full inline-block" style={`background-color: ${accent};`}></span>
-        {t.categories[article.data.category]}
-      </span>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full inline-block shrink-0" style={`background-color: ${accent};`}></span>
+        {topics.map((topic, idx) => (
+          <>
+            {idx > 0 && <span style="color: var(--ink-muted);">·</span>}
+            <span style={`color: ${getTopicAccent(topic)};`}>{t.topics[topic]}</span>
+          </>
+        ))}
+      </div>
       <span style="color: var(--ink-muted);">
         {t.statuses[article.data.status]} · {readMin} {t.article.readingTime}
       </span>
     </div>
 
+    <!-- Optional Cover Plate -->
     {
       article.data.coverImage && (
         <a href={href} class="block editorial-plate mb-5 aspect-[16/9]">
@@ -56,6 +66,7 @@ const accent = getCategoryAccent(article.data.category);
       )
     }
 
+    <!-- Title & Subtitle -->
     <h3
       class={`font-display font-medium leading-[1.18] tracking-[-0.01em] transition-colors group-hover:text-[var(--accent-gold-bright)] ${
         featured ? 'text-3xl sm:text-4xl' : 'text-2xl sm:text-[1.65rem]'
@@ -74,6 +85,7 @@ const accent = getCategoryAccent(article.data.category);
       )
     }
 
+    <!-- Abstract -->
     <p
       class={`font-prose mt-3.5 leading-relaxed ${featured ? 'text-lg' : 'text-[0.98rem]'}`}
       style="color: var(--ink-secondary);"
@@ -82,6 +94,7 @@ const accent = getCategoryAccent(article.data.category);
     </p>
   </div>
 
+  <!-- Footer bar -->
   <div class="pt-5 mt-6 border-t hairline-subtle flex items-center justify-between gap-3 font-mono-meta text-[11px]">
     <time datetime={article.data.date.toISOString()} style="color: var(--ink-muted);">
       {formatDate(article.data.date, lang)}

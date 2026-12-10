@@ -15,7 +15,7 @@ function escapeXml(str: string): string {
 }
 
 export const GET: APIRoute = async ({ site }) => {
-  const origin = (site ? site.toString() : 'https://interpares.netlify.app').replace(/\/$/, '');
+  const origin = (site ? site.toString() : 'https://www.iuscommune.it').replace(/\/$/, '');
   const articles = (await getCollection('articles', ({ data }) => data.lang === 'en' && !data.draft)).sort(
     (a, b) => b.data.date.getTime() - a.data.date.getTime()
   );
@@ -30,7 +30,7 @@ export const GET: APIRoute = async ({ site }) => {
       <guid isPermaLink="true">${escapeXml(link)}</guid>
       <pubDate>${article.data.date.toUTCString()}</pubDate>
       <description>${escapeXml(article.data.abstract)}</description>
-      <author>${escapeXml(profile.email)} (${escapeXml(profile.authorName)})</author>
+      <author>${escapeXml(profile.authorName)}</author>
     </item>`;
     })
     .join('\n');

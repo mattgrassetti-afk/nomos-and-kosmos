@@ -31,6 +31,7 @@ export default function CitationBox({
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
+      // Clipboard fallback
       const ta = document.createElement('textarea');
       ta.value = currentText;
       document.body.appendChild(ta);

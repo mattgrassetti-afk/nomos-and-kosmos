@@ -14,10 +14,11 @@ pnpm-debug.log*
 # environment variables
 .env
 .env.production
+.dev.vars
 
 # macOS / Windows
 .DS_Store
 Thumbs.db
 
-# Local Netlify folder
-.netlify
+# Local Cloudflare / Wrangler state
+.wrangler/

@@ -1,13 +1,18 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
-import netlify from '@astrojs/netlify';
+import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
 import remarkGfm from 'remark-gfm';
 
 export default defineConfig({
-  site: process.env.SITE_URL || process.env.URL || 'https://interpares.netlify.app',
+  site: process.env.SITE_URL || process.env.CF_PAGES_URL || 'https://www.iuscommune.it',
   output: 'static',
-  adapter: netlify(),
+  adapter: cloudflare({
+    imageService: 'compile',
+    platformProxy: {
+      enabled: true,
+    },
+  }),
   integrations: [react()],
   markdown: {
     remarkPlugins: [remarkGfm],
@@ -19,7 +24,7 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
     optimizeDeps: {
-      include: ['react', 'react-dom', 'marked', 'lucide-react'],
+      include: ['react', 'react-dom', 'marked', 'dompurify', 'lucide-react'],
     },
   },
 });

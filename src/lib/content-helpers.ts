@@ -1,10 +1,31 @@
 import type { CollectionEntry } from 'astro:content';
 import { ROUTES, type Lang } from '@/i18n/translations';
+import type { TopicKey } from '@/lib/taxonomy';
 
 export function getSlugFromId(id: string): string {
   const parts = id.split('/');
   const fileName = parts[parts.length - 1] ?? id;
   return fileName.replace(/\.md$/i, '');
+}
+
+export function getArticleTopics(article: CollectionEntry<'articles'>): TopicKey[] {
+  if (Array.isArray(article.data.topics) && article.data.topics.length > 0) {
+    return article.data.topics;
+  }
+  switch (article.data.category) {
+    case 'filosofia-del-diritto':
+      return ['filosofia', 'diritto'];
+    case 'filosofia':
+      return ['filosofia'];
+    case 'diritto':
+      return ['diritto'];
+    case 'sci-fi':
+      return ['fantascienza'];
+    case 'fantasy':
+      return ['fantasy'];
+    default:
+      return ['articoli'];
+  }
 }
 
 export function estimateReadingTime(body: string | undefined): number {
@@ -23,6 +44,10 @@ export function getArticleUrl(lang: Lang, slug: string): string {
 
 export function getReferenceUrl(lang: Lang, slug: string): string {
   return `${ROUTES[lang].library}/${slug}`;
+}
+
+export function getProjectUrl(lang: Lang, slug: string): string {
+  return `${ROUTES[lang].projects}/${slug}`;
 }
 
 export function findArticleTranslation(

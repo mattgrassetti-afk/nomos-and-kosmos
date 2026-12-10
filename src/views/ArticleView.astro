@@ -6,16 +6,19 @@ import {
   ROUTES,
   UI,
   formatDate,
-  getCategoryAccent,
+  getTopicAccent,
   type Lang,
 } from '@/i18n/translations';
 import {
   buildCitations,
   estimateReadingTime,
   findArticleTranslation,
+  getArticleTopics,
   getArticleUrl,
   getSlugFromId,
 } from '@/lib/content-helpers';
+import { getPrimaryTopicAccent } from '@/lib/taxonomy';
+import { safeExternalUrl } from '@/lib/url-safety';
 import { profile } from '@/lib/profile';
 
 interface Props {
@@ -38,7 +41,8 @@ const alternateUrl = translation
 const { Content, headings } = await render(article);
 const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const readMin = estimateReadingTime(article.body);
-const accent = getCategoryAccent(article.data.category);
+const topics = getArticleTopics(article);
+const accent = getPrimaryTopicAccent(topics);
 
 const citations = buildCitations({
   author: profile.authorName,
@@ -120,10 +124,15 @@ const articleJsonLd = {
     <!-- Article Monumental Header -->
     <header class="max-w-4xl mx-auto pb-10 mb-10 border-b hairline space-y-6">
       <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono-meta text-[11px] uppercase tracking-[0.16em]">
-        <span class="flex items-center gap-2" style={`color: ${accent};`}>
+        <div class="flex flex-wrap items-center gap-2">
           <span class="w-1.5 h-1.5 rounded-full inline-block" style={`background-color: ${accent};`}></span>
-          {t.categories[article.data.category]}
-        </span>
+          {topics.map((topic, idx) => (
+            <>
+              {idx > 0 && <span style="color: var(--ink-muted);">·</span>}
+              <span style={`color: ${getTopicAccent(topic)};`}>{t.topics[topic]}</span>
+            </>
+          ))}
+        </div>
         <span style="color: var(--ink-muted);">·</span>
         <span style="color: var(--ink-secondary);">{t.statuses[article.data.status]}</span>
         <span style="color: var(--ink-muted);">·</span>
@@ -294,19 +303,22 @@ const articleJsonLd = {
                         {ref.note}
                       </p>
                     )}
-                    {ref.url && (
-                      <div class="pl-8 pt-0.5">
-                        <a
-                          href={ref.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="font-mono-meta text-[11px] underline underline-offset-4"
-                          style="color: var(--accent-gold);"
-                        >
-                          {ref.url} ↗
-                        </a>
-                      </div>
-                    )}
+                    {(() => {
+                      const safeRefUrl = safeExternalUrl(ref.url);
+                      return safeRefUrl ? (
+                        <div class="pl-8 pt-0.5">
+                          <a
+                            href={safeRefUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="font-mono-meta text-[11px] underline underline-offset-4"
+                            style="color: var(--accent-gold);"
+                          >
+                            {safeRefUrl} ↗
+                          </a>
+                        </div>
+                      ) : null;
+                    })()}
                   </li>
                 ))}
               </ol>

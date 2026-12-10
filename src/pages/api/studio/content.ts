@@ -4,12 +4,14 @@ import { loadAllStudioContent } from '@/lib/studio-storage';
 
 export const prerender = false;
 
-export const GET: APIRoute = async ({ request }) => {
-  if (!isAuthenticated(request)) return unauthorizedResponse();
+export const GET: APIRoute = async ({ request, locals }) => {
+  const runtimeEnv = locals.runtime?.env;
+  if (!(await isAuthenticated(request, runtimeEnv))) return unauthorizedResponse();
   try {
-    const data = await loadAllStudioContent();
+    const data = await loadAllStudioContent(runtimeEnv);
     return jsonResponse(data, 200);
   } catch (err: any) {
+    console.error('[studio-content] Load failed:', err);
     return jsonResponse({ error: err?.message || 'Errore di caricamento archivio' }, 500);
   }
 };

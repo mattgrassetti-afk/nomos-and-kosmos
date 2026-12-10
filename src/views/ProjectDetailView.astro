@@ -1,0 +1,395 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CitationBox from '@/components/CitationBox';
+import { ROUTES, UI, formatDate, type Lang } from '@/i18n/translations';
+import {
+  getArticleUrl,
+  getProjectUrl,
+  getSlugFromId,
+} from '@/lib/content-helpers';
+import { buildProjectCitations, type PublicProjectView } from '@/lib/projects';
+import { profile } from '@/lib/profile';
+import { safeInternalOrExternalUrl } from '@/lib/url-safety';
+
+interface Props {
+  project: PublicProjectView;
+  lang: Lang;
+}
+
+const { project, lang } = Astro.props;
+const t = UI[lang];
+const otherLang: Lang = lang === 'it' ? 'en' : 'it';
+const currentPath = getProjectUrl(lang, project.content.slug);
+const alternateUrl = project.alternateSlug
+  ? getProjectUrl(otherLang, project.alternateSlug)
+  : ROUTES[otherLang].projects;
+
+const allArticles = await getCollection('articles', ({ data }) => data.lang === lang && !data.draft);
+const relatedArticles = allArticles.filter((a) =>
+  project.relatedArticleKeys.includes(a.data.translationKey)
+);
+
+const citations = buildProjectCitations({
+  author: profile.authorName,
+  siteTitle: profile.siteTitle,
+  title: project.content.title,
+  year: project.content.targetRelease || String(new Date().getFullYear()),
+  slug: project.content.slug,
+  lang,
+  urlPath: currentPath,
+});
+
+function getChapterStatusColor(status: 'da_iniziare' | 'in_corso' | 'completato'): string {
+  switch (status) {
+    case 'completato':
+      return 'var(--accent-sage)';
+    case 'in_corso':
+      return 'var(--accent-gold)';
+    case 'da_iniziare':
+      return 'var(--ink-muted)';
+  }
+}
+
+function getRoadmapStatusColor(status: 'completata' | 'in_corso' | 'prossima'): string {
+  switch (status) {
+    case 'completata':
+      return 'var(--accent-sage)';
+    case 'in_corso':
+      return 'var(--accent-gold)';
+    case 'prossima':
+      return 'var(--ink-muted)';
+  }
+}
+---
+
+<BaseLayout
+  title={project.content.title}
+  description={project.content.summary}
+  lang={lang}
+  alternateUrl={alternateUrl}
+>
+  <article class="mx-auto max-w-6xl px-5 sm:px-8 pt-10 sm:pt-14 space-y-12">
+    <!-- Top Breadcrumb & Language Bridge -->
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 font-mono-meta text-[11px] uppercase tracking-[0.15em]">
+      <a href={ROUTES[lang].projects} class="hover:underline" style="color: var(--ink-secondary);">
+        ← {t.projects.backToProjects}
+      </a>
+      {
+        project.alternateSlug && (
+          <a
+            href={alternateUrl}
+            class="px-2.5 py-1 border hairline hover:border-[var(--accent-gold)] transition-colors"
+            style="color: var(--accent-gold);"
+          >
+            {t.article.readInOtherLang} →
+          </a>
+        )
+      }
+    </div>
+
+    <!-- Project Header -->
+    <header class="pb-10 border-b hairline space-y-5 max-w-4xl">
+      <div class="flex flex-wrap items-center gap-3 font-mono-meta text-[11px] uppercase tracking-[0.16em]">
+        <span style="color: var(--accent-gold);">{project.content.emblem}</span>
+        <span style="color: var(--ink-muted);">·</span>
+        <span style="color: var(--ink-secondary);">{project.content.category}</span>
+        <span style="color: var(--ink-muted);">·</span>
+        <span class="px-2 py-0.5 border" style="border-color: var(--accent-gold); color: var(--accent-gold);">
+          {project.phase}
+        </span>
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-normal leading-[1.1]">
+        {project.content.title}
+      </h1>
+
+      {
+        project.content.format && (
+          <p class="font-mono-meta text-xs uppercase tracking-[0.12em]" style="color: var(--accent-gold);">
+            {project.content.format}
+          </p>
+        )
+      }
+
+      {
+        project.content.longDescription && (
+          <p class="font-prose text-lg sm:text-xl leading-relaxed" style="color: var(--ink-secondary);">
+            {project.content.longDescription}
+          </p>
+        )
+      }
+
+      <div class="flex flex-wrap items-center gap-x-8 gap-y-2 pt-3 font-mono-meta text-xs" style="color: var(--ink-muted);">
+        {project.content.institution && <span>{project.content.institution}</span>}
+        {project.content.domainLabel && <span>· {project.content.domainLabel}</span>}
+        {project.content.targetRelease && (
+          <span style="color: var(--ink-secondary);">
+            {t.projects.horizonLabel}: {project.content.targetRelease}
+          </span>
+        )}
+      </div>
+    </header>
+
+    <!-- Main 2-column Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left 7 cols -->
+      <div class="lg:col-span-7 space-y-8">
+        <!-- Research Questions -->
+        {
+          project.content.researchQuestions.length > 0 && (
+            <section class="border hairline p-6 sm:p-7 space-y-4" style="background-color: var(--bg-surface);">
+              <h2 class="font-mono-meta text-xs uppercase tracking-[0.18em]" style="color: var(--accent-gold);">
+                {t.projects.questionsTitle}
+              </h2>
+              <ol class="space-y-3">
+                {project.content.researchQuestions.map((q, idx) => (
+                  <li class="flex items-start gap-3 font-prose text-base leading-relaxed" style="color: var(--ink-primary);">
+                    <span class="font-mono-meta text-xs mt-1 shrink-0" style="color: var(--accent-gold);">
+                      Q.{idx + 1}
+                    </span>
+                    <span>{q}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )
+        }
+
+        <!-- Chapters / Architecture -->
+        {
+          project.content.chapters.length > 0 && (
+            <section class="border hairline p-6 sm:p-7 space-y-5" style="background-color: var(--bg-surface);">
+              <h2 class="font-mono-meta text-xs uppercase tracking-[0.18em]" style="color: var(--accent-gold);">
+                {t.projects.chaptersTitle}
+              </h2>
+              <div class="space-y-3">
+                {project.content.chapters.map((ch) => {
+                  const statusColor = getChapterStatusColor(ch.status);
+                  return (
+                    <div
+                      class="border p-4 space-y-1.5"
+                      style="border-color: var(--border-subtle); background-color: var(--bg-canvas);"
+                    >
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-mono-meta text-[11px] uppercase tracking-[0.14em]" style="color: var(--accent-gold);">
+                          {ch.code}
+                        </span>
+                        <span
+                          class="font-mono-meta text-[10px] uppercase tracking-[0.12em] px-2 py-0.5 border"
+                          style={`border-color: ${statusColor}; color: ${statusColor};`}
+                        >
+                          {t.projects.chapterStatuses[ch.status]}
+                        </span>
+                      </div>
+                      <h3 class="font-display text-xl font-medium" style="color: var(--ink-primary);">
+                        {ch.title}
+                      </h3>
+                      {ch.summary && (
+                        <p class="font-prose text-sm leading-relaxed" style="color: var(--ink-secondary);">
+                          {ch.summary}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )
+        }
+
+        <!-- Highlights -->
+        {
+          project.content.highlights.length > 0 && (
+            <section class="border hairline p-6 sm:p-7 space-y-4" style="background-color: var(--bg-surface);">
+              <h2 class="font-mono-meta text-xs uppercase tracking-[0.18em]" style="color: var(--accent-gold);">
+                {t.projects.highlightsTitle}
+              </h2>
+              <ul class="space-y-3">
+                {project.content.highlights.map((item) => (
+                  <li class="flex items-start gap-3 font-prose text-base leading-relaxed" style="color: var(--ink-primary);">
+                    <span class="mt-2 w-1.5 h-1.5 rotate-45 inline-block shrink-0" style="background-color: var(--accent-gold);"></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        <!-- Roadmap & Progress -->
+        <section class="border hairline p-6 sm:p-7 space-y-5" style="background-color: var(--bg-surface);">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="font-mono-meta text-xs uppercase tracking-[0.18em]" style="color: var(--accent-gold);">
+              {t.projects.roadmapTitle}
+            </h2>
+            <span class="font-mono-meta text-xs" style="color: var(--accent-gold);">
+              {project.progress}%
+            </span>
+          </div>
+
+          <div
+            class="h-2.5 w-full border hairline-subtle overflow-hidden"
+            style="background-color: var(--bg-canvas);"
+            role="progressbar"
+            aria-valuenow={project.progress}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={`${t.projects.progressLabel} ${project.content.title}`}
+          >
+            <div class="h-full" style={`width: ${project.progress}%; background-color: var(--accent-gold);`} />
+          </div>
+
+          {
+            project.content.roadmap.length > 0 && (
+              <ol class="space-y-3">
+                {project.content.roadmap.map((step) => {
+                  const color = getRoadmapStatusColor(step.status);
+                  return (
+                    <li
+                      class="border p-4 space-y-1"
+                      style="border-color: var(--border-subtle); background-color: var(--bg-canvas);"
+                    >
+                      <div class="flex flex-wrap items-center justify-between gap-2 font-mono-meta text-[10px] uppercase tracking-[0.14em]">
+                        <span style="color: var(--ink-muted);">
+                          {step.phase}{step.period ? ` · ${step.period}` : ''}
+                        </span>
+                        <span style={`color: ${color};`}>
+                          {t.projects.roadmapStatuses[step.status]}
+                        </span>
+                      </div>
+                      <p class="font-prose text-base" style="color: var(--ink-primary);">
+                        {step.title}
+                      </p>
+                    </li>
+                  );
+                })}
+              </ol>
+            )
+          }
+        </section>
+      </div>
+
+      <!-- Right 5 cols -->
+      <aside class="lg:col-span-5 space-y-7">
+        <!-- Specs -->
+        {
+          project.content.specs.length > 0 && (
+            <section class="border hairline p-6 space-y-4" style="background-color: var(--bg-surface);">
+              <h2 class="font-mono-meta text-[11px] uppercase tracking-[0.18em] pb-3 border-b hairline-subtle" style="color: var(--accent-gold);">
+                {t.projects.specsTitle}
+              </h2>
+              <dl class="space-y-3">
+                {project.content.specs.map((spec) => (
+                  <div class="border p-3.5" style="border-color: var(--border-subtle); background-color: var(--bg-canvas);">
+                    <dt class="font-mono-meta text-[10px] uppercase tracking-[0.14em]" style="color: var(--ink-muted);">
+                      {spec.label}
+                    </dt>
+                    <dd class="font-prose text-sm mt-1" style="color: var(--ink-primary);">
+                      {spec.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )
+        }
+
+        <!-- Materials / PDFs / Working Papers -->
+        {
+          project.content.materials.length > 0 && (
+            <section class="border hairline p-6 space-y-4" style="background-color: var(--bg-surface);">
+              <h2 class="font-mono-meta text-[11px] uppercase tracking-[0.18em] pb-3 border-b hairline-subtle" style="color: var(--accent-gold);">
+                {t.projects.materialsTitle}
+              </h2>
+              <ul class="space-y-3">
+                {project.content.materials.map((mat) => {
+                  const safeUrl = safeInternalOrExternalUrl(mat.url);
+                  if (!safeUrl) return null;
+                  return (
+                    <li class="border p-3.5 space-y-1.5" style="border-color: var(--border-subtle); background-color: var(--bg-canvas);">
+                      <div class="font-mono-meta text-[10px] uppercase tracking-[0.12em]" style="color: var(--accent-gold);">
+                        {t.projects.materialKinds[mat.kind]}
+                      </div>
+                      <a
+                        href={safeUrl}
+                        target={safeUrl.startsWith('http') ? '_blank' : undefined}
+                        rel={safeUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
+                        class="font-display text-lg hover:underline block"
+                        style="color: var(--ink-primary);"
+                      >
+                        {mat.title} ↗
+                      </a>
+                      {mat.note && (
+                        <p class="font-prose text-xs" style="color: var(--ink-secondary);">
+                          {mat.note}
+                        </p>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )
+        }
+
+        <!-- Related Articles on Ius Commune -->
+        {
+          relatedArticles.length > 0 && (
+            <section class="border hairline p-6 space-y-4" style="background-color: var(--bg-surface);">
+              <h2 class="font-mono-meta text-[11px] uppercase tracking-[0.18em] pb-3 border-b hairline-subtle" style="color: var(--accent-gold);">
+                {t.projects.relatedArticlesTitle}
+              </h2>
+              <ul class="space-y-3">
+                {relatedArticles.map((art) => {
+                  const artSlug = getSlugFromId(art.id);
+                  return (
+                    <li class="border-l pl-3.5 py-1 space-y-1" style="border-color: var(--accent-gold);">
+                      <div class="font-mono-meta text-[10px] uppercase" style="color: var(--ink-muted);">
+                        {formatDate(art.data.date, lang)}
+                      </div>
+                      <a
+                        href={getArticleUrl(lang, artSlug)}
+                        class="font-display text-lg hover:underline block"
+                        style="color: var(--ink-primary);"
+                      >
+                        {art.data.title} →
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )
+        }
+
+        <!-- Cite this project -->
+        <CitationBox
+          client:visible
+          titleLabel={t.projects.citeTitle}
+          copyLabel={t.article.copy}
+          copiedLabel={t.article.copied}
+          citations={citations}
+        />
+
+        <!-- Dialogue CTA -->
+        <section class="border hairline p-6 space-y-3" style="background-color: var(--bg-surface);">
+          <div class="font-mono-meta text-[10px] uppercase tracking-[0.16em]" style="color: var(--accent-gold);">
+            {t.projects.contactEyebrow}
+          </div>
+          <h2 class="font-display text-2xl font-medium">{t.projects.contactTitle}</h2>
+          <p class="font-prose text-sm leading-relaxed" style="color: var(--ink-secondary);">
+            {t.projects.contactDesc}
+          </p>
+          <a
+            href={ROUTES[lang].research}
+            class="inline-block font-mono-meta text-xs uppercase tracking-[0.14em] px-4 py-2.5 border transition-colors"
+            style="border-color: var(--accent-gold); background-color: var(--accent-gold-soft); color: var(--accent-gold-bright);"
+          >
+            {t.projects.contactCta} →
+          </a>
+        </section>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

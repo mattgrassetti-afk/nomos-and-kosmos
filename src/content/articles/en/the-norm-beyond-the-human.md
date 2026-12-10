@@ -5,7 +5,10 @@ lang: "en"
 translationKey: "norma-oltre-umano"
 date: "2026-10-18"
 updatedDate: "2026-11-12"
-category: "filosofia-del-diritto"
+topics:
+  - "filosofia"
+  - "diritto"
+  - "articoli"
 status: "saggio"
 featured: true
 abstract: "Confronted with contemporary autonomous systems, philosophy of law must revisit one of its oldest fictions: the person. Re-reading Hans Kelsen's pure theory reveals that legal personhood was never a natural attribute, but a normative architecture."

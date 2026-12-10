@@ -4,7 +4,11 @@ subtitle: "Pacta sunt servanda, parola vincolante e destino tragico nel Silmaril
 lang: "it"
 translationKey: "giuramento-e-rovina-tolkien"
 date: "2026-08-14"
-category: "fantasy"
+topics:
+  - "filosofia"
+  - "diritto"
+  - "fantasy"
+  - "articoli"
 status: "saggio"
 featured: false
 abstract: "Nel Silmarillion il giuramento di Fëanor non è un semplice espediente narrativo, ma una meditazione vertiginosa sul potere vincolante del linguaggio. Attraverso la filosofia del linguaggio giuridico e le tesi di Giorgio Agamben sul giuramento, esploriamo il confine tra promessa che fonda l'ordine e vincolo che distrugge il mondo."

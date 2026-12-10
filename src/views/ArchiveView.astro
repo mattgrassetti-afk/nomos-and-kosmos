@@ -6,16 +6,17 @@ import {
   ROUTES,
   UI,
   formatDate,
-  getCategoryAccent,
-  type CategoryKey,
+  getTopicAccent,
   type Lang,
   type StatusKey,
 } from '@/i18n/translations';
 import {
   estimateReadingTime,
+  getArticleTopics,
   getArticleUrl,
   getSlugFromId,
 } from '@/lib/content-helpers';
+import { ARTICLE_TOPICS, getPrimaryTopicAccent } from '@/lib/taxonomy';
 
 interface Props {
   lang: Lang;
@@ -31,15 +32,19 @@ const articles = (await getCollection('articles', ({ data }) => data.lang === la
 
 const items: FilterableArticleItem[] = articles.map((entry) => {
   const slug = getSlugFromId(entry.id);
+  const topicKeys = getArticleTopics(entry);
   return {
     slug,
     href: getArticleUrl(lang, slug),
     title: entry.data.title,
     subtitle: entry.data.subtitle,
     abstract: entry.data.abstract,
-    category: entry.data.category,
-    categoryLabel: t.categories[entry.data.category],
-    categoryAccent: getCategoryAccent(entry.data.category),
+    topics: topicKeys.map((key) => ({
+      key,
+      label: t.topics[key],
+      accent: getTopicAccent(key),
+    })),
+    primaryAccent: getPrimaryTopicAccent(topicKeys),
     status: entry.data.status,
     statusLabel: t.statuses[entry.data.status],
     dateFormatted: formatDate(entry.data.date, lang),
@@ -51,9 +56,10 @@ const items: FilterableArticleItem[] = articles.map((entry) => {
   };
 });
 
-const categories = (Object.keys(t.categories) as CategoryKey[]).map((key) => ({
+const topics = ARTICLE_TOPICS.map((key) => ({
   key,
-  label: t.categories[key],
+  label: t.topics[key],
+  accent: getTopicAccent(key),
 }));
 
 const statuses = (Object.keys(t.statuses) as StatusKey[]).map((key) => ({
@@ -84,13 +90,14 @@ const statuses = (Object.keys(t.statuses) as StatusKey[]).map((key) => ({
     <ArchiveFilter
       client:load
       items={items}
-      categories={categories}
+      topics={topics}
       statuses={statuses}
       labels={{
         searchPlaceholder: t.archive.searchPlaceholder,
-        allCategories: t.archive.allCategories,
+        allTopics: t.archive.allTopics,
         allStatuses: t.archive.allStatuses,
         resultsCount: t.archive.resultsCount,
+        multiHint: t.archive.multiHint,
         empty: t.archive.empty,
         reset: t.archive.reset,
       }}

@@ -4,7 +4,10 @@ subtitle: "Appunti di lavoro intorno alla geometria del nomos"
 lang: "it"
 translationKey: "forma-del-limite"
 date: "2026-11-22"
-category: "diritto"
+topics:
+  - "diritto"
+  - "filosofia"
+  - "opinioni"
 status: "frammento"
 featured: false
 abstract: "Prima di essere un comando verbale, il diritto è un tracciato nello spazio: un solco, una soglia, una linea di inclusione ed esclusione. Breve frammento di ricerca sul confine come dispositivo filosofico-giuridico."

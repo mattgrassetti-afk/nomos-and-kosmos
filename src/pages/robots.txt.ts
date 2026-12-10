@@ -3,7 +3,7 @@ import type { APIRoute } from 'astro';
 export const prerender = true;
 
 export const GET: APIRoute = ({ site }) => {
-  const origin = (site ? site.toString() : 'https://interpares.netlify.app').replace(/\/$/, '');
+  const origin = (site ? site.toString() : 'https://www.iuscommune.it').replace(/\/$/, '');
 
   const body = `User-agent: *
 Allow: /

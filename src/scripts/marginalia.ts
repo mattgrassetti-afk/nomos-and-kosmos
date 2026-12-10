@@ -93,6 +93,7 @@ export function initMarginalia() {
     rail.style.minHeight = `${Math.ceil(lastBottom + 24)}px`;
   };
 
+  // Mobile / tablet inline toggle on footnote reference click
   pairs.forEach((pair) => {
     pair.refLink.addEventListener('click', (e) => {
       const isDesktop = window.matchMedia('(min-width: 1200px)').matches;
@@ -125,6 +126,7 @@ export function initMarginalia() {
         return;
       }
 
+      // Close any other open drawer next to this paragraph
       if (existing && existing.classList.contains('marginalia-inline-drawer')) {
         existing.remove();
       }
@@ -138,6 +140,7 @@ export function initMarginalia() {
     });
   });
 
+  // Initial layout & responsive reflow after fonts/images settle
   layoutDesktopRail();
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(layoutDesktopRail);

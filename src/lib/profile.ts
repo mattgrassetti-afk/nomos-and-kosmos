@@ -32,7 +32,8 @@ export interface LocalizedProfile {
 export interface SiteProfile {
   siteTitle: string;
   authorName: string;
-  email: string;
+  instagramHandle: string;
+  instagramUrl: string;
   location: string;
   it: LocalizedProfile;
   en: LocalizedProfile;

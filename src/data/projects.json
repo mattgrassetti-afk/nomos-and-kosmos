@@ -1,0 +1,176 @@
+[
+  {
+    "id": "tesi-buona-fede-digitale",
+    "mode": "both",
+    "phase": "Stesura",
+    "progress": 45,
+    "featured": true,
+    "draft": false,
+    "relatedArticleKeys": [
+      "norma-oltre-umano",
+      "forma-del-limite"
+    ],
+    "it": {
+      "slug": "buona-fede-ecosistemi-digitali",
+      "emblem": "Progetto I",
+      "category": "Tesi di Dottorato",
+      "title": "La buona fede negli ecosistemi digitali: genealogia e integrazione normativa",
+      "format": "Ricerca dottorale · 4 Capitoli critici e apparato storico",
+      "targetRelease": "2026–2027",
+      "institution": "Università della Svizzera Italiana · Scienze Religiose",
+      "domainLabel": "Diritto, Storia del Diritto & Tecnologie Digitali",
+      "summary": "Ricostruzione storico-critica della buona fede dalla tradizione romanistica e canonistica fino alla crisi negli ambienti algoritmici e contrattuali di internet.",
+      "longDescription": "Il progetto di dottorato indaga come il principio della bona fides — architrave etico-giuridico dell'esperienza europea — possa sopravvivere e integrarsi negli ecosistemi digitali contemporanei, evitando tanto il formalismo cieco quanto la sostituzione integrale del giudizio umano con automatismi opachi.",
+      "researchQuestions": [
+        "In che modo la buona fede canonistica e romanistica ha costruito una grammatica della fiducia oltre la lettera del contratto?",
+        "Dove si spezza il presupposto dell'affidamento reciproco quando l'interlocutore è un'interfaccia automatizzata o una piattaforma?",
+        "È possibile integrare la clausola generale di buona fede nella progettazione giuridica degli spazi digitali senza ridurla a mero parametro tecnico?"
+      ],
+      "highlights": [
+        "Genealogia concettuale dal diritto romano al diritto canonico medievale fino ai codici civili europei",
+        "Analisi critica della deterritorializzazione digitale e della soggettività algoritmica",
+        "Articoli di lavoro e frammenti pubblicati progressivamente su Ius Commune per confronto accademico"
+      ],
+      "chapters": [
+        {
+          "code": "Cap. I",
+          "title": "Radici romanistiche e canonistiche della bona fides",
+          "summary": "Dalla fides arcaica al ruolo dell'aequitas canonica nella formazione del vincolo obbligatorio europeo.",
+          "status": "completato"
+        },
+        {
+          "code": "Cap. II",
+          "title": "La buona fede tra codificazione moderna e clausole generali",
+          "summary": "Funzione integrativa, correttiva e limite all'abuso del diritto nella dogmatica ottocentesca e novecentesca.",
+          "status": "in_corso"
+        },
+        {
+          "code": "Cap. III",
+          "title": "Crisi dell'affidamento nell'architettura di internet",
+          "summary": "Contratti per adesione digitale, interfacce asimmetriche, sistemi autonomi e opacità della decisione.",
+          "status": "in_corso"
+        },
+        {
+          "code": "Cap. IV",
+          "title": "Verso una nuova integrazione normativa",
+          "summary": "Prospettive ricostruttive per un principio di buona fede capace di orientare la governance digitale.",
+          "status": "da_iniziare"
+        }
+      ],
+      "roadmap": [
+        {
+          "phase": "Fase 1",
+          "title": "Ricognizione bibliografica e impianto storico-filosofico",
+          "period": "Anno I",
+          "status": "completata"
+        },
+        {
+          "phase": "Fase 2",
+          "title": "Stesura Capitoli I–II e pubblicazione primi working papers",
+          "period": "Anno II",
+          "status": "in_corso"
+        },
+        {
+          "phase": "Fase 3",
+          "title": "Analisi casi studio digitali e stesura Capitoli III–IV",
+          "period": "Anno III",
+          "status": "prossima"
+        },
+        {
+          "phase": "Fase 4",
+          "title": "Revisione integrale, discussione pubblica e deposito",
+          "period": "2027",
+          "status": "prossima"
+        }
+      ],
+      "specs": [
+        { "label": "Ambito", "value": "Filosofia del Diritto · Diritto e Religioni" },
+        { "label": "Sede", "value": "Università della Svizzera Italiana" },
+        { "label": "Stato", "value": "Stesura in corso · Materiali aperti" },
+        { "label": "Lingua", "value": "Italiano (sintesi e schede in Inglese)" }
+      ],
+      "materials": []
+    },
+    "en": {
+      "slug": "good-faith-digital-ecosystems",
+      "emblem": "Project I",
+      "category": "Doctoral Dissertation",
+      "title": "Good Faith in Digital Ecosystems: Genealogy and Normative Integration",
+      "format": "PhD Research · 4 Critical Chapters & Historical Apparatus",
+      "targetRelease": "2026–2027",
+      "institution": "Università della Svizzera Italiana · Religious Studies",
+      "domainLabel": "Law, Legal History & Digital Technologies",
+      "summary": "A historico-critical reconstruction of bona fides from Roman and canon law heritage to its contemporary crisis within algorithmic and online environments.",
+      "longDescription": "This doctoral project examines how the principle of good faith (bona fides)—a cornerstone of European legal culture—can endure and integrate within contemporary digital ecosystems, avoiding both blind formalism and the replacement of human judgment with opaque automation.",
+      "researchQuestions": [
+        "How did Roman and medieval canon law forge a grammar of trust extending beyond the literal letter of contract?",
+        "Where does mutual reliance fracture when the counterpart is an automated interface or digital platform?",
+        "Can good faith be integrated into the legal design of digital spaces without collapsing into mere technical compliance?"
+      ],
+      "highlights": [
+        "Conceptual genealogy from Roman law and medieval canon law to modern European civil codes",
+        "Critical inquiry into digital deterritorialization and algorithmic legal personhood",
+        "Working papers and research fragments progressively shared on Ius Commune for scholarly dialogue"
+      ],
+      "chapters": [
+        {
+          "code": "Ch. I",
+          "title": "Roman and Canon Law Roots of Bona Fides",
+          "summary": "From archaic fides to canonical aequitas in shaping European obligation theory.",
+          "status": "completato"
+        },
+        {
+          "code": "Ch. II",
+          "title": "Good Faith Between Codification and General Clauses",
+          "summary": "Integrative and corrective functions, and limits on abuse of rights in modern legal doctrine.",
+          "status": "in_corso"
+        },
+        {
+          "code": "Ch. III",
+          "title": "The Crisis of Reliance in Internet Architecture",
+          "summary": "Digital adhesion contracts, asymmetric interfaces, autonomous agents, and decision opacity.",
+          "status": "in_corso"
+        },
+        {
+          "code": "Ch. IV",
+          "title": "Toward a New Normative Integration",
+          "summary": "Reconstructive pathways for a principle of good faith guiding digital governance.",
+          "status": "da_iniziare"
+        }
+      ],
+      "roadmap": [
+        {
+          "phase": "Phase 1",
+          "title": "Bibliographic survey and historico-philosophical framework",
+          "period": "Year I",
+          "status": "completata"
+        },
+        {
+          "phase": "Phase 2",
+          "title": "Drafting Chapters I–II and initial working papers",
+          "period": "Year II",
+          "status": "in_corso"
+        },
+        {
+          "phase": "Phase 3",
+          "title": "Digital case studies and drafting Chapters III–IV",
+          "period": "Year III",
+          "status": "prossima"
+        },
+        {
+          "phase": "Phase 4",
+          "title": "Full revision, defense, and open deposit",
+          "period": "2027",
+          "status": "prossima"
+        }
+      ],
+      "specs": [
+        { "label": "Field", "value": "Philosophy of Law · Law & Religions" },
+        { "label": "Institution", "value": "Università della Svizzera Italiana" },
+        { "label": "Status", "value": "Drafting in progress · Open materials" },
+        { "label": "Language", "value": "Italian (English summaries & briefs)" }
+      ],
+      "materials": []
+    }
+  }
+]

@@ -3,11 +3,12 @@ import { getCollection } from 'astro:content';
 import { ROUTES } from '@/i18n/translations';
 import {
   findArticleTranslation,
-  findReferenceTranslation,
   getArticleUrl,
-  getReferenceUrl,
+  getProjectUrl,
   getSlugFromId,
 } from '@/lib/content-helpers';
+import { getPublicProjectsForLang } from '@/lib/projects';
+import { getSiteBibliography } from '@/lib/bibliography';
 
 export const prerender = true;
 
@@ -29,17 +30,17 @@ interface SitemapEntry {
 }
 
 export const GET: APIRoute = async ({ site }) => {
-  const origin = (site ? site.toString() : 'https://interpares.netlify.app').replace(/\/$/, '');
+  const origin = (site ? site.toString() : 'https://www.iuscommune.it').replace(/\/$/, '');
   const abs = (path: string) => `${origin}${path.startsWith('/') ? path : `/${path}`}`;
 
   const entries: SitemapEntry[] = [];
 
-  // Static bilingual section pairs
   const staticPairs: Array<{ it: string; en: string; priority: string; changefreq: 'weekly' | 'monthly' }> = [
     { it: ROUTES.it.home, en: ROUTES.en.home, priority: '1.0', changefreq: 'weekly' },
     { it: ROUTES.it.articles, en: ROUTES.en.articles, priority: '0.9', changefreq: 'weekly' },
-    { it: ROUTES.it.library, en: ROUTES.en.library, priority: '0.8', changefreq: 'weekly' },
+    { it: ROUTES.it.projects, en: ROUTES.en.projects, priority: '0.9', changefreq: 'weekly' },
     { it: ROUTES.it.research, en: ROUTES.en.research, priority: '0.8', changefreq: 'monthly' },
+    { it: ROUTES.it.library, en: ROUTES.en.library, priority: '0.8', changefreq: 'weekly' },
   ];
 
   for (const pair of staticPairs) {
@@ -76,27 +77,39 @@ export const GET: APIRoute = async ({ site }) => {
     });
   }
 
-  // Library references
-  const references = await getCollection('references');
-  for (const ref of references) {
-    const lang = ref.data.lang;
+  // Published projects
+  for (const lang of ['it', 'en'] as const) {
     const otherLang = lang === 'it' ? 'en' : 'it';
-    const slug = getSlugFromId(ref.id);
-    const url = abs(getReferenceUrl(lang, slug));
-    const translation = findReferenceTranslation(references, ref);
-    const alternates = translation
-      ? [
-          { hreflang: lang, href: url },
-          { hreflang: otherLang, href: abs(getReferenceUrl(otherLang, getSlugFromId(translation.id))) },
-        ]
-      : [{ hreflang: lang, href: url }];
+    for (const proj of getPublicProjectsForLang(lang)) {
+      const url = abs(getProjectUrl(lang, proj.content.slug));
+      const alternates = proj.alternateSlug
+        ? [
+            { hreflang: lang, href: url },
+            { hreflang: otherLang, href: abs(getProjectUrl(otherLang, proj.alternateSlug)) },
+          ]
+        : [{ hreflang: lang, href: url }];
+      entries.push({
+        loc: url,
+        changefreq: 'monthly',
+        priority: proj.featured ? '0.85' : '0.75',
+        alternates,
+      });
+    }
+  }
 
-    entries.push({
-      loc: url,
-      changefreq: 'monthly',
-      priority: '0.6',
-      alternates,
-    });
+  // Cited library reading notes
+  for (const lang of ['it', 'en'] as const) {
+    const bib = await getSiteBibliography(lang);
+    for (const entry of bib) {
+      if (!entry.readingNote) continue;
+      const url = abs(entry.readingNote.url);
+      entries.push({
+        loc: url,
+        changefreq: 'monthly',
+        priority: '0.6',
+        alternates: [{ hreflang: lang, href: url }],
+      });
+    }
   }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

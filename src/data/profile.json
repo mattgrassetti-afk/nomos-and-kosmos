@@ -1,7 +1,8 @@
 {
   "siteTitle": "Ius Commune",
   "authorName": "Dott. Grassetti Matteo",
-  "email": "cta.grassetti@gmail.com",
+  "instagramHandle": "@iuscommune.research",
+  "instagramUrl": "https://www.instagram.com/",
   "location": "Roma",
   "it": {
     "role": "Dottorando in Scienze Religiose – indirizzo Diritto, Politica e Religioni",
@@ -14,16 +15,16 @@
       "Questo spazio raccoglie appunti di ricerca, articoli filosofici e letture critiche di fantascienza e fantasy. Non come svago parallelo, ma come laboratori speculativi in cui esperimenti mentali normativi, mondi senza Stato e teologie politiche del giuramento rivelino aspetti occulti del nostro diritto."
     ],
     "phd": {
-      "title": "",
-      "cycle": "",
+      "title": "La buona fede negli ecosistemi digitali: genealogia e integrazione normativa",
+      "cycle": "Dottorato di Ricerca",
       "institution": "Dipartimento di Teologia – Università della Svizzera Italiana · Dottorato in Scienze Religiose – indirizzo Diritto, Politica e Religioni",
       "abstract": "La ricerca dottorale indaga la genealogia storica, il fondamento teorico e la tenuta contemporanea del concetto di buona fede, uno dei principi cardine della tradizione giuridica europea. Attraverso una ricostruzione storico-critica della sua evoluzione — dall'eredità romanistica e canonistica fino alla modernità giuridica — il progetto analizza le profonde trasformazioni e le nuove sfide che la società contemporanea deve affrontare per preservarne la vitalità normativa. Particolare attenzione è rivolta alla crisi che questo istituto attraversa con l'avvento di internet e degli ecosistemi digitali: l'obiettivo della tesi è dimostrare come l'incontro tra la buona fede e la dimensione tecnologica non debba necessariamente configurarsi come uno scontro irriducibile, ma possa piuttosto aprire la strada a forme inedite di adattamento, mediazione e integrazione giuridica.",
       "keywords": [
         "Filosofia del Diritto",
+        "Buona Fede",
         "Teoria della Norma",
         "Soggettività Giuridica",
-        "Teologia Politica",
-        "Spazio e Confine",
+        "Ecosistemi Digitali",
         "Immaginari Speculativi"
       ]
     },
@@ -57,16 +58,16 @@
       "This platform gathers research notes, philosophical essays, and critical readings of science fiction and fantasy. Far from being a side hobby, speculative fiction serves here as a normative laboratory where stateless worlds, artificial minds, and tragic oaths expose the silent premises of our legal categories."
     ],
     "phd": {
-      "title": "",
-      "cycle": "",
+      "title": "Good Faith in Digital Ecosystems: Genealogy and Normative Integration",
+      "cycle": "Doctoral Dissertation",
       "institution": "Department of Theology – Università della Svizzera Italiana · PhD in Religious Studies – Law, Politics, and Religions Track",
       "abstract": "This doctoral research investigates the historical genealogy, theoretical foundations, and contemporary resilience of the concept of good faith (bona fides), one of the cornerstones of the European legal tradition. Through a historico-critical reconstruction of its evolution—from its Roman and canon law heritage to modern jurisprudence—the project examines the profound transformations and new challenges contemporary society faces in preserving its normative vitality. Particular attention is devoted to the crisis this principle is experiencing with the rise of the internet and digital ecosystems: the dissertation aims to demonstrate that the encounter between good faith and the technological sphere need not unfold as an irreconcilable conflict, but may instead open the path toward new forms of adaptation, mediation, and legal integration.",
       "keywords": [
         "Philosophy of Law",
+        "Good Faith",
         "Normative Theory",
         "Legal Personhood",
-        "Political Theology",
-        "Legal Space & Borders",
+        "Digital Ecosystems",
         "Speculative Imaginaries"
       ]
     },

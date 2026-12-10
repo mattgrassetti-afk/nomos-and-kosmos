@@ -5,7 +5,10 @@ lang: "it"
 translationKey: "norma-oltre-umano"
 date: "2026-10-18"
 updatedDate: "2026-11-12"
-category: "filosofia-del-diritto"
+topics:
+  - "filosofia"
+  - "diritto"
+  - "articoli"
 status: "saggio"
 featured: true
 abstract: "Di fronte ai sistemi autonomi contemporanei, la filosofia del diritto è costretta a interrogare una delle proprie finzioni più antiche: la persona. Rileggendo la dottrina pura di Hans Kelsen, emerge che la soggettività giuridica non è mai stata un attributo naturale, bensì una costruzione normativa."
